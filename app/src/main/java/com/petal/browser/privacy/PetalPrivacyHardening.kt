@@ -146,6 +146,8 @@ object PetalPrivacyHardening {
                 user_pref("privacy.resistFingerprinting", true);
                 user_pref("privacy.resistFingerprinting.block_mozAddonManager", true);
                 user_pref("privacy.resistFingerprinting.letterboxing", true);
+                // Freetal: keep the site's real prefers-color-scheme (RFP would force light theme on every site)
+                user_pref("privacy.fingerprintingProtection.overrides", "-CSSPrefersColorScheme");
                 user_pref("privacy.trackingprotection.fingerprinting.enabled", true);
                 user_pref("privacy.trackingprotection.cryptomining.enabled", true);
             """.trimIndent())
