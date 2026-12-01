@@ -142,12 +142,15 @@ object PetalPrivacyHardening {
                 user_pref("device.sensors.enabled", false);
                 user_pref("dom.gamepad.enabled", false);
                 user_pref("dom.vibrator.enabled", false);
-                // Tor-grade Resist Fingerprinting (rounds time to 100ms, forces light theme, UTC timezone & reduced canvas)
-                user_pref("privacy.resistFingerprinting", true);
+                // Freetal: Fingerprinting Protection with every target except CSSPrefersColorScheme.
+                // Full Resist Fingerprinting (all-or-nothing) forces the light theme on every site, and its
+                // per-target overrides do not apply to it, so Strict uses the targeted mode instead.
+                user_pref("privacy.resistFingerprinting", false);
                 user_pref("privacy.resistFingerprinting.block_mozAddonManager", true);
                 user_pref("privacy.resistFingerprinting.letterboxing", true);
-                // Freetal: keep the site's real prefers-color-scheme (RFP would force light theme on every site)
-                user_pref("privacy.fingerprintingProtection.overrides", "-CSSPrefersColorScheme");
+                user_pref("privacy.fingerprintingProtection", true);
+                user_pref("privacy.fingerprintingProtection.pbmode", true);
+                user_pref("privacy.fingerprintingProtection.overrides", "+AllTargets,-CSSPrefersColorScheme");
                 user_pref("privacy.trackingprotection.fingerprinting.enabled", true);
                 user_pref("privacy.trackingprotection.cryptomining.enabled", true);
             """.trimIndent())

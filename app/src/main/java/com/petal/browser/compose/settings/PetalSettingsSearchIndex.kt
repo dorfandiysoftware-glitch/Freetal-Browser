@@ -615,7 +615,7 @@ object PetalSettingsSearchIndex {
         SettingsSearchItem(
             id = "about_star_github",
             title = "Star on GitHub",
-            subtitle = "Support Petal Browser by starring shreyagarwal72/petal on GitHub",
+            subtitle = "Support Petal Browser by starring dorfandiysoftware-glitch/Freetal-Browser on GitHub",
             category = SettingsCategory.ABOUT,
             keywords = listOf("star", "github star", "stargazers", "shreyagarwal72", "favorite")
         ),

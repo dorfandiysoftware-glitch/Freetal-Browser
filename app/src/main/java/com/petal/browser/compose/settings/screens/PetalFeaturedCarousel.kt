@@ -221,7 +221,7 @@ fun PetalFeaturedCarousel(
                 isTertiary = true,
                 onClick = {
                     try {
-                        val repoUrl = "https://github.com/shreyagarwal72/petal"
+                        val repoUrl = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser"
                         if (!com.petal.browser.util.PetalStoreLinks.openGitHub(context, repoUrl)) {
                             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(repoUrl)))
                         }

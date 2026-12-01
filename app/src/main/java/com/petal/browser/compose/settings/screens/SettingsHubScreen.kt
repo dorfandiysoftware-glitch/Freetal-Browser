@@ -233,18 +233,6 @@ fun SettingsHubScreen(
                 ),
                 verticalArrangement = Arrangement.spacedBy(3.dp)
             ) {
-                // Feature Banner Carousel from Zenith (displayed when not actively searching)
-                if (!isSearching) {
-                    item {
-                        PetalFeaturedCarousel(
-                            onCategoryClick = onCategoryClick,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(bottom = 12.dp)
-                        )
-                    }
-                }
-
                 // Matching Detailed Settings Items (when searching)
                 if (isSearching && matchingItems.isNotEmpty()) {
                     item {

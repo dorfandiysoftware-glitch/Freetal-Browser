@@ -214,7 +214,7 @@ fun PetalFuelTheCodeSheet(
             TextButton(
                 onClick = {
                     try {
-                        val githubUrl = "https://github.com/shreyagarwal72/petal"
+                        val githubUrl = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser"
                         if (!com.petal.browser.util.PetalStoreLinks.openGitHub(ctx, githubUrl)) {
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(githubUrl)).apply {
                                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

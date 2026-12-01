@@ -106,7 +106,7 @@ fun PetalFeedbackSheet(
         ) {
             PetalSheetHeader(
                 title = if (isAutoPrompt) "Enjoying Petal?" else "Rate & Star Petal",
-                subtitle = "Review on Google Play or star shreyagarwal72/petal on GitHub",
+                subtitle = "Review on Google Play or star dorfandiysoftware-glitch/Freetal-Browser on GitHub",
                 leading = {
                     val badgeContainer = cs.primaryContainer
                     Box(
@@ -404,9 +404,9 @@ fun PetalFeedbackSheet(
                     PetalSheetSectionLabel("GitHub Stars", modifier = Modifier.padding(0.dp))
                     Text(
                         text = if (githubStarsCount != null) {
-                            "★ ${NumberFormat.getInstance().format(githubStarsCount)} stars · shreyagarwal72/petal"
+                            "★ ${NumberFormat.getInstance().format(githubStarsCount)} stars · dorfandiysoftware-glitch/Freetal-Browser"
                         } else {
-                            "shreyagarwal72/petal"
+                            "dorfandiysoftware-glitch/Freetal-Browser"
                         },
                         style = PetalText.caption,
                         color = cs.onSurfaceVariant

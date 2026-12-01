@@ -294,7 +294,7 @@ fun PetalDeveloperHeroSection(
             // Links (website + GitHub) as a connected list group
             val links = listOf(
                 HeroLink(Icons.Rounded.Language, "my-petal-browser.vercel.app", "Website", PetalBadgeVariant.PRIMARY, com.petal.browser.util.PetalWebLinks.WEBSITE),
-                HeroLink(Icons.Rounded.Code, "shreyagarwal72/petal", "GitHub", PetalBadgeVariant.SECONDARY, "https://github.com/shreyagarwal72/petal"),
+                HeroLink(Icons.Rounded.Code, "dorfandiysoftware-glitch/Freetal-Browser", "GitHub", PetalBadgeVariant.SECONDARY, "https://github.com/dorfandiysoftware-glitch/Freetal-Browser"),
             )
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 links.forEachIndexed { i, link ->

@@ -359,37 +359,6 @@ fun PetalAboutDeveloperScreen(
                         ),
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        // Section 1: Developer Hero
-                        item {
-                            PetalDeveloperHeroSection(
-                                onOpenUrl = { openUrl(it) }
-                            )
-                        }
-
-                        // Section 2: Developer Profile Group
-                        item {
-                            PetalSettingsSection(
-                                title = "Developer & Architect",
-                                icon = Icons.Rounded.Person,
-                                cardId = "about_developer_profile",
-                                highlightIds = listOf("about_developer", "about_developer_github"),
-                                targetHighlightId = targetHighlightItemId
-                            ) {
-                                DeveloperProfileGroup(
-                                    onCopyGithub = {
-                                        copyToClipboard("GitHub Handle", "@shreyagarwal72")
-                                    },
-                                    onOpenUrl = { openUrl(it) },
-                                    onCopyFocus = {
-                                        copyToClipboard(
-                                            "Specialization",
-                                            "Kotlin • Jetpack Compose • Material 3 Expressive • Android • GeckoView"
-                                        )
-                                    }
-                                )
-                            }
-                        }
-
                         // Section 3: Application & Engine
                         item {
                             PetalSettingsSection(
@@ -418,10 +387,10 @@ fun PetalAboutDeveloperScreen(
                                                         act.findViewById<ViewGroup>(android.R.id.content)?.addView(cv)
                                                     }
                                                 } else {
-                                                    openUrl("https://github.com/shreyagarwal72/petal/releases")
+                                                    openUrl("https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases")
                                                 }
                                             } catch (_: Exception) {
-                                                openUrl("https://github.com/shreyagarwal72/petal/releases")
+                                                openUrl("https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases")
                                             }
                                         }
                                     },
@@ -436,17 +405,6 @@ fun PetalAboutDeveloperScreen(
                                         openUrl(PetalWebLinks.PRIVACY_POLICY)
                                     }
                                 )
-                            }
-                        }
-
-                        // Section 4: Petal Website
-                        item {
-                            PetalSettingsSection(
-                                title = "Petal Website",
-                                icon = Icons.Rounded.Language,
-                                cardId = "about_website"
-                            ) {
-                                PetalWebsiteGroup(onOpenUrl = { openUrl(it) })
                             }
                         }
 
@@ -477,24 +435,6 @@ fun PetalAboutDeveloperScreen(
                                 HelpLegalGroup(
                                     onOpenUrl = { openUrl(it) },
                                     onViewNotices = { showNoticesDialog = true }
-                                )
-                            }
-                        }
-
-                        // Section 7: Ecosystem & Community
-                        item {
-                            PetalSettingsSection(
-                                title = "Ecosystem & Community",
-                                icon = Icons.Rounded.Favorite,
-                                cardId = "about_community",
-                                highlightIds = listOf("about_rate_play_store"),
-                                targetHighlightId = targetHighlightItemId
-                            ) {
-                                CommunityEcosystemGroup(
-                                    onOpenUrl = { openUrl(it) },
-                                    onFuelTheCode = { showFuelSheet = true },
-                                    onShareApp = { shareApp() },
-                                    onRateApp = { rateApp() }
                                 )
                             }
                         }
@@ -1012,7 +952,7 @@ fun ProjectSourceGroup(
             0 -> {
                 PetalGroupListRow(
                     position = position,
-                    onClick = { onOpenUrl("https://github.com/shreyagarwal72/petal") },
+                    onClick = { onOpenUrl("https://github.com/dorfandiysoftware-glitch/Freetal-Browser") },
                     leading = {
                         PetalGroupIconBadge(
                             icon = Icons.Rounded.Source,
@@ -1027,9 +967,9 @@ fun ProjectSourceGroup(
                         )
                         Text(
                             text = if (githubStarsCount != null) {
-                                "shreyagarwal72/petal • ★ ${java.text.NumberFormat.getInstance().format(githubStarsCount)} stars"
+                                "dorfandiysoftware-glitch/Freetal-Browser • ★ ${java.text.NumberFormat.getInstance().format(githubStarsCount)} stars"
                             } else {
-                                "shreyagarwal72/petal • Branch main"
+                                "dorfandiysoftware-glitch/Freetal-Browser • Branch main"
                             },
                             style = PetalText.rowSubtitle,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1048,7 +988,7 @@ fun ProjectSourceGroup(
             1 -> {
                 PetalGroupListRow(
                     position = position,
-                    onClick = { onOpenUrl("https://github.com/shreyagarwal72/petal/issues") },
+                    onClick = { onOpenUrl("https://github.com/dorfandiysoftware-glitch/Freetal-Browser/issues") },
                     leading = {
                         PetalGroupIconBadge(
                             icon = Icons.Rounded.BugReport,
@@ -1112,7 +1052,7 @@ fun ProjectSourceGroup(
             3 -> {
                 PetalGroupListRow(
                     position = position,
-                    onClick = { onOpenUrl("https://github.com/shreyagarwal72/petal/releases") },
+                    onClick = { onOpenUrl("https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases") },
                     leading = {
                         PetalGroupIconBadge(
                             icon = Icons.Rounded.Download,
@@ -1144,7 +1084,7 @@ fun ProjectSourceGroup(
             4 -> {
                 PetalGroupListRow(
                     position = position,
-                    onClick = { onOpenUrl("https://github.com/shreyagarwal72/petal/blob/main/LICENSE") },
+                    onClick = { onOpenUrl("https://github.com/dorfandiysoftware-glitch/Freetal-Browser/blob/main/LICENSE") },
                     leading = {
                         PetalGroupIconBadge(
                             icon = Icons.Rounded.Gavel,

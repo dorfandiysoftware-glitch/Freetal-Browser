@@ -32,9 +32,9 @@ import java.util.concurrent.Executors
 object PetalUpdateUtils {
 
     private const val TAG = "PetalUpdateUtils"
-    private const val GITHUB_RELEASES_LIST_API = "https://api.github.com/repos/shreyagarwal72/petal/releases?per_page=30"
+    private const val GITHUB_RELEASES_LIST_API = "https://api.github.com/repos/dorfandiysoftware-glitch/Freetal-Browser/releases?per_page=30"
     const val PREF_KEY_PRERELEASE_ENABLED = "sp_update_prerelease_enabled"
-    private const val GITHUB_RELEASES_PAGE = "https://github.com/shreyagarwal72/petal/releases"
+    private const val GITHUB_RELEASES_PAGE = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases"
     private const val PREF_KEY_LAST_CHECK_TIME = "sp_update_last_check_timestamp"
     private const val PREF_KEY_SKIP_VERSION = "sp_update_skipped_version"
 

@@ -42,7 +42,7 @@ object PetalUpdateManager {
     // Every download id ever started by the updater, so rows keep their UPDATE tag after a restart.
     private const val PREF_KEY_UPDATE_IDS = "sp_update_download_ids"
 
-    private const val UPDATE_REFERRER = "https://github.com/shreyagarwal72/petal"
+    private const val UPDATE_REFERRER = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser"
 
     sealed class UpdateDownloadState {
         object Idle : UpdateDownloadState()

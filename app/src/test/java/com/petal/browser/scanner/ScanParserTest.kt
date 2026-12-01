@@ -19,7 +19,7 @@ class ScanParserTest {
 
     @Test
     fun testUrlParsing_caseInsensitiveScheme() {
-        val payload = ScanParser.parse("HTTPS://GITHUB.COM/shreyagarwal72/petal")
+        val payload = ScanParser.parse("HTTPS://GITHUB.COM/dorfandiysoftware-glitch/Freetal-Browser")
         assertTrue(payload is ScanPayload.Url)
         val urlPayload = payload as ScanPayload.Url
         assertEquals("https", urlPayload.scheme)

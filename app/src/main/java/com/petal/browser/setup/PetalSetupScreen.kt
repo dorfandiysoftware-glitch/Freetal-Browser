@@ -221,10 +221,10 @@ private fun SetupScaffold(
         modifier = Modifier
             .fillMaxSize()
             // The browser surface underneath must not receive touches while setup is showing.
+            // A pointer handler on the topmost sibling is enough to stop hit-testing there; the old
+            // "consume every event" loop could swallow the drags of the scrollable page content.
             .pointerInput(Unit) {
-                awaitPointerEventScope {
-                    while (true) awaitPointerEvent().changes.forEach { it.consume() }
-                }
+                androidx.compose.foundation.gestures.detectTapGestures { }
             },
         color = MaterialTheme.colorScheme.background
     ) {

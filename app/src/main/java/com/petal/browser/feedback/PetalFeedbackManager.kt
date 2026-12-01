@@ -48,12 +48,12 @@ object PetalFeedbackManager {
     const val MAX_LIFETIME_PROMPTS = 3
     const val GITHUB_STARS_CACHE_TTL_MS = 6L * 60 * 60 * 1000L
 
-    const val GITHUB_REPO_SLUG = "shreyagarwal72/petal"
-    const val GITHUB_REPO_URL = "https://github.com/shreyagarwal72/petal"
-    const val GITHUB_RELEASES_URL = "https://github.com/shreyagarwal72/petal/releases"
-    const val GITHUB_ISSUES_URL = "https://github.com/shreyagarwal72/petal/issues"
-    const val GITHUB_REPO_API = "https://api.github.com/repos/shreyagarwal72/petal"
-    const val SUPPORT_EMAIL = "hereyourchampion@gmail.com"
+    const val GITHUB_REPO_SLUG = "dorfandiysoftware-glitch/Freetal-Browser"
+    const val GITHUB_REPO_URL = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser"
+    const val GITHUB_RELEASES_URL = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases"
+    const val GITHUB_ISSUES_URL = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/issues"
+    const val GITHUB_REPO_API = "https://api.github.com/repos/dorfandiysoftware-glitch/Freetal-Browser"
+    const val SUPPORT_EMAIL = ""
 
     private val STARGAZERS_REGEX = Regex(""""stargazers_count"\s*:\s*(\d+)""")
 

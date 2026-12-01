@@ -408,7 +408,7 @@ object PetalAppLogger {
 
             val encodedTitle = Uri.encode(title.take(120))
             val encodedBody = Uri.encode(issueBody)
-            val issueUrl = "https://github.com/shreyagarwal72/petal/issues/new?title=$encodedTitle&body=$encodedBody"
+            val issueUrl = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/issues/new?title=$encodedTitle&body=$encodedBody"
 
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(issueUrl)).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK
