@@ -515,18 +515,6 @@ fun ComposeView.setupExpressiveHomeScreen(
     setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
     setContent {
         val sp = remember { PreferenceManager.getDefaultSharedPreferences(activity) }
-        var homeShowGreeting by remember { mutableStateOf(sp.getBoolean("freetal_home_show_greeting", true)) }
-        var homeShowPalette by remember { mutableStateOf(sp.getBoolean("freetal_home_show_palette", true)) }
-        androidx.compose.runtime.DisposableEffect(sp) {
-            val l = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-                when (key) {
-                    "freetal_home_show_greeting" -> homeShowGreeting = sp.getBoolean(key, true)
-                    "freetal_home_show_palette" -> homeShowPalette = sp.getBoolean(key, true)
-                }
-            }
-            sp.registerOnSharedPreferenceChangeListener(l)
-            onDispose { sp.unregisterOnSharedPreferenceChangeListener(l) }
-        }
         var currentPaletteId by remember { mutableStateOf(sp.getString("sp_palette_id", defaultPaletteId) ?: defaultPaletteId) }
         var isAmoled by remember { mutableStateOf(sp.getBoolean("sp_amoled", false)) }
         var useDynamic by remember { mutableStateOf(sp.getBoolean("useDynamicColor", isDynamicColorSupported)) }
@@ -587,6 +575,19 @@ fun PetalHomeScreen(
     var removedUrls by remember { mutableStateOf(loadRemovedShortcutUrls(context)) }
     var editingItem by remember { mutableStateOf<Pair<PetalShortcut, Boolean>?>(null) }
     var isAddingNewShortcut by remember { mutableStateOf(false) }
+    val homeSp = remember(context) { PreferenceManager.getDefaultSharedPreferences(context) }
+    var homeShowGreeting by remember { mutableStateOf(homeSp.getBoolean("freetal_home_show_greeting", true)) }
+    var homeShowPalette by remember { mutableStateOf(homeSp.getBoolean("freetal_home_show_palette", true)) }
+    androidx.compose.runtime.DisposableEffect(homeSp) {
+        val l = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            when (key) {
+                "freetal_home_show_greeting" -> homeShowGreeting = homeSp.getBoolean(key, true)
+                "freetal_home_show_palette" -> homeShowPalette = homeSp.getBoolean(key, true)
+            }
+        }
+        homeSp.registerOnSharedPreferenceChangeListener(l)
+        onDispose { homeSp.unregisterOnSharedPreferenceChangeListener(l) }
+    }
 
     // Fix (Bug 3): fetchTopVisitedShortcuts() opens SQLite on the composition (main) thread,
     // blocking the first Compose frame by 100–500ms and leaving contentFrame visually black.
