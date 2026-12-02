@@ -513,7 +513,12 @@ object PetalExtensionManager {
     @Volatile private var attached = false
     @Volatile private var appContext: Context? = null
 
-    private val trustedOneTapExtensionIds = setOf("adguardadblocker@adguard.com")
+    private val trustedOneTapExtensionIds = setOf(
+        "adguardadblocker@adguard.com",
+        "uBlock0@raymondhill.net",
+        "jid1-MnnxcxisBPnSXQ@jetpack"
+    )
+    private val trustedCatalogIds = setOf("adguard-adblocker", "ublock-origin", "privacy-badger17")
 
     // Tracks pending installs explicitly started with 1-tap autoConfirm = true.
     private val autoConfirmInstallUris = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
@@ -1319,6 +1324,33 @@ object PetalExtensionManager {
         }
     }
 
+    /**
+     * Freetal: installs uBlock Origin and Privacy Badger from addons.mozilla.org on first run (Gecko checks
+     * Mozilla's signature). Each one is attempted until it succeeds once; if the user later removes it,
+     * it is not reinstalled. A failed attempt (e.g. offline) is retried on the next launch.
+     */
+    @JvmStatic
+    fun ensureDefaultExtensions(context: Context) {
+        val app = context.applicationContext
+        appContext = app
+        attach(app)
+        val sp = androidx.preference.PreferenceManager.getDefaultSharedPreferences(app)
+        for (id in listOf("ublock-origin", "privacy-badger17")) {
+            val key = "freetal_default_ext_$id"
+            if (sp.getBoolean(key, false)) continue
+            val entry = catalog.firstOrNull { it.id == id } ?: continue
+            install(entry.downloadUrl, true) { success, _ ->
+                if (!success) return@install
+                sp.edit().putBoolean(key, true).apply()
+                if (id == "ublock-origin") {
+                    // uBlock Origin takes over content blocking; the built-in blocker would only duplicate it.
+                    sp.edit().putBoolean("sp_ad_block", false).apply()
+                    PetalBuiltInExtensionManager.setEnabled(app, "sp_ad_block", false)
+                }
+            }
+        }
+    }
+
     // Installs a `.xpi` from any https URL (an AMO listing's download link, or a direct file).
     @JvmOverloads
     fun install(
@@ -1346,7 +1378,7 @@ object PetalExtensionManager {
         val ctx = appContext ?: return
         attach(ctx)
         val trustedCatalogAutoConfirm = autoConfirm && catalog.any {
-            it.id == "adguard-adblocker" && it.downloadUrl.equals(installUri, ignoreCase = true)
+            it.id in trustedCatalogIds && it.downloadUrl.equals(installUri, ignoreCase = true)
         }
         if (trustedCatalogAutoConfirm) autoConfirmInstallUris.add(installUri)
         _busy.value = true

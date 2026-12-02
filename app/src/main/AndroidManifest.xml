@@ -19,7 +19,6 @@
     <!-- Android 16 (API 36+) Promoted Ongoing Notifications / Live Updates -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <!-- Optional: lets the expressive live island appear over other apps on devices without Android 16 Live Updates. Off until the user enables it. -->
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.CAMERA" />
@@ -66,8 +65,6 @@
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:node="remove" />
 
-    <!-- Samsung Internet Content Blocker Integration -->
-    <uses-permission android:name="com.samsung.android.sbrowser.permission.CONTENTBLOCKER" />
 
     <queries>
         <package android:name="com.android.vending" />
@@ -133,7 +130,7 @@
 
     <application
         android:name=".PetalApplication"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:largeHeap="true"
         android:fullBackupContent="@xml/petal_backup_rules"
         android:dataExtractionRules="@xml/petal_data_extraction_rules"

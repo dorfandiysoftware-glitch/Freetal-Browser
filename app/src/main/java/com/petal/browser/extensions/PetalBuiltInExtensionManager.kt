@@ -471,7 +471,7 @@ object PetalBuiltInExtensionManager {
             label       = "Torrays",
             description = "Open-source, ad-free torrent and media search index with instant magnet links.",
             prefKey     = "petal_builtin_torrays",
-            defaultOn   = true
+            defaultOn   = false
         ),
         BuiltInSpec(
             assetPath   = "web_extensions/petal_network_blocker/",

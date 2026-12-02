@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="Freetal Browser" width="720"></p>
+
 # Freetal Browser
 
 Freetal is a privacy-focused Android browser built on **GeckoView** (the Firefox engine), not Chromium.
@@ -11,7 +13,9 @@ the same **GPL-3.0** license.
 - No AI assistant and no third-party AI API keys (the whole "API & Integrations" area is gone).
 - No donation prompts, developer promo screens, website or Telegram links.
 - Updates and feedback links point to this repository only.
-- Strict privacy profile uses targeted fingerprinting protection and keeps the site's real light/dark theme.
+- Hardened privacy profile is the default. Strict enables full Resist Fingerprinting, so sites always see a light theme (that is part of the protection).
+- uBlock Origin and Privacy Badger are installed from addons.mozilla.org on first run.
+- Telemetry-style background connections (captive portal checks, pings, prefetch) are switched off.
 - Application id `com.dorfandiy.freetal`, so it installs next to Petal rather than over it.
 
 Everything else (hardening profiles, HTTPS-only mode, tracker lists, data clearing on exit, app lock,

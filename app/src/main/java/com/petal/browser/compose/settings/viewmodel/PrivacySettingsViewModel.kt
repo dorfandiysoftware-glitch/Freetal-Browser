@@ -70,7 +70,7 @@ class PrivacySettingsViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
 
     val privacyProfile: StateFlow<String> = settingsRepository.privacyProfile
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "STANDARD")
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "HARDENED")
 
     val webglEnabled: StateFlow<Boolean> = settingsRepository.webglEnabled
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)

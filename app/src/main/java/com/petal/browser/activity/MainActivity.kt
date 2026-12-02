@@ -333,6 +333,7 @@ class MainActivity : FragmentActivity(), BrowserController {
             if (isFinishing || isDestroyed) return@postDelayed
             PetalExtensionManager.attach(applicationContext)
             PetalBuiltInExtensionManager.installAll(applicationContext)
+            com.petal.browser.extensions.PetalExtensionManager.ensureDefaultExtensions(applicationContext)
             PetalFolderSync.onAppStart(this)
             browserFeatures = PetalBrowserFeatures(this).also { it.start() }
             if (!newIntentReceived && !launchHandled) {

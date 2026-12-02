@@ -338,7 +338,7 @@ class SettingsRepositoryImpl @Inject constructor(
     }
 
     override val privacyProfile: Flow<String> = preferenceFlow("sp_privacy_profile") {
-        sp.getString("sp_privacy_profile", "STANDARD") ?: "STANDARD"
+        sp.getString("sp_privacy_profile", "HARDENED") ?: "HARDENED"
     }
 
     override val webglEnabled: Flow<Boolean> = preferenceFlow(setOf("sp_webgl_enabled", "sp_webgl_disabled")) {
