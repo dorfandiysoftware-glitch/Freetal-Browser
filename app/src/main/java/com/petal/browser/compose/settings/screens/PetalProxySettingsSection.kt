@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -55,11 +55,11 @@ fun PetalProxySettingsBody() {
                     "Routes all web traffic and DNS through your SOCKS5 proxy. If it is unreachable, pages fail instead of leaking your real IP.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                OutlinedTextField(
+                TextField(
                     value = host, onValueChange = { host = it; PetalProxyConfig.setCustom(ctx, it, port.toIntOrNull() ?: 1080) },
                     label = { Text("Host") }, singleLine = true, modifier = Modifier.fillMaxWidth()
                 )
-                OutlinedTextField(
+                TextField(
                     value = port,
                     onValueChange = { v ->
                         val digits = v.filter { it.isDigit() }.take(5)
