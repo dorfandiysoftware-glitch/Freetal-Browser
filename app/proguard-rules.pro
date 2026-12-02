@@ -87,3 +87,9 @@
 -keep class com.yausername.ffmpeg.** { *; }
 -keepclassmembers class com.yausername.youtubedl_android.mapper.** { *; }
 -dontwarn com.yausername.**
+
+# kmp-tor / kmp-process reference JVM-only management classes that do not exist on Android.
+-dontwarn java.lang.management.**
+-dontwarn io.matthewnelson.kmp.process.**
+-keep class io.matthewnelson.kmp.tor.** { *; }
+-keep class io.matthewnelson.kmp.process.** { *; }
