@@ -43,8 +43,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.preference.PreferenceManager
-import com.petal.browser.account.progress.PetalProgressStore
-import com.petal.browser.account.progress.PetalXp
 import com.petal.browser.account.sync.PetalFolderSync
 import com.petal.browser.account.sync.SyncDevice
 import com.petal.browser.predictive.PetalPredictiveBackSurface
@@ -101,7 +99,6 @@ fun PetalAccountScreen(
 
     LaunchedEffect(Unit) {
         PetalUserProfileManager.init(context)
-        PetalProgressStore.init(context)
         PetalFolderSync.init(context)
     }
     LaunchedEffect(syncError) { syncError?.let { snackbar.showSnackbar(it); PetalFolderSync.clearError() } }
@@ -197,7 +194,6 @@ fun PetalAccountScreen(
             if (showRewards) showRewards = false
         }
     }
-    if (showRewards) com.petal.browser.account.progress.PetalRewardsSheet(onDismiss = { showRewards = false })
 
     com.petal.browser.predictive.PetalPredictiveShell(
         wrap = wrapPredictive,

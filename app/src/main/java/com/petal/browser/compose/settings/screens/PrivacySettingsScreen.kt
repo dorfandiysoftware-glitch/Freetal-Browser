@@ -1109,6 +1109,16 @@ fun PrivacySettingsScreenContent(
                         }
                     }
 
+                    // Network routing: Direct / SOCKS5 / Tor
+                    PetalSettingsSection(
+                        title = "Network & Proxy",
+                        icon = Icons.Rounded.Security,
+                        cardId = "privacy_proxy",
+                        targetHighlightId = targetHighlightItemId
+                    ) {
+                        PetalProxySettingsBody()
+                    }
+
                     // 6. Reset Privacy to Recommended Action
                     PetalSettingsSection(
                         title = "Reset",

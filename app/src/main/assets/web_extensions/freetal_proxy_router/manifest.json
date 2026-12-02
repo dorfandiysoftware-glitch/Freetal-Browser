@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "Freetal Proxy Router",
+  "version": "1.0.0",
+  "description": "Routes browser traffic through the SOCKS5 proxy or Tor chosen in Freetal settings (adapted from Omni Browser, GPL-3.0).",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "freetal-proxy-router@freetal.app"
+    }
+  },
+  "permissions": [
+    "proxy",
+    "nativeMessaging",
+    "geckoViewAddons",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  }
+}

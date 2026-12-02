@@ -99,7 +99,6 @@ class PetalApplication : Application(), androidx.work.Configuration.Provider {
         com.petal.browser.download.PetalDownloadResumer.install(this)
         instance = this
         // Initializes default user preferences and settings.
-        com.petal.browser.account.progress.PetalProgressStore.init(this)
 
         // One-time migration: purge stale Google Lens / snap photo provider preference
         try {

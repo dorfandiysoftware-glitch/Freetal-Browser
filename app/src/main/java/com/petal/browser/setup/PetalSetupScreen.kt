@@ -67,7 +67,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.preference.PreferenceManager
 import com.petal.browser.R
-import com.petal.browser.account.progress.PetalProgressStore
 import com.petal.browser.browser.PetalAdBlockEngine
 import com.petal.browser.ui.components.PetalPageBackground
 import com.petal.browser.ui.components.allSearchEngines
@@ -151,11 +150,6 @@ fun PetalSetupFlow(activity: ComponentActivity, onFinished: () -> Unit) {
                 onTheme = { theme = it },
                 onFinish = { completed, forceRecreate ->
                     val themeChanged = forceRecreate || theme != initialTheme
-                    if (completed && !sp.getBoolean(PetalSetupGate.KEY_XP_AWARDED, false)) {
-                        // Reuse Petal's existing XP system; guarded so a replayed setup never pays twice.
-                        sp.edit().putBoolean(PetalSetupGate.KEY_XP_AWARDED, true).apply()
-                        runCatching { PetalProgressStore.addXp(activity, PetalSetupGate.WELCOME_XP) }
-                    }
                     val chosenLanguage = state.language.value
                     val priorLanguage = sp.getString("sp_app_language", "system") ?: "system"
                     onFinished()
