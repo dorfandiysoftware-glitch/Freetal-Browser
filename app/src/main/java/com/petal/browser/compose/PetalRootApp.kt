@@ -103,8 +103,6 @@ import com.petal.browser.ui.components.PetalAddressBar
 import com.petal.browser.ui.components.PetalMergedBar
 import com.petal.browser.ui.components.BarPrefs
 import com.petal.browser.appleduo.appleDuoFoldEffect
-import com.petal.browser.ui.components.PetalAiChatSheet
-import com.petal.browser.ui.components.PetalAiSearchResultSheet
 import com.petal.browser.ui.components.PetalBottomNavBar
 import com.petal.browser.ui.components.PetalNavTab
 import com.petal.browser.ui.components.PetalOmniboxPage
@@ -2029,26 +2027,6 @@ fun PetalRootApp(
                         .align(if (isBottomAddressBar) Alignment.BottomCenter else Alignment.TopCenter)
                         .then(if (isBottomAddressBar) Modifier.navigationBarsPadding().imePadding() else Modifier)
                         .zIndex(11f)
-                )
-            }
-
-            // AI Chat Bottom Sheet Overlay
-            androidx.compose.animation.AnimatedVisibility(
-                visible = isAiSheetOpen,
-                enter = androidx.compose.animation.fadeIn(animationSpec = PetalSpring.calm()) +
-                        androidx.compose.animation.slideInVertically(animationSpec = PetalSpring.calm()) { it / 2 },
-                exit = androidx.compose.animation.fadeOut(animationSpec = PetalSpring.calm()) +
-                        androidx.compose.animation.slideOutVertically(animationSpec = PetalSpring.calm()) { it / 2 },
-                modifier = Modifier.fillMaxSize().zIndex(9f)
-                    .overlayBackPose(overlayPose, 0.5f, 1f)
-            ) {
-                PetalAiChatSheet(
-                    viewModel = viewModel,
-                    activeTabId = activeTab?.id.orEmpty(),
-                    activeTitle = activeTitle,
-                    activeUrl = activeUrl,
-                    isPrivate = isIncognito || (activeTab?.content?.private == true),
-                    onDismiss = { viewModel.setAiSheetOpen(false) }
                 )
             }
 

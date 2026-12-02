@@ -51,7 +51,7 @@ fun PetalPasswordExportDialog(
 
         Text(
             text = if (exportEncrypted) {
-                "Your password vault will be encrypted with a password you choose. You can restore it in Petal on any phone or after reinstalling. If you forget this password, the backup cannot be opened by anyone."
+                "Your password vault will be encrypted with a password you choose. You can restore it in Freetal on any phone or after reinstalling. If you forget this password, the backup cannot be opened by anyone."
             } else {
                 "Your password vault will be exported as a plaintext JSON file saved to your Downloads folder.\n\nKeep this file secure, as anyone with access can read the exported passwords."
             },

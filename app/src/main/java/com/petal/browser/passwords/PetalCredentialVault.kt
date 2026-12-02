@@ -649,14 +649,14 @@ object PetalCredentialVault {
     @Synchronized
     fun importWithPasswordOrThrow(content: String, password: String): Int {
         val trimmed = content.trim()
-        require(trimmed.startsWith(PASSWORD_BACKUP_MAGIC)) { "This is not a password-protected Petal backup." }
+        require(trimmed.startsWith(PASSWORD_BACKUP_MAGIC)) { "This is not a password-protected Freetal backup." }
 
         val combined = try {
             Base64.decode(trimmed.removePrefix(PASSWORD_BACKUP_MAGIC), Base64.DEFAULT)
         } catch (e: IllegalArgumentException) {
-            throw IllegalArgumentException("The Petal backup is damaged.", e)
+            throw IllegalArgumentException("The Freetal backup is damaged.", e)
         }
-        require(combined.size > SALT_LENGTH + GCM_IV_LENGTH) { "The Petal backup is incomplete." }
+        require(combined.size > SALT_LENGTH + GCM_IV_LENGTH) { "The Freetal backup is incomplete." }
 
         val salt = combined.copyOfRange(0, SALT_LENGTH)
         val iv = combined.copyOfRange(SALT_LENGTH, SALT_LENGTH + GCM_IV_LENGTH)
@@ -706,15 +706,15 @@ object PetalCredentialVault {
         val trimmed = content.trim()
         require(!isPasswordBackup(trimmed)) { "This backup is password protected. Enter its password to open it." }
         require(trimmed.startsWith(ENCRYPTED_BACKUP_MAGIC)) {
-            "This is not a valid encrypted Petal backup."
+            "This is not a valid encrypted Freetal backup."
         }
 
         val combined = try {
             Base64.decode(trimmed.removePrefix(ENCRYPTED_BACKUP_MAGIC), Base64.DEFAULT)
         } catch (e: IllegalArgumentException) {
-            throw IllegalArgumentException("The encrypted Petal backup is damaged.", e)
+            throw IllegalArgumentException("The encrypted Freetal backup is damaged.", e)
         }
-        require(combined.size > GCM_IV_LENGTH) { "The encrypted Petal backup is incomplete." }
+        require(combined.size > GCM_IV_LENGTH) { "The encrypted Freetal backup is incomplete." }
 
         val iv = combined.copyOfRange(0, GCM_IV_LENGTH)
         val ciphertext = combined.copyOfRange(GCM_IV_LENGTH, combined.size)
@@ -724,7 +724,7 @@ object PetalCredentialVault {
             cipher.doFinal(ciphertext)
         } catch (e: Exception) {
             throw IllegalStateException(
-                "This old-style backup is tied to the phone and Petal install that made it, so it cannot be opened here. Export new backups with a password.",
+                "This old-style backup is tied to the phone and Freetal install that made it, so it cannot be opened here. Export new backups with a password.",
                 e
             )
         }

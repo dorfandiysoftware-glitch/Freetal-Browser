@@ -235,7 +235,7 @@ fun DownloadSettingsScreenContent(
                                 com.petal.browser.ui.containment.PetalSettingsToggleRow(
                                     title = "Smart download routing",
                                     subtitle = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
-                                        "Sort finished downloads into Petal subfolders by type (Images, Video, Audio, Documents, Apps). Files are moved right after they complete."
+                                        "Sort finished downloads into Freetal subfolders by type (Images, Video, Audio, Documents, Apps). Files are moved right after they complete."
                                     else
                                         "Automatically sort downloaded files into subfolders by type (Images, Video, Audio, Documents, Apps)",
                                     icon = Icons.Rounded.FolderSpecial,
@@ -317,7 +317,7 @@ fun DownloadSettingsScreenContent(
                                     )
                                     Text(
                                         text = if (parallelEnabled) {
-                                            "Tap to change. More is faster on slow servers, but some hosts limit it (Petal backs off automatically). Applies to new downloads."
+                                            "Tap to change. More is faster on slow servers, but some hosts limit it (Freetal backs off automatically). Applies to new downloads."
                                         } else {
                                             "Enable Parallel downloads above to adjust connections per download."
                                         },
@@ -478,7 +478,7 @@ fun DownloadSettingsScreenContent(
                                 },
                                 content = {
                                     Text("Speed limit", style = PetalText.rowTitle, color = MaterialTheme.colorScheme.onSurface)
-                                    Text("Caps total download speed. Tap to change. Applies to downloads Petal fetches itself.", style = PetalText.rowSubtitle, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text("Caps total download speed. Tap to change. Applies to downloads Freetal fetches itself.", style = PetalText.rowSubtitle, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 },
                                 trailing = {
                                     Text(if (speedLimit == 0) "Off" else if (speedLimit >= 1024) "${speedLimit / 1024} MB/s" else "$speedLimit KB/s", style = PetalText.value, color = MaterialTheme.colorScheme.primary)
@@ -523,7 +523,7 @@ fun DownloadSettingsScreenContent(
                             )
                             else -> com.petal.browser.ui.containment.PetalSettingsToggleRow(
                                 title = "Offer to import copied links",
-                                subtitle = "When Petal opens with links on the clipboard, offer to add them. Off by default; the clipboard is only read when Petal opens.",
+                                subtitle = "When Freetal opens with links on the clipboard, offer to add them. Off by default; the clipboard is only read when Freetal opens.",
                                 icon = Icons.Rounded.FolderSpecial,
                                 checked = offerClipboard,
                                 position = rowPosition,

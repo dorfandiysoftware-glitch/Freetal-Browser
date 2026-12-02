@@ -795,7 +795,7 @@ fun PetalSupportCard(onMessage: (String) -> Unit, modifier: Modifier = Modifier)
                 }
             } else if (!consent) {
                 Text(
-                    text = "Petal Browser is built independently without trackers or corporate paywalls. By watching optional sponsor videos, you directly support open-source development and earn cosmetic rewards like Liquid Glass.",
+                    text = "Freetal Browser is built independently without trackers or corporate paywalls. By watching optional sponsor videos, you directly support open-source development and earn cosmetic rewards like Liquid Glass.",
                     style = PetalText.cardBody,
                     color = cs.onSurfaceVariant
                 )

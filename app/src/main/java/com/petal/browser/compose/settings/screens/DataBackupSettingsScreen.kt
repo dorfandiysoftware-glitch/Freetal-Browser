@@ -538,7 +538,7 @@ fun DataBackupSettingsScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
-                        "Choose a password to protect the file. You will need the same password to import it. Petal cannot recover it.",
+                        "Choose a password to protect the file. You will need the same password to import it. Freetal cannot recover it.",
                         style = PetalText.dialogBody,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

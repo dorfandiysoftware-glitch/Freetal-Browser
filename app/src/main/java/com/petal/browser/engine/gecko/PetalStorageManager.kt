@@ -80,7 +80,7 @@ object PetalStorageManager {
                 action.open(true)
                 action.optimizeDatabase()
                 action.close()
-                Log.d(TAG, "Successfully compacted Petal SQLite databases")
+                Log.d(TAG, "Successfully compacted Freetal SQLite databases")
             } catch (t: Throwable) {
                 Log.w(TAG, "Database optimization skipped or failed: ${t.message}")
             }

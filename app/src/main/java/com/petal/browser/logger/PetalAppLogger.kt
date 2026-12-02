@@ -387,7 +387,7 @@ object PetalAppLogger {
     // Simulates a test crash for Developer & Debug validation (like Essentials).
     @JvmStatic
     fun simulateCrash() {
-        throw RuntimeException("Simulated test crash from Petal Browser Developer Options")
+        throw RuntimeException("Simulated test crash from Freetal Browser Developer Options")
     }
 
     // Generates a GitHub Issue URL pre-filled with the crash trace and device diagnostics.
@@ -504,8 +504,8 @@ object PetalAppLogger {
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "application/zip"
                 putExtra(Intent.EXTRA_STREAM, uri)
-                putExtra(Intent.EXTRA_SUBJECT, "Petal Browser Diagnostic Logs (${zipFile.name})")
-                putExtra(Intent.EXTRA_TEXT, "Attached Petal Browser diagnostic logs ZIP bundle.")
+                putExtra(Intent.EXTRA_SUBJECT, "Freetal Browser Diagnostic Logs (${zipFile.name})")
+                putExtra(Intent.EXTRA_TEXT, "Attached Freetal Browser diagnostic logs ZIP bundle.")
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
             val chooser = Intent.createChooser(shareIntent, "Export Diagnostic Logs (.zip)")

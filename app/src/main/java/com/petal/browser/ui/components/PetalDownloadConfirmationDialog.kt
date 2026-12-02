@@ -587,7 +587,7 @@ object PetalDownloadDialogBridge {
                                         null, null, referrerUrl
                                     )
                                     if (!launched) {
-                                        com.petal.browser.view.PetalToast.show(activity, "No external downloader found, downloading in Petal")
+                                        com.petal.browser.view.PetalToast.show(activity, "No external downloader found, downloading in Freetal")
                                         onConfirmDownload(guessedFileName)
                                     }
                                 }

@@ -276,7 +276,7 @@ fun PetalBottomNavBar(
     // AI lives on the home page only; the Search button is for every other page (unless hidden).
     val onHomePage = selectedTab == PetalNavTab.HOME || selectedTab == PetalNavTab.AI
     val searchAllowed = showSearch && !onHomePage && navSearchStyle != NavSearchButtonStyle.HIDDEN
-    val aiShift = if (onHomePage) 1 else 0
+    val aiShift = 0
     val ambientGlassSource = com.petal.browser.ui.glass.LocalPetalGlassSource.current
     val resolvedGlassSource = if (isHomeTab || isPreview) null else (glassSource ?: ambientGlassSource ?: (context as? android.app.Activity)?.findViewById<android.view.View>(com.petal.browser.R.id.gecko_engine_content))
 
@@ -393,7 +393,7 @@ fun PetalBottomNavBar(
                         onBookmarksClick = callbacks.onBookmarksClick,
                         onDownloadsClick = callbacks.onDownloadsClick,
                         includeSearch = centerSearch,
-                        includeAi = onHomePage,
+                        includeAi = false,
                         swipeTabsEnabled = navSwipeEnabled,
                         midSlot = midSlot,
                         enabled = navInteractive,
@@ -418,7 +418,7 @@ fun PetalBottomNavBar(
                         onDownloadsClick = callbacks.onDownloadsClick,
                         compact = separateSearch,
                         includeSearch = centerSearch,
-                        includeAi = onHomePage,
+                        includeAi = false,
                         swipeTabsEnabled = navSwipeEnabled,
                         midSlot = midSlot,
                         enabled = navInteractive,
@@ -580,37 +580,6 @@ fun PetalBottomNavBar(
                         onClick = callbacks.onHomeClick,
                         onLongClick = callbacks.onHistoryClick
                     )
-
-                    if (onHomePage) {
-                    ExpressiveNavTabItem(
-                        selected = selectedTab == PetalNavTab.AI,
-                        label = stringResource(R.string.bar_ai),
-                        index = 1,
-                        isLiquidGlass = isLiquidGlass,
-                        enabled = navInteractive,
-                        showLabel = showLabels,
-                        modifier = Modifier.weight(1f),
-                        icon = { isSelected, tint ->
-                            val iconScale by animateFloatAsState(
-                                targetValue = if (isSelected) 1.18f else 1.0f,
-                                animationSpec = PetalSpring.calm(),
-                                label = "ai_expressive_scale"
-                            )
-                            Icon(
-                                imageVector = Icons.Rounded.AutoAwesome,
-                                contentDescription = null,
-                                tint = tint,
-                                modifier = Modifier
-                                    .size(24.dp)
-                                    .graphicsLayer {
-                                        scaleX = iconScale
-                                        scaleY = iconScale
-                                    }
-                            )
-                        },
-                        onClick = callbacks.onAiClick
-                    )
-                    }
 
                     ExpressiveNavTabItem(
                         selected = selectedTab == PetalNavTab.NEW_TAB,

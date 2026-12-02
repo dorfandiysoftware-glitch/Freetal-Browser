@@ -338,7 +338,7 @@ fun PetalPasswordsScreen(
                                         // 1. Vault Security Hero Card
                                         item {
                                             PetalStatusHeroCard(
-                                                title = "Petal Secure Vault",
+                                                title = "Freetal Secure Vault",
                                                 subtitle = "${credentials.size} saved logins • Hardware Keystore AES-256",
                                                 statusText = if (isWriteBlocked) "Read-Only" else "Encrypted",
                                                 icon = Icons.Rounded.Security,
@@ -524,7 +524,7 @@ fun PetalPasswordsScreen(
                                                             )
                                                             Text(
                                                                 text = if (searchQuery.isBlank())
-                                                                    "Logins saved in Petal or imported from Chrome, Firefox, or Bitwarden will appear here."
+                                                                    "Logins saved in Freetal or imported from Chrome, Firefox, or Bitwarden will appear here."
                                                                 else "Try searching for a different domain, username, or note.",
                                                                 style = PetalText.pageSubtitle,
                                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,

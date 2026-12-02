@@ -624,7 +624,7 @@ fun PrivacySettingsScreenContent(
                             variant = privacyRowVariants[0],
                             position = PetalGroupPosition.MIDDLE,
                             title = "Clear Data on Exit",
-                            subtitle = "Automatically purge cache, cookies, and browsing sessions when closing Petal",
+                            subtitle = "Automatically purge cache, cookies, and browsing sessions when closing Freetal",
                             icon = Icons.Rounded.DeleteSweep,
                             checked = clearOnExit,
                             onCheckedChange = onClearOnExitChange
@@ -633,7 +633,7 @@ fun PrivacySettingsScreenContent(
                         PetalGroupNavigationRow(
                             variant = privacyRowVariants[1],
                             title = "App Lock",
-                            subtitle = "Fingerprint or passcode protection for Petal",
+                            subtitle = "Fingerprint or passcode protection for Freetal",
                             position = PetalGroupPosition.MIDDLE,
                             onClick = onNavigateToAppLock,
                             leadingIcon = { Icon(Icons.Rounded.Lock, contentDescription = null) }

@@ -121,7 +121,7 @@ object PetalFolderSync {
     }
 
     fun deviceName(c: Context): String =
-        prefs(c).getString(KEY_DEVICE_NAME, null)?.takeIf { it.isNotBlank() } ?: "Petal on ${Build.MODEL}"
+        prefs(c).getString(KEY_DEVICE_NAME, null)?.takeIf { it.isNotBlank() } ?: "Freetal on ${Build.MODEL}"
 
     fun setDeviceName(c: Context, name: String) = prefs(c).edit().putString(KEY_DEVICE_NAME, name.trim().take(40)).apply()
 
@@ -314,7 +314,7 @@ object PetalFolderSync {
             val plain = try {
                 PetalSyncCrypto.decrypt(remoteBytes, pass)
             } catch (_: IllegalArgumentException) {
-                throw SyncException("That folder already has a file named $FILE_NAME that isn't a Petal sync file. Nothing was changed.")
+                throw SyncException("That folder already has a file named $FILE_NAME that isn't a Freetal sync file. Nothing was changed.")
             } ?: throw SyncException("Wrong passphrase for the data in this folder. Nothing was changed.")
             remote = JSONObject(String(plain, Charsets.UTF_8))
         }
@@ -797,7 +797,7 @@ object PetalFolderSync {
                 }
             }
         } catch (e: SecurityException) {
-            throw SyncException("Petal lost access to the sync folder. Choose the folder again.")
+            throw SyncException("Freetal lost access to the sync folder. Choose the folder again.")
         } catch (e: IllegalArgumentException) {
             throw SyncException("The sync folder is no longer available. Choose the folder again.")
         }
@@ -847,7 +847,7 @@ object PetalFolderSync {
                 }
             }
         } catch (e: SecurityException) {
-            throw SyncException("Petal lost access to the sync folder. Choose the folder again.")
+            throw SyncException("Freetal lost access to the sync folder. Choose the folder again.")
         } catch (e: IllegalArgumentException) {
             throw SyncException("The sync folder is no longer available. Choose the folder again.")
         }
@@ -874,7 +874,7 @@ object PetalFolderSync {
                     val plain = try {
                         PetalSyncCrypto.decrypt(bytes, oldPass.toCharArray())
                     } catch (_: IllegalArgumentException) {
-                        throw SyncException("The file in that folder isn't a Petal sync file.")
+                        throw SyncException("The file in that folder isn't a Freetal sync file.")
                     } ?: throw SyncException("The current passphrase is wrong. Nothing was changed.")
                     writeAtomic(app, tree, FILE_NAME, PetalSyncCrypto.encrypt(plain, newPass.toCharArray()))
                 }

@@ -105,7 +105,7 @@ fun PetalFeedbackSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             PetalSheetHeader(
-                title = if (isAutoPrompt) "Enjoying Petal?" else "Rate & Star Petal",
+                title = if (isAutoPrompt) "Enjoying Freetal?" else "Rate & Star Freetal",
                 subtitle = "Review on Google Play or star dorfandiysoftware-glitch/Freetal-Browser on GitHub",
                 leading = {
                     val badgeContainer = cs.primaryContainer
@@ -287,7 +287,7 @@ fun PetalFeedbackSheet(
                     exit = fadeOut(PetalSpring.calm()) + shrinkVertically(PetalSpring.calm())
                 ) {
                     Text(
-                        text = "Thank you! Your stars help others discover Petal on Google Play and support open-source development on GitHub.",
+                        text = "Thank you! Your stars help others discover Freetal on Google Play and support open-source development on GitHub.",
                         style = PetalText.rowSubtitle,
                         color = cs.primary,
                         modifier = Modifier.padding(top = 10.dp)
@@ -341,9 +341,9 @@ fun PetalFeedbackSheet(
                             } else {
                                 PetalFeedbackManager.requestPlayReview(activity, context) { openedFallback ->
                                     if (openedFallback) {
-                                        onMessage("Opening Petal on Google Play")
+                                        onMessage("Opening Freetal on Google Play")
                                     } else {
-                                        onMessage("Thanks for rating Petal!")
+                                        onMessage("Thanks for rating Freetal!")
                                     }
                                 }
                                 onDismiss()
@@ -428,7 +428,7 @@ fun PetalFeedbackSheet(
                             PetalFeedbackManager.markGitHubStarred(sp)
                             githubStarred = true
                             PetalFeedbackManager.openGitHubRepo(context)
-                            onMessage("Opening Petal on GitHub — tap ★ Star to support!")
+                            onMessage("Opening Freetal on GitHub — tap ★ Star to support!")
                             onDismiss()
                         },
                         onMenuClick = { githubMenuExpanded = true },

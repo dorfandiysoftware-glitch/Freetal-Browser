@@ -169,7 +169,7 @@ class PetalPlayUpdateManager private constructor(private val context: Context) {
             }
         } else {
             if (!isLaunchCheck) {
-                Toast.makeText(activity, "Petal is up to date", Toast.LENGTH_SHORT).show()
+                Toast.makeText(activity, "Freetal is up to date", Toast.LENGTH_SHORT).show()
             }
         }
     }

@@ -30,7 +30,7 @@ object BrowserGestureHandler {
             }
             "03" -> {
                 if (activity.fullscreenHolder != null || activity.customView != null || activity.videoView != null) {
-                    Log.v(TAG, "Petal in fullscreen mode")
+                    Log.v(TAG, "Freetal in fullscreen mode")
                 } else if (geckoView != null && geckoView.canGoBack()) {
                     prefs.edit().putBoolean("backPressed", true).apply()
                     geckoView.goBack()

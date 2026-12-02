@@ -386,8 +386,8 @@ fun PetalOverflowMenuSheet(
                 pageUrl.contains("petal_home.html") ||
                 pageUrl.startsWith("file:///android_asset/") ||
                 pageTitle.equals("Petal", ignoreCase = true) ||
-                pageTitle.equals("Petal Home", ignoreCase = true) ||
-                pageTitle.equals("Petal Start", ignoreCase = true) ||
+                pageTitle.equals("Freetal Home", ignoreCase = true) ||
+                pageTitle.equals("Freetal Start", ignoreCase = true) ||
                 com.petal.browser.unit.PetalBrowserUtils.isHomePage(pageUrl)
             }
 

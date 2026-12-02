@@ -154,7 +154,7 @@ fun PetalBlurSettingsSection(targetHighlightId: String? = null) {
                     PetalBlurMode.SYSTEM -> "Using system blur."
                     PetalBlurMode.IN_APP ->
                         if (method == PetalBlurMethod.AUTO && !osAvailable)
-                            "System blur is switched off on this device, so Petal uses its own in-app blur."
+                            "System blur is switched off on this device, so Freetal uses its own in-app blur."
                         else "Using in-app blur."
                     PetalBlurMode.NONE ->
                         "System blur isn't available on this device or in battery saver; a dim is used instead. Try Auto or In-app."

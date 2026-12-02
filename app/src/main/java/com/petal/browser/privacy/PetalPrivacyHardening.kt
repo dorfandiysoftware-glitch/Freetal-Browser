@@ -75,7 +75,7 @@ object PetalPrivacyHardening {
         val webrtcProtect = isWebRtcLeakProtectionEnabled(sp)
 
         val sb = StringBuilder()
-        sb.appendLine("// ── Petal Browser Hardened Privacy Profile: ${profile.name} ──")
+        sb.appendLine("// ── Freetal Browser Hardened Privacy Profile: ${profile.name} ──")
 
         // 1. Telemetry & Metrics Severed (Mull / IronFox / LibreWolf)
         sb.appendLine("""

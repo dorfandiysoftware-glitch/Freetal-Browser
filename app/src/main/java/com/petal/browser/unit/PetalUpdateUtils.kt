@@ -169,7 +169,7 @@ object PetalUpdateUtils {
                                 activity,
                                 PetalUpdateInfo(
                                     getAppVersion(activity),
-                                    "You are currently running the latest build of Petal Browser.",
+                                    "You are currently running the latest build of Freetal Browser.",
                                     "",
                                     GITHUB_RELEASES_PAGE,
                                     false
@@ -189,7 +189,7 @@ object PetalUpdateUtils {
                             activity,
                             PetalUpdateInfo(
                                 getAppVersion(activity),
-                                "You are currently running the latest build of Petal Browser.",
+                                "You are currently running the latest build of Freetal Browser.",
                                 "",
                                 GITHUB_RELEASES_PAGE,
                                 false
@@ -213,7 +213,7 @@ object PetalUpdateUtils {
                     "App Updates",
                     NotificationManager.IMPORTANCE_HIGH
                 ).apply {
-                    description = "Notifications for new Petal Browser updates and releases"
+                    description = "Notifications for new Freetal Browser updates and releases"
                 }
                 nm.createNotificationChannel(channel)
             }
@@ -241,7 +241,7 @@ object PetalUpdateUtils {
 
             val builder = NotificationCompat.Builder(context, channelId)
                 .setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle("Petal Browser $latestTag Available!")
+                .setContentTitle("Freetal Browser $latestTag Available!")
                 .setContentText(body)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(body))
                 .setPriority(NotificationCompat.PRIORITY_HIGH)

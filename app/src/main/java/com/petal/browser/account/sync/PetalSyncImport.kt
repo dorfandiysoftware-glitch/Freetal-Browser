@@ -71,7 +71,7 @@ object PetalSyncImport {
 
             if (bytes == null || !PetalSyncCrypto.isPetalFile(bytes)) {
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(activity, "That isn't a valid Petal sync file.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(activity, "That isn't a valid Freetal sync file.", Toast.LENGTH_LONG).show()
                 }
                 return@launch
             }
@@ -117,7 +117,7 @@ object PetalSyncImport {
         box.addView(passwords)
 
         val dialog = AlertDialog.Builder(activity)
-            .setTitle("Open Petal sync file")
+            .setTitle("Open Freetal sync file")
             .setView(box)
             .setPositiveButton("Add", null)
             .setNegativeButton(android.R.string.cancel, null)

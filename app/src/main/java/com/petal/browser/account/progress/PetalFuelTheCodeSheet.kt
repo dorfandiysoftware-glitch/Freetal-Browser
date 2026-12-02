@@ -93,7 +93,7 @@ fun PetalFuelTheCodeSheet(
             )
 
             Text(
-                text = "Petal Browser is 100% free, independent, and open source with zero advertisements. Support continued development and future updates with direct payment support via Telegram.",
+                text = "Freetal Browser is 100% free, independent, and open source with zero advertisements. Support continued development and future updates with direct payment support via Telegram.",
                 style = PetalText.pageSubtitle,
                 color = cs.onSurfaceVariant,
                 textAlign = TextAlign.Center,

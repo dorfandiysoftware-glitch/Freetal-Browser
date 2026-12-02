@@ -219,7 +219,7 @@ fun AddressBarSettingsScreen(
                     Spacer(Modifier.height(8.dp))
 
                     val previewUrl = if (previewIsHome) "about:home" else "https://petal.browser.org/docs/guide?ref=bar"
-                    val previewTitle = if (previewIsHome) "Petal Home" else "Petal Browser — Guide"
+                    val previewTitle = if (previewIsHome) "Freetal Home" else "Freetal Browser — Guide"
                     val isBottomPos = position == AddressBarPosition.BOTTOM
                     val showPreviewNav = previewIsHome || (!isMerge && navShowOnPages)
                     val isCollapsedNow = previewCollapsed && hideBarsOnScroll && !previewIsHome
@@ -353,7 +353,7 @@ fun AddressBarSettingsScreen(
                                 ) {
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = if (previewIsHome) "Petal Home Wallpaper & Shortcuts" else "petal.browser.org — Article Viewport",
+                                            text = if (previewIsHome) "Freetal Home Wallpaper & Shortcuts" else "petal.browser.org — Article Viewport",
                                             style = PetalText.badge,
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
@@ -1107,7 +1107,7 @@ fun AddressBarSettingsScreen(
 }
 
 private fun getActionDescription(action: BarAction): String = when (action) {
-    BarAction.AI -> "Ask Petal AI assistant about this page"
+    BarAction.AI -> "Ask Freetal AI assistant about this page"
     BarAction.TABS -> "Switch, view and manage open tabs"
     BarAction.NEW_TAB -> "Instantly open a fresh new tab"
     BarAction.HOME -> "Navigate directly to your home start page"

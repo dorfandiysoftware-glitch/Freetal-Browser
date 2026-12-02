@@ -163,9 +163,9 @@ fun AppIconSettingsScreen(
                     val selectedName = stringResource(selected.labelRes)
                     Text(
                         text = if (selected != activeIcon) {
-                            "The new $selectedName icon appears after you close Petal."
+                            "The new $selectedName icon appears after you close Freetal."
                         } else {
-                            "The new icon appears after you close Petal."
+                            "The new icon appears after you close Freetal."
                         },
                         style = MaterialTheme.typography.labelSmall,
                         color = if (selected != activeIcon) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -184,7 +184,7 @@ fun AppIconSettingsScreen(
                         Triple(
                             PetalSplashState.STYLE_INTRO,
                             "App Intro",
-                            "Animated icon splash matched to your chosen Petal icon"
+                            "Animated icon splash matched to your chosen Freetal icon"
                         ),
                         Triple(
                             PetalSplashState.STYLE_QUANTUM,

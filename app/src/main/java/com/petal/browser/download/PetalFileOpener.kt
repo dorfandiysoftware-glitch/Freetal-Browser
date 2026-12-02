@@ -13,10 +13,10 @@ import java.util.Locale
 /**
  * Universal dispatcher for opening files directly using Petal's built-in features:
  * - APK packages -> Android system package installer
- * - PDF documents -> PdfViewerActivity ("Petal PDF Viewer")
- * - Video & Audio -> MediaPlayerActivity ("Petal Media Player" with wavy controls)
- * - Images -> ImageViewerActivity ("Petal Image Viewer")
- * - Text, Code, Documents & Archives -> FileViewerActivity ("Petal File Viewer")
+ * - PDF documents -> PdfViewerActivity ("Freetal PDF Viewer")
+ * - Video & Audio -> MediaPlayerActivity ("Freetal Media Player" with wavy controls)
+ * - Images -> ImageViewerActivity ("Freetal Image Viewer")
+ * - Text, Code, Documents & Archives -> FileViewerActivity ("Freetal File Viewer")
  * - Fallback -> Android system ACTION_VIEW
  */
 object PetalFileOpener {

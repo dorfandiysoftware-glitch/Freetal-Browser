@@ -269,7 +269,7 @@ fun PetalBrowserStoreScreen(
                                                 coroutineScope.launch {
                                                     snackbarHostState.showSnackbar(
                                                         when {
-                                                            success -> "Added ${addon.name} to Petal"
+                                                            success -> "Added ${addon.name} to Freetal"
                                                             message == "Installation was canceled." -> "Canceled installing ${addon.name}"
                                                             !message.isNullOrBlank() -> "${addon.name}: $message"
                                                             else -> "Failed to install ${addon.name}"
@@ -429,7 +429,7 @@ private fun StoreExtensionsPage(
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "Curated add-ons verified for Petal GeckoView with 1-tap installation.",
+                                    text = "Curated add-ons verified for Freetal GeckoView with 1-tap installation.",
                                     style = PetalText.cardBody,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -893,7 +893,7 @@ private fun StoreFilterListsPage(
                     )
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Petal Shield Filters",
+                            text = "Freetal Shield Filters",
                             style = PetalText.cardTitle,
                             color = MaterialTheme.colorScheme.onSurface
                         )

@@ -24,7 +24,6 @@ object PetalQuickSettingsManager {
     val TILES: List<PetalTileInfo> = listOf(
         PetalTileInfo("new_tab", R.string.quick_tile_new_tab_label, R.string.quick_tile_new_tab_subtitle, R.drawable.ic_tile_new_tab, PetalNewTabTileService::class.java),
         PetalTileInfo("incognito", R.string.quick_tile_incognito_label, R.string.quick_tile_incognito_subtitle, R.drawable.ic_tile_incognito, PetalIncognitoTileService::class.java),
-        PetalTileInfo("ai_search", R.string.quick_tile_ai_search_label, R.string.quick_tile_ai_search_subtitle, R.drawable.ic_tile_ai, PetalAiSearchTileService::class.java),
         PetalTileInfo("scanner", R.string.quick_tile_scanner_label, R.string.quick_tile_scanner_subtitle, R.drawable.ic_tile_scanner, PetalScannerTileService::class.java),
         PetalTileInfo("lens", R.string.quick_tile_lens_label, R.string.quick_tile_lens_subtitle, R.drawable.ic_tile_lens, PetalLensTileService::class.java),
         PetalTileInfo("snap_camera", R.string.quick_tile_snap_camera_label, R.string.quick_tile_snap_camera_subtitle, R.drawable.ic_tile_camera, PetalSnapCameraTileService::class.java),

@@ -981,7 +981,7 @@ object PetalBackupManager {
         if (restoreSettings) parts.add("settings" + if (filesRestored > 0) " + $filesRestored files" else "")
         val head = "Restored: " + parts.joinToString(", ")
         val tail = if (problems.isEmpty()) "" else " (could not restore: ${problems.joinToString()})"
-        val hint = if (restoreSettings && prefsFiles > 0) ". Restart Petal to apply all settings." else "."
+        val hint = if (restoreSettings && prefsFiles > 0) ". Restart Freetal to apply all settings." else "."
         return head + tail + hint
     }
 

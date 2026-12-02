@@ -1135,7 +1135,7 @@ fun PetalWebsiteGroup(
     val items = remember {
         listOf(
             HelpLegalItem(
-                "Petal Website", "Features, screenshots and release news",
+                "Freetal Website", "Features, screenshots and release news",
                 PetalWebLinks.WEBSITE,
                 Icons.Rounded.Language, PetalBadgeVariant.PRIMARY
             ),
@@ -1213,12 +1213,12 @@ fun HelpLegalGroup(
                 isCustomAction = true
             ),
             HelpLegalItem(
-                "Privacy Policy", "How Petal handles and protects your data",
+                "Privacy Policy", "How Freetal handles and protects your data",
                 PetalWebLinks.PRIVACY_POLICY,
                 Icons.Rounded.PrivacyTip, PetalBadgeVariant.SURFACE_TONAL
             ),
             HelpLegalItem(
-                "Terms of Use", "The rules for using Petal",
+                "Terms of Use", "The rules for using Freetal",
                 PetalWebLinks.TERMS,
                 Icons.Rounded.Description, PetalBadgeVariant.SURFACE_TONAL
             ),
@@ -1233,7 +1233,7 @@ fun HelpLegalGroup(
                 Icons.Rounded.Balance, PetalBadgeVariant.SURFACE_TONAL
             ),
             HelpLegalItem(
-                "Code of Conduct", "How the Petal community works together",
+                "Code of Conduct", "How the Freetal community works together",
                 PetalWebLinks.CODE_OF_CONDUCT,
                 Icons.Rounded.Handshake, PetalBadgeVariant.SURFACE_TONAL
             ),
@@ -1243,7 +1243,7 @@ fun HelpLegalGroup(
                 Icons.Rounded.Palette, PetalBadgeVariant.SECONDARY
             ),
             HelpLegalItem(
-                "Architecture", "How Petal is built on GeckoView",
+                "Architecture", "How Freetal is built on GeckoView",
                 PetalWebLinks.ARCHITECTURE,
                 Icons.Rounded.Layers, PetalBadgeVariant.SECONDARY
             ),

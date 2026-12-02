@@ -370,7 +370,7 @@ fun PetalAdBlockSettingsScreen(
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = if (isShieldEnabled) "Petal Shield Active" else "Petal Shield Disabled",
+                                text = if (isShieldEnabled) "Freetal Shield Active" else "Freetal Shield Disabled",
                                 style = PetalText.cardTitle,
                                 color = heroTitleColor
                             )

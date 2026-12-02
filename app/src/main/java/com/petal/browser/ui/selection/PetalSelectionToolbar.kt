@@ -524,7 +524,7 @@ fun PetalSelectionToolbarSettingsSection(targetHighlightId: String? = null) {
         )
         PetalSettingsToggleRow(
             title = "Custom selection toolbar",
-            subtitle = "Replace the system toolbar with Petal's own",
+            subtitle = "Replace the system toolbar with Freetal's own",
             icon = Icons.Rounded.AutoAwesome,
             checked = enabled,
             position = PetalGroupPosition.SINGLE,

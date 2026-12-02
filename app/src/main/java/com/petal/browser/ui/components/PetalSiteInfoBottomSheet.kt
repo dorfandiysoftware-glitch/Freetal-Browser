@@ -175,7 +175,7 @@ fun PetalSiteInfoBottomSheet(
                 securityHost != null && isHttps ->
                     "Host: $securityHost\nYour connection is encrypted and verified."
                 isHttps -> "Your information is encrypted when sent to this site."
-                isInternalPage -> "This page is part of Petal Browser and does not send network data."
+                isInternalPage -> "This page is part of Freetal Browser and does not send network data."
                 isHttp -> "You should not enter sensitive info on this site (unencrypted HTTP)."
                 else -> "Security information is unavailable for this page."
             }

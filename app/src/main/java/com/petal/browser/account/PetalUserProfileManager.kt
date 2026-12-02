@@ -33,7 +33,7 @@ object PetalUserProfileManager {
     private const val KEY_CUSTOM_AVATAR_URI = "sp_user_custom_avatar_uri"
     private const val KEY_BIO = "sp_user_bio"
     private const val KEY_ACCENT = "sp_user_accent"
-    private const val DEFAULT_NAME = "Petal Explorer"
+    private const val DEFAULT_NAME = "Freetal Explorer"
     private const val AVATAR_FILE = "petal_user_avatar.png"
 
     const val MAX_NAME = 30

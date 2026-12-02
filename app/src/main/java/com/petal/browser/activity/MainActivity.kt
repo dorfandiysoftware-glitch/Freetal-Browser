@@ -569,10 +569,6 @@ class MainActivity : FragmentActivity(), BrowserController {
         viewModel.openSettings(category ?: SettingsCategory.OVERVIEW)
     }
 
-    fun openApiIntegrationsHub() {
-        viewModel.openSettings(SettingsCategory.API_INTEGRATIONS)
-    }
-
     fun showDownloads() {
         viewModel.openDownloads()
     }
@@ -813,7 +809,7 @@ class MainActivity : FragmentActivity(), BrowserController {
             savePageOffline()
             return
         }
-        val jobName = "${curTitle.ifBlank { "Petal Web Document" }} Document"
+        val jobName = "${curTitle.ifBlank { "Freetal Web Document" }} Document"
         val adapter = object : android.print.PrintDocumentAdapter() {
             override fun onLayout(
                 oldAttributes: android.print.PrintAttributes?,
@@ -1293,7 +1289,7 @@ class MainActivity : FragmentActivity(), BrowserController {
         if (Intent.ACTION_PROCESS_TEXT == action) {
             val text = intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString()
             if (!text.isNullOrBlank()) {
-                viewModel.openAiSheet(query = "", selectedQuote = text)
+                addAlbum(text.take(24), com.petal.browser.unit.PetalBrowserUtils.queryWrapper(this, text), true)
             }
             return
         }
@@ -1388,7 +1384,7 @@ class MainActivity : FragmentActivity(), BrowserController {
                     val text = intent.getStringExtra(Intent.EXTRA_TEXT)
                     if (!text.isNullOrBlank()) {
                         viewModel.dismissAllOverlays()
-                        com.petal.browser.live.PetalLiveActionBus.postSimple(com.petal.browser.live.LiveEventKind.SHARED_TO_PETAL, "shared", "Shared to Petal", text.take(60))
+                        com.petal.browser.live.PetalLiveActionBus.postSimple(com.petal.browser.live.LiveEventKind.SHARED_TO_PETAL, "shared", "Shared to Freetal", text.take(60))
                         viewModel.loadUrl(text)
                     }
                 }

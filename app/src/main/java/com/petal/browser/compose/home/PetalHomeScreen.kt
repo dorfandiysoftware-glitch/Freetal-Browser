@@ -1343,20 +1343,6 @@ private fun PetalSearchBar(onSearch: (String) -> Unit) {
                 )
                 Spacer(Modifier.width(2.dp))
 
-                IconButton(
-                    onClick = {
-                        if (activity != null) {
-                            com.petal.browser.ui.components.PetalAiSearchBridge.showAiSearchResult(activity, "")
-                        }
-                    },
-                    modifier = Modifier.size(36.dp)
-                ) {
-                    Icon(
-                        Icons.Rounded.AutoAwesome,
-                        contentDescription = stringResource(R.string.ui_petal_ai),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
 
                 IconButton(
                     onClick = {
@@ -1438,7 +1424,7 @@ private object PetalSessionGreeting {
 @Composable
 private fun PetalGreetingTagline(profile: com.petal.browser.account.PetalUserProfile) {
     val context = LocalContext.current
-    val username = profile.displayName.ifBlank { "Petal Explorer" }
+    val username = profile.displayName.ifBlank { "Freetal Explorer" }
 
     var updateWelcomeMessage by remember { mutableStateOf<String?>(null) }
 
@@ -1449,7 +1435,7 @@ private fun PetalGreetingTagline(profile: com.petal.browser.account.PetalUserPro
             val lastSeenVersion = sp.getString("sp_last_seen_welcome_version", "")
             if (!currentVersion.isNullOrBlank() && currentVersion != lastSeenVersion) {
                 sp.edit().putString("sp_last_seen_welcome_version", currentVersion).apply()
-                updateWelcomeMessage = "Welcome to Petal v$currentVersion! 🎉 Enjoy the latest updates."
+                updateWelcomeMessage = "Welcome to Freetal v$currentVersion! 🎉 Enjoy the latest updates."
             }
         } catch (e: Throwable) {
             e.printStackTrace()

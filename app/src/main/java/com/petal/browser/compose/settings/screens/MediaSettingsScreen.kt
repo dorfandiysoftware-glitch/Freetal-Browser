@@ -192,7 +192,7 @@ fun MediaSettingsScreen(
                     PetalSettingsToggleRow(
                         position = PetalGroupPosition.MIDDLE,
                         title = "Background Media Playback",
-                        subtitle = "Keep audio playing when switching apps, minimizing Petal, or locking the device",
+                        subtitle = "Keep audio playing when switching apps, minimizing Freetal, or locking the device",
                         icon = Icons.Rounded.GraphicEq,
                         checked = backgroundPlay,
                         onCheckedChange = { checked ->

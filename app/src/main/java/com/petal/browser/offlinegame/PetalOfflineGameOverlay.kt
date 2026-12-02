@@ -105,7 +105,7 @@ class PetalOfflineGameModel(url: String?, hostError: Boolean) {
 }
 
 /**
- * Hosts "Petal Hop" over a tab whose main-frame load failed because of connectivity. It mirrors the
+ * Hosts "Freetal Hop" over a tab whose main-frame load failed because of connectivity. It mirrors the
  * crash-overlay helper: the tab view owns the returned [View] and removes it again with [dismiss].
  */
 object PetalOfflineGameOverlay {

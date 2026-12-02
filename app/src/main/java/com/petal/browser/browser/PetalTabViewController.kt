@@ -1016,9 +1016,9 @@ class PetalTabViewController private constructor(
         dismissOfflineGame()
         val rawUrl = url.trim()
         if (rawUrl.isEmpty()) return
-        if (rawUrl.equals("Petal Home", ignoreCase = true) || rawUrl.equals("Petal Start", ignoreCase = true)) {
+        if (rawUrl.equals("Freetal Home", ignoreCase = true) || rawUrl.equals("Freetal Start", ignoreCase = true)) {
             pageUrl = "about:blank"
-            pageTitle = "Petal Home"
+            pageTitle = "Freetal Home"
             observedSession?.loadUrl("about:blank")
             publishState()
             return
@@ -1054,7 +1054,7 @@ class PetalTabViewController private constructor(
         ) {
             pendingNavUrl = null
             pageUrl = "about:blank"
-            pageTitle = "Petal Home"
+            pageTitle = "Freetal Home"
             observedSession?.loadUrl("about:blank")
         } else {
             applyPageSettings(targetUrl)
@@ -2330,7 +2330,7 @@ class PetalTabViewController private constructor(
 
     private fun recordHistoryVisit(targetUrl: String, titleToRecord: String? = null, force: Boolean = false) {
         val rawTitle = titleToRecord ?: pageTitle
-        val effectiveTitle = if (rawTitle.isBlank() || rawTitle == "Petal Start" || rawTitle == "Petal Home") {
+        val effectiveTitle = if (rawTitle.isBlank() || rawTitle == "Freetal Start" || rawTitle == "Freetal Home") {
             try {
                 val host = android.net.Uri.parse(targetUrl).host
                 if (!host.isNullOrBlank()) host else targetUrl

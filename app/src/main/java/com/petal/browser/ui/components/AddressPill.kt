@@ -61,7 +61,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.preference.PreferenceManager
 import com.petal.browser.ui.theme.PetalText
-import com.petal.browser.compose.ai.PetalAiResearchEngine
 import com.petal.browser.database.HistoryBookmarkContract
 import com.petal.browser.database.HistoryBookmarkRepository
 import com.petal.browser.database.Record
@@ -253,7 +252,6 @@ fun AddressPill(
         Column(modifier = Modifier.fillMaxWidth()) {
             val translateController = rememberTranslateChipController()
             val extensionActions = rememberExtensionChipActions(url)
-            val isProperSite = remember(url) { PetalAiResearchEngine.isProperWebSite(url) }
             val isBookmarked by rememberIsBookmarked(url)
             val bookmarkScope = rememberCoroutineScope()
             var showPillOverflowMenu by remember { mutableStateOf(false) }
@@ -287,7 +285,7 @@ fun AddressPill(
 
                 // Classic right-side action is exclusively for Classic split mode; Merge Bar configures AI/Bookmark directly.
                 val showRightAction = !inMergedBar && !isBlankOrSearch && when (addressBarAction.uppercase()) {
-                    "AI" -> isProperSite
+                    "AI" -> false
                     "BOOKMARK" -> true
                     else -> false
                 }

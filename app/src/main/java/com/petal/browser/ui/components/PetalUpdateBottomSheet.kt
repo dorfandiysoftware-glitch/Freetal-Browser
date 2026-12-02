@@ -535,9 +535,9 @@ fun PetalUpdateSheetContent(
 
                 Text(
                     text = if (updateInfo.isUpdateAvailable) {
-                        "Petal Browser ${updateInfo.versionName}"
+                        "Freetal Browser ${updateInfo.versionName}"
                     } else {
-                        "Petal Browser is Up to Date"
+                        "Freetal Browser is Up to Date"
                     },
                     style = PetalText.sheetTitle,
                     textAlign = TextAlign.Center
@@ -811,7 +811,7 @@ fun PetalUpdateSheetContent(
                                         style = PetalText.cardTitle
                                     )
                                     Text(
-                                        text = "Petal v${state.version} is ready to be inspected & installed.",
+                                        text = "Freetal v${state.version} is ready to be inspected & installed.",
                                         style = PetalText.cardBody
                                     )
                                 }

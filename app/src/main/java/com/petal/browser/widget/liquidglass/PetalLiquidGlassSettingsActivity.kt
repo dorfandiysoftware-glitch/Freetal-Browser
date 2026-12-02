@@ -352,8 +352,8 @@ private fun LiquidGlassSettingsScreen(
                     PetalGroupRow(
                         icon = Icons.Rounded.Accessibility,
                         title = "Position detection",
-                        subtitle = if (a11yOn) "On. Petal photographs the real wallpaper behind each widget"
-                        else "Off. Turn on Petal's accessibility service (then switch it off and on once after an update)",
+                        subtitle = if (a11yOn) "On. Freetal photographs the real wallpaper behind each widget"
+                        else "Off. Turn on Freetal's accessibility service (then switch it off and on once after an update)",
                         position = petalGroupPositionFor(rowIdx++, rows),
                         onClick = onOpenAccessibility
                     )
@@ -400,7 +400,7 @@ private fun LiquidGlassSettingsScreen(
                     }
                     PetalGroupRow(
                         icon = Icons.Rounded.Wallpaper,
-                        title = "Petal live wallpaper",
+                        title = "Freetal live wallpaper",
                         subtitle = if (liveWallpaperActive) "Active (60/120 Hz real-time glass)"
                         else "Real-time glass at 60/120 Hz",
                         position = petalGroupPositionFor(rowIdx, rows),

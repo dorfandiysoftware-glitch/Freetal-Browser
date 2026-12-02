@@ -426,14 +426,14 @@ object PetalBuiltInExtensionManager {
         BuiltInSpec(
             assetPath   = "web_extensions/petal_scriptlet_defuser/",
             extensionId = "petal-scriptlet-defuser@petalbrowser.app",
-            label       = "Petal Anti-Adblock Defuser",
+            label       = "Freetal Anti-Adblock Defuser",
             description = "Brave-style scriptlets: neutralizes adblock detection, paywall blockers, and ephemeral iframe storage isolation.",
             prefKey     = "petal_builtin_scriptlet_defuser"
         ),
         BuiltInSpec(
             assetPath   = "web_extensions/media_grabber/",
             extensionId = "petal-media-grabber@petalbrowser.app",
-            label       = "Petal Resource Sniffer",
+            label       = "Freetal Resource Sniffer",
             description = "Native engine-level sniffer capturing videos, audios, high-res images, and documents.",
             prefKey     = "petal_builtin_media_grabber"
         ),
@@ -447,21 +447,21 @@ object PetalBuiltInExtensionManager {
         BuiltInSpec(
             assetPath   = "web_extensions/petal_bionic_reading/",
             extensionId = "petal-bionic-reading@petalbrowser.app",
-            label       = "Petal Bionic Reader",
+            label       = "Freetal Bionic Reader",
             description = "Guides eyes through reading with artificial fixation points.",
             prefKey     = "petal_builtin_bionic_reading"
         ),
         BuiltInSpec(
             assetPath   = "web_extensions/petal_boosts/",
             extensionId = "petal-boosts@petalbrowser.app",
-            label       = "Petal Arc Boosts",
+            label       = "Freetal Arc Boosts",
             description = "Custom webpage themer, font replacer, and interactive element zapper.",
             prefKey     = "petal_builtin_boosts"
         ),
         BuiltInSpec(
             assetPath   = "web_extensions/petal_brave_news/",
             extensionId = "petal-brave-news@petalbrowser.app",
-            label       = "Petal Feeds & News",
+            label       = "Freetal Feeds & News",
             description = "Brave-style privacy RSS news aggregator with custom sources and rich thumbnails.",
             prefKey     = "petal_builtin_brave_news"
         ),
@@ -476,7 +476,7 @@ object PetalBuiltInExtensionManager {
         BuiltInSpec(
             assetPath   = "web_extensions/petal_network_blocker/",
             extensionId = NETWORK_BLOCKER_ID,
-            label       = "Petal Network Shield & Blocker",
+            label       = "Freetal Network Shield & Blocker",
             description = "High-performance network subresource blocker and early cosmetic filter for ads and trackers.",
             prefKey     = "sp_ad_block",
             defaultOn   = true

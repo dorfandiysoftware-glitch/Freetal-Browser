@@ -2,7 +2,7 @@
  * MediaPlayerActivity.kt
  * Standalone activity for Petal Media Player.
  * Declared with android:label="@string/petal_media_player_name" so Android's
- * system chooser shows "Petal Media Player" explicitly when opening media files.
+ * system chooser shows "Freetal Media Player" explicitly when opening media files.
  *
  * Automatically detects whether the opened URI is audio or video:
  *   - Video formats -> PetalVideoPlayerScreen (ExoPlayer + M3 Wavy HUD)

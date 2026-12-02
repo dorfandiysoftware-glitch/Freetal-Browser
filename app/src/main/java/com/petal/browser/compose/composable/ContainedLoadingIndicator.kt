@@ -352,7 +352,7 @@ object PetalRefreshBarBridge {
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Preview(name = "Petal Contained Loading Indicator Preview", showBackground = true)
+@Preview(name = "Freetal Contained Loading Indicator Preview", showBackground = true)
 @Composable
 private fun ContainedLoadingIndicatorPreview() {
     PetalExpressiveTheme(darkTheme = true) {

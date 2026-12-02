@@ -49,7 +49,7 @@ object PetalSyncCrypto {
      */
     fun decrypt(blob: ByteArray, passphrase: CharArray): ByteArray? {
         require(blob.size > MAGIC.size + SALT_LEN + IV_LEN + 16 && blob.copyOfRange(0, MAGIC.size).contentEquals(MAGIC)) {
-            "Not a Petal sync file"
+            "Not a Freetal sync file"
         }
         val salt = blob.copyOfRange(MAGIC.size, MAGIC.size + SALT_LEN)
         val iv = blob.copyOfRange(MAGIC.size + SALT_LEN, MAGIC.size + SALT_LEN + IV_LEN)

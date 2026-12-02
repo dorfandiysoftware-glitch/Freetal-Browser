@@ -191,7 +191,7 @@ object PetalRecentlyClosedManager {
             it.url.equals(cleanUrl, ignoreCase = true) || (!id.isNullOrBlank() && it.id == id)
         }
 
-        val safeTitle = if (title.isNullOrBlank() || title == "Petal Home" || title == "Petal Start") cleanUrl else title
+        val safeTitle = if (title.isNullOrBlank() || title == "Freetal Home" || title == "Freetal Start") cleanUrl else title
 
         val record = ClosedTabRecord(
             id = safeId,

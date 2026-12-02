@@ -90,7 +90,7 @@ enum class AppearanceSubPage(val title: String, val subtitle: String, val icon: 
     GLASS_BLUR("Glass & Blur", "Liquid Glass surfaces and background blur", Icons.Rounded.BlurOn),
     LAYOUT_SHAPES("Layout & Shapes", "Tab bar, controls, shapes & text selection", Icons.Rounded.Category),
     MOTION_PERFORMANCE("Motion & Performance", "Refresh rate, motion blur & ambient shapes", Icons.Rounded.Speed),
-    WIDGETS("Home Screen Widgets", "Customize each Petal widget", Icons.Rounded.Widgets),
+    WIDGETS("Home Screen Widgets", "Customize each Freetal widget", Icons.Rounded.Widgets),
     LANGUAGE("App Language", "Display language and website language", Icons.Rounded.Translate);
 
     companion object {
@@ -246,7 +246,7 @@ fun AppearanceSettingsScreen(
                         PetalSettingsSection(title = "App") {
                             com.petal.browser.ui.containment.PetalGroupNavigationRow(
                                 title = "App Icon & Intro",
-                                subtitle = "Pick your Petal icon and preview its launch animation",
+                                subtitle = "Pick your Freetal icon and preview its launch animation",
                                 position = com.petal.browser.ui.containment.petalGroupPositionFor(0, 1),
                                 onClick = onNavigateToAppIcon,
                                 leadingIcon = { Icon(Icons.Rounded.Apps, contentDescription = null) }

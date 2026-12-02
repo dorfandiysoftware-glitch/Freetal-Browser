@@ -115,7 +115,7 @@ object PetalXpBackupEngine {
             // Verify Magic
             for (i in MAGIC.indices) {
                 if (bytes[i] != MAGIC[i]) {
-                    throw IllegalArgumentException("Not a valid Petal XP backup file (.pt)")
+                    throw IllegalArgumentException("Not a valid Freetal XP backup file (.pt)")
                 }
             }
 
@@ -146,7 +146,7 @@ object PetalXpBackupEngine {
 
             // Apply restored state into PetalProgressStore
             PetalProgressStore.restoreFromBackupJson(context, json)
-            Log.d(TAG, "Successfully restored Petal XP backup from ${uri.path}")
+            Log.d(TAG, "Successfully restored Freetal XP backup from ${uri.path}")
             json
         }
     }

@@ -1706,7 +1706,7 @@ private fun ExtensionDetailSheet(
             onDismissRequest = { showUninstallConfirm = false },
             icon = { Icon(Icons.Rounded.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
             title = { Text("Remove ${extension.name}?") },
-            text = { Text("This will completely remove the add-on and all its saved settings from Petal Browser.") },
+            text = { Text("This will completely remove the add-on and all its saved settings from Freetal Browser.") },
             confirmButton = {
                 TextButton(
                     onClick = {

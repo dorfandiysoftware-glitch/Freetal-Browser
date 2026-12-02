@@ -519,7 +519,7 @@ val PetalPalettes: List<PetalPalette>
     get() = if (SeasonalEvent.isHalloweenActive) {
         listOf(
             PetalPalette("halloween", "Halloween Spooky", Color(0xFFF57C00), HalloweenLight, HalloweenDark),
-            PetalPalette("petal", "Petal Pink", Color(0xFFD81B60), PetalLight, PetalDark),
+            PetalPalette("petal", "Freetal Pink", Color(0xFFD81B60), PetalLight, PetalDark),
             PetalPalette("default", "Indigo", Color(0xFF4D568D), DefaultLight, DefaultDark),
             PetalPalette("tide", "Tide", Color(0xFF00A88E), TideLight, TideDark),
             PetalPalette("zen", "Zen", Color(0xFF445E91), ZenLight, ZenDark),
@@ -528,7 +528,7 @@ val PetalPalettes: List<PetalPalette>
         )
     } else {
         listOf(
-            PetalPalette("petal", "Petal Pink", Color(0xFFD81B60), PetalLight, PetalDark),
+            PetalPalette("petal", "Freetal Pink", Color(0xFFD81B60), PetalLight, PetalDark),
             PetalPalette("default", "Indigo", Color(0xFF4D568D), DefaultLight, DefaultDark),
             PetalPalette("tide", "Tide", Color(0xFF00A88E), TideLight, TideDark),
             PetalPalette("zen", "Zen", Color(0xFF445E91), ZenLight, ZenDark),

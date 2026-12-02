@@ -123,7 +123,7 @@ class PetalMediaSessionService : Service() {
 
     private var isPlaying = false
     private var currentTitle = "Web Media"
-    private var currentArtist = "Petal Browser"
+    private var currentArtist = "Freetal Browser"
     private var currentPosition: Long = 0
     private var currentDuration: Long = 0
     private var currentSpeed = 1.0f

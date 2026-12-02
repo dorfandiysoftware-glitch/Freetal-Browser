@@ -115,7 +115,7 @@ fun PetalMediaGrabberPopupDialog(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(
-                                text = "Petal Media Grabber",
+                                text = "Freetal Media Grabber",
                                 style = PetalText.dialogTitle,
                                 color = MaterialTheme.colorScheme.onSurface
                             )

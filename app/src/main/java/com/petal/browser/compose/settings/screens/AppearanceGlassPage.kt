@@ -164,7 +164,7 @@ fun AppearanceGlassPage(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Select an image using Petal's built-in file picker or your device's media gallery.",
+                            text = "Select an image using Freetal's built-in file picker or your device's media gallery.",
                             style = PetalText.pageSubtitle,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -172,8 +172,8 @@ fun AppearanceGlassPage(
                         Spacer(Modifier.height(4.dp))
 
                         com.petal.browser.ui.containment.PetalSelectableOptionCard(
-                            title = "Petal Built-in File & Image Picker",
-                            subtitle = "Browse device folders, downloads, and storage roots directly in Petal",
+                            title = "Freetal Built-in File & Image Picker",
+                            subtitle = "Browse device folders, downloads, and storage roots directly in Freetal",
                             selected = false,
                             onClick = {
                                 showBgPickerChoice = false

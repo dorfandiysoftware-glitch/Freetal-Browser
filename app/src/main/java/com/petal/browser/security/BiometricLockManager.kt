@@ -96,7 +96,7 @@ object BiometricLockManager {
      @JvmOverloads
      fun authenticate(
          activity: androidx.fragment.app.FragmentActivity,
-         title: String = "Petal Browser App Lock",
+         title: String = "Freetal Browser App Lock",
          subtitle: String = "Confirm fingerprint to continue",
          onSuccess: Runnable,
          onError: java.util.function.Consumer<String>

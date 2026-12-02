@@ -19,7 +19,7 @@ object PetalXp {
     fun progress(xp: Long): Float =
         ((xp - start(level(xp))).toFloat() / step(level(xp)).toFloat()).coerceIn(0f, 1f)
     fun title(level: Int): String = when {
-        level >= 50 -> "Petal Legend"
+        level >= 50 -> "Freetal Legend"
         level >= 30 -> "Grove Keeper"
         level >= 15 -> "Bloom Master"
         level >= 5 -> "Gardener"
@@ -60,8 +60,8 @@ val PETAL_BADGES: List<PetalBadge> = listOf(
     PetalBadge("hoarder", "Hoarder", "Finish 100 downloads", PetalCounter.DOWNLOADS, 100),
     PetalBadge("shield_up", "Shield Up", "Block 500 trackers or ads", PetalCounter.SITES_BLOCKED, 500),
     PetalBadge("fortress", "Fortress", "Block 10,000 trackers or ads", PetalCounter.SITES_BLOCKED, 10_000),
-    PetalBadge("regular", "Regular", "Use Petal on 7 different days", PetalCounter.DAYS_USED, 7),
-    PetalBadge("loyal", "Loyal", "Use Petal on 30 different days", PetalCounter.DAYS_USED, 30),
+    PetalBadge("regular", "Regular", "Use Freetal on 7 different days", PetalCounter.DAYS_USED, 7),
+    PetalBadge("loyal", "Loyal", "Use Freetal on 30 different days", PetalCounter.DAYS_USED, 30),
     PetalBadge("supporter", "Supporter", "Watch 3 supportive ads", PetalCounter.ADS_WATCHED, 3),
     PetalBadge("patron", "Patron", "Watch 25 supportive ads", PetalCounter.ADS_WATCHED, 25),
     PetalBadge("gardener", "Gardener", "Reach level 5", minLevel = 5),
@@ -196,7 +196,7 @@ val PETAL_SUPPORTER_MILESTONES: List<PetalSupporterMilestone> = listOf(
     ),
     PetalSupporterMilestone(
         level = 25,
-        rank = "Petal Legend",
+        rank = "Freetal Legend",
         title = "Eternal Patron",
         story = "Maximum tier reached! You are now an eternal patron of independent open-source development.",
         badgeId = "patron"

@@ -286,7 +286,7 @@ object PetalExtensionManager {
         CatalogEntry(
             id = "keepassxc-browser",
             name = "KeePassXC-Browser",
-            description = "Official browser extension connecting Petal to local KeePassXC databases securely.",
+            description = "Official browser extension connecting Freetal to local KeePassXC databases securely.",
             amoSlug = "keepassxc-browser",
             amoListingUrl = "https://addons.mozilla.org/en-US/android/addon/keepassxc-browser/"
         ),
@@ -1272,7 +1272,7 @@ object PetalExtensionManager {
             }
             if (input == null) {
                 _busy.value = false
-                val message = "Petal couldn't access that file."
+                val message = "Freetal couldn't access that file."
                 _lastError.value = message
                 onResult(false, message)
                 return
@@ -1394,7 +1394,7 @@ object PetalExtensionManager {
                 WebExtension.InstallException.ErrorCodes.ERROR_CORRUPT_FILE ->
                     "That extension package is corrupt or not a valid .xpi file."
                 WebExtension.InstallException.ErrorCodes.ERROR_FILE_ACCESS ->
-                    "Petal couldn't access that file."
+                    "Freetal couldn't access that file."
                 WebExtension.InstallException.ErrorCodes.ERROR_SIGNEDSTATE_REQUIRED ->
                     "That extension isn't signed by Mozilla, so it can't be installed."
                 WebExtension.InstallException.ErrorCodes.ERROR_UNEXPECTED_ADDON_TYPE,
@@ -1403,7 +1403,7 @@ object PetalExtensionManager {
                 WebExtension.InstallException.ErrorCodes.ERROR_BLOCKLISTED ->
                     "This extension has been blocklisted by Mozilla for safety reasons."
                 WebExtension.InstallException.ErrorCodes.ERROR_INCOMPATIBLE ->
-                    "This extension isn't compatible with Petal's engine version."
+                    "This extension isn't compatible with Freetal's engine version."
                 WebExtension.InstallException.ErrorCodes.ERROR_USER_CANCELED ->
                     "Installation was canceled."
                 else -> "Couldn't install that extension (error ${e.code})."
@@ -1416,7 +1416,7 @@ object PetalExtensionManager {
             names.contains("Blocklist", true) -> "This extension has been blocklisted by Mozilla for safety reasons."
             names.contains("NetworkFailure", true) -> "Couldn't download the extension - check your connection and try again."
             names.contains("Corrupt", true) -> "That extension package is corrupt or not a valid .xpi file."
-            names.contains("Incompatible", true) -> "This extension isn't compatible with Petal's engine version."
+            names.contains("Incompatible", true) -> "This extension isn't compatible with Freetal's engine version."
             names.contains("Unsupported", true) || names.contains("UnexpectedAddonType", true) ->
                 "This package is not a supported WebExtension for GeckoView. Firefox desktop-only add-on types cannot run in an Android browser."
             names.contains("SignedState", true) -> "That extension isn't signed by Mozilla, so it can't be installed."

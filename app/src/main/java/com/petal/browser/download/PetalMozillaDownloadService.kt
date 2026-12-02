@@ -38,7 +38,7 @@ class PetalFallbackFetchClient(
         if (isAuthenticatedRequest(request)) {
             PetalDownloadFailureLog.record(
                 request.url,
-                "This download needs your signed-in session and the browser engine is unavailable. Restart Petal and try again."
+                "This download needs your signed-in session and the browser engine is unavailable. Restart Freetal and try again."
             )
             throw java.io.IOException("GeckoViewFetchClient unavailable; refusing cookie-less fallback for an authenticated download.")
         }

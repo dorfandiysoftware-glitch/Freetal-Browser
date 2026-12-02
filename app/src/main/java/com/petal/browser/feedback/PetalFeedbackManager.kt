@@ -194,7 +194,7 @@ object PetalFeedbackManager {
                     connectTimeout = 4000
                     readTimeout = 4000
                     setRequestProperty("Accept", "application/vnd.github+json")
-                    setRequestProperty("User-Agent", "Petal-Browser")
+                    setRequestProperty("User-Agent", "Freetal-Browser")
                 }
                 if (conn.responseCode in 200..299) {
                     val body = BufferedReader(InputStreamReader(conn.inputStream)).use { it.readText() }
@@ -335,9 +335,9 @@ object PetalFeedbackManager {
         @Suppress("DEPRECATION")
         val verCode = pInfo?.versionCode ?: 490
         val subject = if (stars in 1..5) {
-            "Petal Browser Feedback (${stars}★) [v$verName]"
+            "Freetal Browser Feedback (${stars}★) [v$verName]"
         } else {
-            "Petal Browser Feedback [v$verName]"
+            "Freetal Browser Feedback [v$verName]"
         }
         val body = buildDiagnosticFeedbackBody(
             verName = verName,

@@ -62,7 +62,7 @@ object PetalGeckoRuntime {
     }
 
     @Deprecated(
-        message = "Dead fallback removed in Stage 2; GeckoView is the sole browser engine in Petal",
+        message = "Dead fallback removed in Stage 2; GeckoView is the sole browser engine in Freetal",
         replaceWith = ReplaceWith("true")
     )
     @JvmStatic
