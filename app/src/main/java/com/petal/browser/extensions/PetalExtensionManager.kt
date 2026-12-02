@@ -1335,6 +1335,8 @@ object PetalExtensionManager {
         appContext = app
         attach(app)
         val sp = androidx.preference.PreferenceManager.getDefaultSharedPreferences(app)
+        // Never run while the first-run setup is on screen; PetalSetupGate.complete() calls this again.
+        if (!sp.getBoolean(com.petal.browser.setup.PetalSetupGate.KEY_DONE, false)) return
         for (id in listOf("ublock-origin", "privacy-badger17")) {
             val key = "freetal_default_ext_$id"
             if (sp.getBoolean(key, false)) continue
