@@ -575,18 +575,18 @@ fun PetalHomeScreen(
     var removedUrls by remember { mutableStateOf(loadRemovedShortcutUrls(context)) }
     var editingItem by remember { mutableStateOf<Pair<PetalShortcut, Boolean>?>(null) }
     var isAddingNewShortcut by remember { mutableStateOf(false) }
-    val homeSp = remember(context) { PreferenceManager.getDefaultSharedPreferences(context) }
-    var homeShowGreeting by remember { mutableStateOf(homeSp.getBoolean("freetal_home_show_greeting", true)) }
-    var homeShowPalette by remember { mutableStateOf(homeSp.getBoolean("freetal_home_show_palette", true)) }
-    androidx.compose.runtime.DisposableEffect(homeSp) {
+    val freetalHomeSp = remember(context) { PreferenceManager.getDefaultSharedPreferences(context) }
+    var homeShowGreeting by remember { mutableStateOf(freetalHomeSp.getBoolean("freetal_home_show_greeting", true)) }
+    var homeShowPalette by remember { mutableStateOf(freetalHomeSp.getBoolean("freetal_home_show_palette", true)) }
+    androidx.compose.runtime.DisposableEffect(freetalHomeSp) {
         val l = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             when (key) {
-                "freetal_home_show_greeting" -> homeShowGreeting = homeSp.getBoolean(key, true)
-                "freetal_home_show_palette" -> homeShowPalette = homeSp.getBoolean(key, true)
+                "freetal_home_show_greeting" -> homeShowGreeting = freetalHomeSp.getBoolean(key, true)
+                "freetal_home_show_palette" -> homeShowPalette = freetalHomeSp.getBoolean(key, true)
             }
         }
-        homeSp.registerOnSharedPreferenceChangeListener(l)
-        onDispose { homeSp.unregisterOnSharedPreferenceChangeListener(l) }
+        freetalHomeSp.registerOnSharedPreferenceChangeListener(l)
+        onDispose { freetalHomeSp.unregisterOnSharedPreferenceChangeListener(l) }
     }
 
     // Fix (Bug 3): fetchTopVisitedShortcuts() opens SQLite on the composition (main) thread,
