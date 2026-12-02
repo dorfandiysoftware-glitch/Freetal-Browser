@@ -119,7 +119,7 @@ class PetalAutofillService : AutofillService() {
          * Web domains are cleaned of protocols and www, NEVER treated as package names.
          */
         fun cleanDisplayLabel(context: Context, rawTarget: String): String {
-            if (rawTarget.isBlank()) return "Petal"
+            if (rawTarget.isBlank()) return "Freetal"
             if (rawTarget.startsWith("app://")) {
                 val pkg = rawTarget.removePrefix("app://").trim()
                 try {

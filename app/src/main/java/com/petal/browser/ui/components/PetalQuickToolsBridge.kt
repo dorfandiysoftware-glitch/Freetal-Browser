@@ -442,7 +442,7 @@ object PetalQuickToolsBridge {
                     if (bitmap != null) {
                         try {
                             val picturesDir = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_PICTURES)
-                            val petalDir = java.io.File(picturesDir, "Petal")
+                            val petalDir = java.io.File(picturesDir, "Freetal")
                             if (!petalDir.exists()) petalDir.mkdirs()
                             val file = java.io.File(petalDir, "Petal_${System.currentTimeMillis()}.png")
                             java.io.FileOutputStream(file).use { out ->

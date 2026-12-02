@@ -159,12 +159,13 @@ fun PetalSetupFlow(activity: ComponentActivity, onFinished: () -> Unit) {
                     val chosenLanguage = state.language.value
                     val priorLanguage = sp.getString("sp_app_language", "system") ?: "system"
                     onFinished()
-                    if (chosenLanguage != priorLanguage) {
-                        // Applies the locale (and recreates the activity, which also applies the theme).
-                        PetalAndroidUtils.setAppLanguage(activity, chosenLanguage)
-                    } else if (themeChanged) {
-                        // The root theme was composed before setup ran; recreate so it picks up the new look.
-                        activity.window.decorView.post { if (!activity.isFinishing) activity.recreate() }
+                    if (chosenLanguage != priorLanguage || themeChanged) {
+                        // An in-place recreate() after setup left the browser frozen (GeckoView stays attached to
+                        // the old window). Persist the choice, then restart the whole app cleanly instead.
+                        if (chosenLanguage != priorLanguage) {
+                            sp.edit().putString("sp_app_language", chosenLanguage).apply()
+                        }
+                        restartApp(activity)
                     }
                 }
             )
@@ -386,4 +387,15 @@ private fun PrimaryAction(label: String, modifier: Modifier = Modifier, onClick:
         Spacer(Modifier.width(8.dp))
         Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(20.dp))
     }
+}
+
+// Cold restart: new task, then the old process exits so Gecko comes up fresh with the new theme/language.
+private fun restartApp(activity: ComponentActivity) {
+    val launch = activity.packageManager.getLaunchIntentForPackage(activity.packageName) ?: return
+    launch.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK)
+    activity.window.decorView.postDelayed({
+        activity.startActivity(launch)
+        activity.finishAffinity()
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ android.os.Process.killProcess(android.os.Process.myPid()) }, 400L)
+    }, 250L)
 }

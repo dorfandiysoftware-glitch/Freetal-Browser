@@ -250,7 +250,7 @@ object PetalSessionRestoreManager {
                             recordsToMigrate.add(
                                 LegacyTabRecord(
                                     persistentTabId = "tab_migrated_${System.currentTimeMillis()}_${UUID.randomUUID().toString().substring(0, 8)}",
-                                    title = "Petal",
+                                    title = "Freetal",
                                     url = trimmed
                                 )
                             )
@@ -286,7 +286,7 @@ object PetalSessionRestoreManager {
                     }
 
                     val effectiveUrl = if (rec.url.isBlank() || isHomeUrl(rec.url)) "about:blank" else rec.url
-                    val effectiveTitle = if (rec.title.isBlank() || isHomeUrl(rec.url)) "Petal" else rec.title
+                    val effectiveTitle = if (rec.title.isBlank() || isHomeUrl(rec.url)) "Freetal" else rec.title
 
                     tabs.add(
                         TabSessionState(
@@ -497,7 +497,7 @@ object PetalSessionRestoreManager {
                                 id = id,
                                 content = ContentState(
                                     url = if (rec.url.isBlank() || isHomeUrl(rec.url)) "about:blank" else rec.url,
-                                    title = if (rec.title.isBlank() || isHomeUrl(rec.url)) "Petal" else rec.title,
+                                    title = if (rec.title.isBlank() || isHomeUrl(rec.url)) "Freetal" else rec.title,
                                     private = false
                                 )
                             )

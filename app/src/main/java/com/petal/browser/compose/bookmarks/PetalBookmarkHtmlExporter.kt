@@ -24,7 +24,7 @@ object PetalBookmarkHtmlExporter {
         sb.append("<TITLE>Bookmarks</TITLE>\n")
         sb.append("<H1>Bookmarks</H1>\n")
         sb.append("<DL><p>\n")
-        sb.append("    <DT><H3 ADD_DATE=\"$now\" LAST_MODIFIED=\"$now\">Petal Bookmarks</H3>\n")
+        sb.append("    <DT><H3 ADD_DATE=\"$now\" LAST_MODIFIED=\"$now\">Freetal Bookmarks</H3>\n")
         sb.append("    <DL><p>\n")
         for (b in bookmarks) {
             val url = b.url?.trim() ?: continue

@@ -17,12 +17,12 @@ object PetalSmartDownloadRouter {
     const val PREF_SMART_ROUTING = "sp_smart_download_routing"
 
     enum class Category(val subfolder: String) {
-        IMAGES("Petal/Images"),
-        VIDEO("Petal/Video"),
-        AUDIO("Petal/Audio"),
-        DOCUMENTS("Petal/Documents"),
-        PACKAGES("Petal/Apps"),
-        GENERAL("Petal")
+        IMAGES("Freetal/Images"),
+        VIDEO("Freetal/Video"),
+        AUDIO("Freetal/Audio"),
+        DOCUMENTS("Freetal/Documents"),
+        PACKAGES("Freetal/Apps"),
+        GENERAL("Freetal")
     }
 
     private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "gif", "svg", "bmp", "ico", "avif")

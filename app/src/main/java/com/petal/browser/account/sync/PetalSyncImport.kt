@@ -89,7 +89,7 @@ object PetalSyncImport {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(activity, 24), dp(activity, 8), dp(activity, 24), 0)
         }
-        box.addView(TextView(activity).apply { text = "What should Petal do with \"$name\"?" })
+        box.addView(TextView(activity).apply { text = "What should Freetal do with \"$name\"?" })
 
         val addChoice = RadioButton(activity).apply {
             id = View.generateViewId()

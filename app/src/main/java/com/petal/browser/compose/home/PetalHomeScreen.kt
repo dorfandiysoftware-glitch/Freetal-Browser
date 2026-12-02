@@ -715,7 +715,7 @@ fun PetalHomeScreen(
                     com.petal.browser.ui.components.ExpressiveHeader(
                         modifier = headerModifier,
                         backdrop = headerBackdrop,
-                        title = "Petal",
+                        title = "Freetal",
                         subtitle = "Personal Window to the Web",
                         hasWallpaper = !activeWallpaperUri.isNullOrBlank(),
                         actions = {
@@ -822,13 +822,6 @@ fun PetalHomeScreen(
                                     onOpenShortcut = { shortcut -> onOpenShortcutUrl(shortcut.url) },
                                     onEditShortcutItem = { item -> editingItem = item },
                                     onAddShortcutClick = { isAddingNewShortcut = true }
-                                )
-
-                                // Brave News: Privacy RSS Top Stories
-                                Spacer(Modifier.height(24.dp))
-                                com.petal.browser.home.news.PetalNewsSection(
-                                    onArticleClick = { url -> onOpenShortcutUrl(url) },
-                                    modifier = Modifier.fillMaxWidth()
                                 )
 
                                 // Tab Collections Section (Firefox-style persistent groups)
