@@ -1,5 +1,6 @@
 package com.petal.browser.setup
 
+import androidx.compose.foundation.gestures.detectTapGestures
 import com.petal.browser.ui.components.PetalSpring
 import com.petal.browser.ui.theme.PetalText
 
@@ -224,7 +225,7 @@ private fun SetupScaffold(
             // A pointer handler on the topmost sibling is enough to stop hit-testing there; the old
             // "consume every event" loop could swallow the drags of the scrollable page content.
             .pointerInput(Unit) {
-                androidx.compose.foundation.gestures.detectTapGestures { }
+                detectTapGestures { }
             },
         color = MaterialTheme.colorScheme.background
     ) {
