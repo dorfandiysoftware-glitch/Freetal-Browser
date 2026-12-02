@@ -515,6 +515,18 @@ fun ComposeView.setupExpressiveHomeScreen(
     setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
     setContent {
         val sp = remember { PreferenceManager.getDefaultSharedPreferences(activity) }
+        var homeShowGreeting by remember { mutableStateOf(sp.getBoolean("freetal_home_show_greeting", true)) }
+        var homeShowPalette by remember { mutableStateOf(sp.getBoolean("freetal_home_show_palette", true)) }
+        androidx.compose.runtime.DisposableEffect(sp) {
+            val l = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+                when (key) {
+                    "freetal_home_show_greeting" -> homeShowGreeting = sp.getBoolean(key, true)
+                    "freetal_home_show_palette" -> homeShowPalette = sp.getBoolean(key, true)
+                }
+            }
+            sp.registerOnSharedPreferenceChangeListener(l)
+            onDispose { sp.unregisterOnSharedPreferenceChangeListener(l) }
+        }
         var currentPaletteId by remember { mutableStateOf(sp.getString("sp_palette_id", defaultPaletteId) ?: defaultPaletteId) }
         var isAmoled by remember { mutableStateOf(sp.getBoolean("sp_amoled", false)) }
         var useDynamic by remember { mutableStateOf(sp.getBoolean("useDynamicColor", isDynamicColorSupported)) }
@@ -720,14 +732,16 @@ fun PetalHomeScreen(
                         hasWallpaper = !activeWallpaperUri.isNullOrBlank(),
                         actions = {
                                 // Wallpaper Customizer Action Button (expressive cookie)
-                                com.petal.browser.ui.components.HeaderActionIcon(
-                                    icon = Icons.Rounded.Palette,
-                                    contentDescription = stringResource(R.string.ui_customize_wallpaper),
-                                    onClick = { showWallpaperSheet = true },
-                                    emphasized = true,
-                                )
+                                if (homeShowPalette) {
+                                    com.petal.browser.ui.components.HeaderActionIcon(
+                                        icon = Icons.Rounded.Palette,
+                                        contentDescription = stringResource(R.string.ui_customize_wallpaper),
+                                        onClick = { showWallpaperSheet = true },
+                                        emphasized = true,
+                                    )
 
-                                Spacer(Modifier.width(4.dp))
+                                    Spacer(Modifier.width(4.dp))
+                                }
 
                                 // Expressive Profile Switcher Pill Button (Issue #23)
                                 val currentProfile = com.petal.browser.profile.PetalProfileManager.activeProfile
@@ -807,9 +821,11 @@ fun PetalHomeScreen(
                                 Spacer(Modifier.height(20.dp))
 
                                 // Greeting Tagline (replaces removed quick shortcuts row)
-                                PetalGreetingTagline(profile = profile)
+                                if (homeShowGreeting) {
+                                    PetalGreetingTagline(profile = profile)
 
-                                Spacer(Modifier.height(18.dp))
+                                    Spacer(Modifier.height(18.dp))
+                                }
 
                                 // Hero Search Bar (moved down into former quick-actions slot)
                                 PetalSearchBar(onSearch = onSearch)

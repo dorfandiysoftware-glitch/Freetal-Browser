@@ -2068,13 +2068,6 @@ fun PetalRootApp(
                 )
             }
 
-        if (com.petal.browser.feedback.PetalFeedbackManager.isPromptSheetOpen.value) {
-            com.petal.browser.feedback.PetalFeedbackSheet(
-                onDismiss = { com.petal.browser.feedback.PetalFeedbackManager.dismissPromptSheet() },
-                isAutoPrompt = com.petal.browser.feedback.PetalFeedbackManager.isAutoPromptSession.value
-            )
-        }
-
         // Offer clipboard link import when Petal opens/resumes with links on the clipboard (opt-in setting).
         var rootImportLinks by remember { mutableStateOf<List<com.petal.browser.download.PetalLinkImport.ImportLink>?>(null) }
         var lastAutoOfferedClipboard by remember { mutableStateOf<String?>(null) }

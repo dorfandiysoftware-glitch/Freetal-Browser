@@ -11,11 +11,9 @@ import android.net.Uri
 import android.os.Build
 import android.util.Log
 import androidx.compose.runtime.mutableStateOf
-import com.google.android.play.core.review.ReviewManagerFactory
 import com.petal.browser.BuildConfig
 import com.petal.browser.R
 import com.petal.browser.unit.PetalBrowserUtils
-import com.petal.browser.update.PetalPlayUpdateManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.BufferedReader
@@ -214,53 +212,6 @@ object PetalFeedbackManager {
             return fetched
         }
         return cachedGitHubStars(sp)
-    }
-
-    @JvmStatic
-    fun requestPlayReview(
-        activity: Activity?,
-        fallbackContext: Context,
-        onCompleted: (openedStoreFallback: Boolean) -> Unit = {}
-    ) {
-        if (activity == null || activity.isFinishing || activity.isDestroyed) {
-            openPlayStoreListing(fallbackContext)
-            onCompleted(true)
-            return
-        }
-        try {
-            val manager = ReviewManagerFactory.create(fallbackContext.applicationContext)
-            manager.requestReviewFlow().addOnCompleteListener { requestTask ->
-                if (requestTask.isSuccessful && !activity.isFinishing && !activity.isDestroyed) {
-                    val reviewInfo = requestTask.result
-                    manager.launchReviewFlow(activity, reviewInfo)
-                        .addOnCompleteListener { launchTask ->
-                            if (launchTask.isSuccessful) {
-                                onCompleted(false)
-                            } else {
-                                openPlayStoreListing(fallbackContext)
-                                onCompleted(true)
-                            }
-                        }
-                } else {
-                    openPlayStoreListing(fallbackContext)
-                    onCompleted(true)
-                }
-            }
-        } catch (t: Throwable) {
-            Log.d(TAG, "In-app review unavailable, falling back to Play listing: ${t.message}")
-            openPlayStoreListing(fallbackContext)
-            onCompleted(true)
-        }
-    }
-
-    @JvmStatic
-    fun openPlayStoreListing(context: Context) {
-        try {
-            if (com.petal.browser.util.PetalStoreLinks.openPlayStore(context)) return
-            PetalPlayUpdateManager.getInstance(context).openPlayStore(context)
-        } catch (_: Throwable) {
-            openUrl(context, "https://play.google.com/store/apps/details?id=${context.packageName}")
-        }
     }
 
     @JvmStatic

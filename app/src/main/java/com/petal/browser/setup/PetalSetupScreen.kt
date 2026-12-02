@@ -159,13 +159,10 @@ fun PetalSetupFlow(activity: ComponentActivity, onFinished: () -> Unit) {
                     val chosenLanguage = state.language.value
                     val priorLanguage = sp.getString("sp_app_language", "system") ?: "system"
                     onFinished()
-                    if (chosenLanguage != priorLanguage || themeChanged) {
-                        // An in-place recreate() after setup left the browser frozen (GeckoView stays attached to
-                        // the old window). Persist the choice, then restart the whole app cleanly instead.
-                        if (chosenLanguage != priorLanguage) {
-                            sp.edit().putString("sp_app_language", chosenLanguage).apply()
-                        }
-                        restartApp(activity)
+                    // No recreate()/restart here: both froze or killed the app right after setup. Theme and
+                    // language are already persisted and apply from the next cold start.
+                    if (chosenLanguage != priorLanguage) {
+                        sp.edit().putString("sp_app_language", chosenLanguage).apply()
                     }
                 }
             )
@@ -389,13 +386,3 @@ private fun PrimaryAction(label: String, modifier: Modifier = Modifier, onClick:
     }
 }
 
-// Cold restart: new task, then the old process exits so Gecko comes up fresh with the new theme/language.
-private fun restartApp(activity: ComponentActivity) {
-    val launch = activity.packageManager.getLaunchIntentForPackage(activity.packageName) ?: return
-    launch.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK)
-    activity.window.decorView.postDelayed({
-        activity.startActivity(launch)
-        activity.finishAffinity()
-        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ android.os.Process.killProcess(android.os.Process.myPid()) }, 400L)
-    }, 250L)
-}

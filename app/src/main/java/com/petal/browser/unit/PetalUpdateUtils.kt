@@ -17,7 +17,6 @@ import com.petal.browser.R
 import com.petal.browser.activity.MainActivity
 import com.petal.browser.ui.components.PetalUpdateInfo
 import com.petal.browser.ui.components.PetalUpdateSheetBridge
-import com.petal.browser.update.PetalPlayUpdateManager
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
@@ -48,15 +47,6 @@ object PetalUpdateUtils {
     @JvmStatic
     fun checkForUpdates(activity: Activity?, isLaunchCheck: Boolean, onComplete: Runnable?) {
         if (activity == null || activity.isFinishing) {
-            onComplete?.run()
-            return
-        }
-
-        if (BuildConfig.IS_PLAY_STORE_BUILD) {
-            if (activity is ComponentActivity) {
-                PetalPlayUpdateManager.getInstance(activity)
-                    .checkForUpdates(activity, isLaunchCheck)
-            }
             onComplete?.run()
             return
         }

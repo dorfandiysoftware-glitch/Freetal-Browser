@@ -90,15 +90,6 @@ object PetalUpdateSheetBridge {
     private val executor = Executors.newSingleThreadExecutor()
 
     @JvmStatic
-    fun checkForUpdates(activity: ComponentActivity, isLaunchCheck: Boolean) {
-        try {
-            com.petal.browser.update.PetalPlayUpdateManager.getInstance(activity).checkForUpdates(activity, isLaunchCheck)
-        } catch (e: Exception) {
-            android.util.Log.w("PetalUpdateSheetBridge", "Could not check for Play Store updates", e)
-        }
-    }
-
-    @JvmStatic
     fun showChangelogHistorySheet(activity: ComponentActivity) {
         executor.execute {
             var releases: List<PetalUpdateInfo>? = null

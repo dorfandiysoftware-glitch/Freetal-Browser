@@ -172,7 +172,6 @@ fun PetalAboutDeveloperScreen(
     val haptics = remember { PetalHapticEngine.getInstance(context) }
 
     var showFuelSheet by remember { mutableStateOf(false) }
-    var showFeedbackSheet by remember { mutableStateOf(false) }
     var showBuildInfoDialog by remember { mutableStateOf(false) }
     var showNoticesDialog by remember { mutableStateOf(false) }
 
@@ -273,18 +272,16 @@ fun PetalAboutDeveloperScreen(
     }
 
     fun rateApp() {
-        showFeedbackSheet = true
+        com.petal.browser.feedback.PetalFeedbackManager.openGitHubRepo(context)
     }
 
     fun sendFeedback() {
         com.petal.browser.feedback.PetalFeedbackManager.sendFeedbackReport(context)
     }
 
-    val hasSubOverlay = showFuelSheet || showFeedbackSheet || showBuildInfoDialog || showNoticesDialog
+    val hasSubOverlay = showBuildInfoDialog || showNoticesDialog
     if (hasSubOverlay) {
         BackHandler(enabled = true) {
-            showFuelSheet = false
-            showFeedbackSheet = false
             showBuildInfoDialog = false
             showNoticesDialog = false
         }
@@ -498,29 +495,6 @@ fun PetalAboutDeveloperScreen(
     }
 
     // Sub-overlays and dialogs
-    if (showFuelSheet) {
-        com.petal.browser.account.progress.PetalFuelTheCodeSheet(
-            onDismiss = { showFuelSheet = false },
-            onMessage = { msg ->
-                coroutineScope.launch { snackbarHostState.showSnackbar(msg) }
-            },
-            onOpenFeedbackStars = {
-                showFuelSheet = false
-                showFeedbackSheet = true
-            }
-        )
-    }
-
-    if (showFeedbackSheet) {
-        com.petal.browser.feedback.PetalFeedbackSheet(
-            onDismiss = { showFeedbackSheet = false },
-            isAutoPrompt = false,
-            onMessage = { msg ->
-                coroutineScope.launch { snackbarHostState.showSnackbar(msg) }
-            }
-        )
-    }
-
     if (showBuildInfoDialog) {
         PetalMaterialAlertDialog(
             onDismissRequest = { showBuildInfoDialog = false },
