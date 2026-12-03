@@ -312,8 +312,13 @@ fun PetalSettingsScreen(
 
     // Nested categories delegate back handling to Layer 2's PetalSubPageHost; the outer surface
     // stays disabled while a nested sub-page is open so the inner surface wins cleanly.
+    // Closing a category uses a plain back handler + the hub's own push animation. The predictive surface
+    // left the pages half-scaled over a black underlay after the swipe, so it only handles leaving Settings.
+    androidx.activity.compose.BackHandler(enabled = !hasSearchOverlay && parentCategory == null && pageCategory != null) {
+        closeCategory()
+    }
     PetalPredictiveBackSurface(
-        enabled = !hasSearchOverlay && parentCategory == null,
+        enabled = !hasSearchOverlay && parentCategory == null && pageCategory == null,
         // Popping a category keeps Settings on screen, so only park the pose when leaving Settings,
         // and only let the root animate its live page behind when Settings itself is dismissed.
         holdDismissedPose = pageCategory == null,

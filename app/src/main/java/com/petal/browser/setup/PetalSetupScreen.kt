@@ -291,7 +291,7 @@ private fun SetupScaffold(
                                         engine = engines.firstOrNull { it.index == engineIndex }?.name ?: "",
                                         adBlock = adBlock,
                                         permissionsGranted = permissions.count { it.isGranted(context) },
-                                        xpAvailable = !sp.getBoolean(PetalSetupGate.KEY_XP_AWARDED, false)
+                                        xpAvailable = false
                                     )
                                 )
                             }

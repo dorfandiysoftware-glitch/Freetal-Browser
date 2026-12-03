@@ -828,23 +828,6 @@ internal fun ReadyPage(activity: ComponentActivity, summary: SetupSummary) {
                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer
             )
         }
-
-        if (summary.xpAvailable) {
-            Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.tertiaryContainer, modifier = Modifier.fillMaxWidth()) {
-                Row(
-                    Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Icon(Icons.Rounded.EmojiEvents, null, tint = MaterialTheme.colorScheme.onTertiaryContainer)
-                    Text(
-                        stringResource(R.string.petal_setup_ready_xp, PetalSetupGate.WELCOME_XP.toInt()),
-                        style = PetalText.cardTitle,
-                        color = MaterialTheme.colorScheme.onTertiaryContainer
-                    )
-                }
-            }
-        }
     }
 }
 
