@@ -5,7 +5,7 @@
     <string name="app_always">常に</string>
     <string name="app_restart">再起動時</string>
     <string name="app_session">… 現在のセッションで？</string>
-    <string name="app_name">Petalブラウザ</string>
+    <string name="app_name">Freetalブラウザ</string>
     <string name="app_ok">OK</string>
     <string name="app_no">いいえ</string>
     <string name="app_help">ヘルプ</string>
@@ -159,7 +159,7 @@
     <string name="setting_title_screenOn">画面を消灯しない</string>
     <string name="setting_menu">メニュー</string>
     <string name="menu_delete_entry">エントリを削除</string>
-    <string name="app_intro_a">Petalをご利用いただきありがとうございます！</string>
+    <string name="app_intro_a">Freetalをご利用いただきありがとうございます！</string>
     <string name="app_intro_b">現在開いているウェブサイトはPetalのWIKIです。このサイトは最初のブックマークとしても保存されます。WIKIには役立つヒントやリンクがあります。</string>
     <string name="widget_search_petal1_name">花びら #1</string>
     <string name="widget_search_petal1_desc">素材3 グラデーションPエンブレム、AIスパークル、音声、カメラスキャナーで表情豊かな錠剤検索バー。サイズ変更時にショートカットで拡大します。</string>
@@ -1539,7 +1539,7 @@
     <string name="ui_back_exit_follow">Follow gesture</string>
     <string name="ui_back_exit_right">Right</string>
     <string name="ui_back_exit_left">Left</string>
-    <string name="petal_setup_welcome_eyebrow">WELCOME TO PETAL</string>
+    <string name="petal_setup_welcome_eyebrow">WELCOME TO FREETAL</string>
     <string name="petal_setup_hero_headline">Every page worth keeping.</string>
     <string name="petal_setup_hero_subtitle">Discover pages and media with speed and privacy you trust. One thoughtful home for everything.</string>
     <string name="petal_setup_get_started">Get started</string>
@@ -1587,7 +1587,7 @@
     <string name="ui_pdf_crop_margins">Crop whitespace margins</string>
     <string name="ui_pdf_reading_settings">Reading options</string>
     <string name="ui_pdf_scroll_speed">Scroll speed</string>
-    <string name="progress_explorer">PETAL EXPLORER</string>
+    <string name="progress_explorer">FREETAL EXPLORER</string>
     <string name="progress_level_badge">LV %1$d</string>
     <string name="progress_level_title_legend">Freetal Legend</string>
     <string name="progress_level_title_grove">Grove Keeper</string>

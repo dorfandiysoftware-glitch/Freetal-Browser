@@ -131,7 +131,7 @@ data class PetalWidgetConfig(
     val cornerRadius: Int = PETAL_RADIUS_FULL,
     val outline: Int = 0,
     val showBadge: Boolean = true,
-    val badgeText: String = "P",
+    val badgeText: String = "F",
     val badgeShape: PetalWidgetShape = PetalWidgetShape.COOKIE_9,
     val buttonShape: PetalWidgetShape = PetalWidgetShape.COOKIE_12,
     val tileShape: PetalWidgetShape = PetalWidgetShape.COOKIE_9,

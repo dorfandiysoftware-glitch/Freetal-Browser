@@ -1,8 +1,8 @@
-package com.petal.browser.compose.settings.screens
+package com.freetal.example.compose.settings.screens
 
-import com.petal.browser.ui.kit.FilterChip
-import com.petal.browser.ui.theme.ExpressiveButtonShape
-import com.petal.browser.ui.theme.PetalText
+import com.freetal.example.ui.kit.FilterChip
+import com.freetal.example.ui.theme.ExpressiveButtonShape
+import com.freetal.example.ui.theme.PetalText
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -15,9 +15,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
-import com.petal.browser.ui.kit.IconButton
-import com.petal.browser.ui.kit.TextButton
-import com.petal.browser.ui.kit.FilledTonalButton
+import com.freetal.example.ui.kit.IconButton
+import com.freetal.example.ui.kit.TextButton
+import com.freetal.example.ui.kit.FilledTonalButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,18 +31,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.petal.browser.R
-import com.petal.browser.activity.MainActivity
-import com.petal.browser.compose.settings.viewmodel.AddressBarSettingsViewModel
-import com.petal.browser.haptics.PetalHapticEngine
-import com.petal.browser.ui.components.*
-import com.petal.browser.ui.containment.PetalGroup
-import com.petal.browser.ui.containment.PetalSettingsSection
-import com.petal.browser.ui.containment.PetalSettingsToggleRow
-import com.petal.browser.ui.containment.liquidGlassChrome
-import com.petal.browser.ui.containment.isLiquidGlassEnabled
-import com.petal.browser.ui.containment.petalGroupSurfaceColor
-import com.petal.browser.ui.glass.rememberGlassSheen
+import com.freetal.example.R
+import com.freetal.example.activity.MainActivity
+import com.freetal.example.compose.settings.viewmodel.AddressBarSettingsViewModel
+import com.freetal.example.haptics.PetalHapticEngine
+import com.freetal.example.ui.components.*
+import com.freetal.example.ui.containment.PetalGroup
+import com.freetal.example.ui.containment.PetalSettingsSection
+import com.freetal.example.ui.containment.PetalSettingsToggleRow
+import com.freetal.example.ui.containment.liquidGlassChrome
+import com.freetal.example.ui.containment.isLiquidGlassEnabled
+import com.freetal.example.ui.containment.petalGroupSurfaceColor
+import com.freetal.example.ui.glass.rememberGlassSheen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -123,9 +123,9 @@ fun AddressBarSettingsScreen(
     )
 
     Box(modifier.fillMaxSize()) {
-        com.petal.browser.ui.components.PetalGlassHeaderLayout(
+        com.freetal.example.ui.components.PetalGlassHeaderLayout(
             modifier = Modifier.fillMaxSize(),
-            pageBackground = { com.petal.browser.ui.components.PetalPageBackground(pageKey = "address_bar_settings", modifier = Modifier.fillMaxSize()) },
+            pageBackground = { com.freetal.example.ui.components.PetalPageBackground(pageKey = "address_bar_settings", modifier = Modifier.fillMaxSize()) },
             header = { headerModifier, headerBackdrop ->
                 ExpressiveHeader(
                     modifier = headerModifier,
@@ -218,7 +218,7 @@ fun AddressBarSettingsScreen(
 
                     Spacer(Modifier.height(8.dp))
 
-                    val previewUrl = if (previewIsHome) "about:home" else "https://petal.browser.org/docs/guide?ref=bar"
+                    val previewUrl = if (previewIsHome) "about:home" else "https://freetal.example/docs/guide?ref=bar"
                     val previewTitle = if (previewIsHome) "Freetal Home" else "Freetal Browser — Guide"
                     val isBottomPos = position == AddressBarPosition.BOTTOM
                     val showPreviewNav = previewIsHome || (!isMerge && navShowOnPages)
@@ -229,7 +229,7 @@ fun AddressBarSettingsScreen(
                         if (isCollapsedNow) {
                             if (collapseStyle == BarCollapseStyle.PILL) {
                                 PetalMinimizedPill(
-                                    domain = "petal.browser.org",
+                                    domain = "freetal.example",
                                     isHttps = true,
                                     isIncognito = previewIncognito,
                                     isBottom = isBottomPos,
@@ -321,7 +321,7 @@ fun AddressBarSettingsScreen(
 
                     Surface(
                         shape = RoundedCornerShape(22.dp),
-                        color = if (previewIncognito) com.petal.browser.ui.theme.IncognitoSurfaceContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+                        color = if (previewIncognito) com.freetal.example.ui.theme.IncognitoSurfaceContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
                         tonalElevation = 2.dp,
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -353,7 +353,7 @@ fun AddressBarSettingsScreen(
                                 ) {
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = if (previewIsHome) "Freetal Home Wallpaper & Shortcuts" else "petal.browser.org — Article Viewport",
+                                            text = if (previewIsHome) "Freetal Home Wallpaper & Shortcuts" else "freetal.example — Article Viewport",
                                             style = PetalText.badge,
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
@@ -919,7 +919,7 @@ fun AddressBarSettingsScreen(
         val isGlass = isLiquidGlassEnabled("sp_liquid_glass_containments")
         val sheen = rememberGlassSheen(isGlass)
 
-        com.petal.browser.ui.containment.PetalSheet(
+        com.freetal.example.ui.containment.PetalSheet(
             onDismissRequest = { showAddActionSheetForLeading = null }
         ) {
             Column(

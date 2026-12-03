@@ -39,7 +39,7 @@
     <string name="main_menu_new_tabOpen">Nuova scheda (primo piano)</string>
     <string name="main_omnibox_input_hint">Cerca o inserisci URL</string>
     <string name="widget_search_hint">Cerca o digita l\'URL</string>
-    <string name="widget_ai_search">Chiedi a Petalo AI</string>
+    <string name="widget_ai_search">Chiedi a Freetal AI</string>
     <string name="widget_voice_search">Ricerca vocale</string>
     <string name="menu_quit">Chiudi</string>
     <string name="menu_openFav">Apri i preferiti</string>
@@ -161,11 +161,11 @@
     <string name="menu_delete_entry">Elimina voce</string>
     <string name="app_intro_a">Grazie per aver utilizzato Freetal!</string>
     <string name="app_intro_b">Il sito web attualmente aperto è il WIKI di Freetal. Questo sito è anche salvato come primo segnalibro. Nel WIKI si possono trovare consigli e collegamenti utili.</string>
-    <string name="widget_search_petal1_name">Petalo n. 1</string>
+    <string name="widget_search_petal1_name">Freetal n. 1</string>
     <string name="widget_search_petal1_desc">Materiale 3 Barra di ricerca pillola espressiva con emblema P sfumato, scintillio AI, voce e scanner per fotocamera. Si espande con scorciatoie quando viene ridimensionato.</string>
-    <string name="widget_search_petal2_name">Petalo n.2</string>
+    <string name="widget_search_petal2_name">Freetal n.2</string>
     <string name="widget_search_petal2_desc">Materiale 3 Barra di ricerca espressiva con pillola di ricerca incorporata e isola di azione.</string>
-    <string name="widget_search_petal3_name">Petalo n.3</string>
+    <string name="widget_search_petal3_name">Freetal n.3</string>
     <string name="widget_search_petal3_desc">Barra pillola orizzontale minimalista con badge circolare del marchio sulla sinistra e scorciatoia AI sulla destra.</string>
     <string name="crash_reporting_title">Segnalazione di arresti anomali e diagnostica</string>
     <string name="crash_reporting_desc">Acquisisci automaticamente la diagnostica degli arresti anomali e segnala i problemi</string>
@@ -177,7 +177,7 @@
     <string name="action_report_issue">Segnala problema</string>
     <string name="action_simulate_crash">Simulare l\'incidente</string>
     <string name="action_export_logs">Esporta registri (.zip)</string>
-    <string name="crash_toast_recovered">Petalo si è ripreso da uno schianto. Rapporto diagnostico salvato.</string>
+    <string name="crash_toast_recovered">Freetal si è ripreso da uno schianto. Rapporto diagnostico salvato.</string>
     <string name="downloading_update_progress">Download dell\'aggiornamento (%1$d%%)</string>
     <string name="action_install_update">Scarica e installa l\'aggiornamento</string>
     <string name="live_updates">Aggiornamenti e avvisi in tempo reale</string>
@@ -191,7 +191,7 @@
     <string name="petal_image_viewer_name">Visualizzatore di immagini di petali</string>
     <string name="petal_media_player_name">Lettore multimediale petalo</string>
     <string name="petal_file_viewer_name">Visualizzatore di file universale Freetal</string>
-    <string name="petal_pwa_name">Applicazione Web Petalo</string>
+    <string name="petal_pwa_name">Applicazione Web Freetal</string>
     <string name="petal_custom_tab_name">Scheda personalizzata petalo</string>
     <string name="file_picker_title">Seleziona File</string>
     <string name="file_picker_select_folder_title">Seleziona Cartella</string>
@@ -218,7 +218,7 @@
     <string name="widget_quick_search_desc">Barra di ricerca compatta con scorciatoie AI e vocali.</string>
     <string name="widget_expressive_bar_name">Ricerca di petali 8 (Isola Espressiva)</string>
     <string name="widget_expressive_bar_desc">Barra di ricerca espressiva M3 con badge monogramma smerlato e isola di azione.</string>
-    <string name="widget_shortcuts_name">Scorciatoie e segnalibri Petalo</string>
+    <string name="widget_shortcuts_name">Scorciatoie e segnalibri Freetal</string>
     <string name="widget_shortcuts_desc">Griglia di accesso rapido per scorciatoie e segnalibri preferiti.</string>
     <string name="widget_mode_switch_name">Selettore modalità petalo</string>
     <string name="widget_mode_switch_desc">Passa rapidamente dalla modalità di navigazione Standard a quella in incognito.</string>
@@ -346,7 +346,7 @@
     <string name="ui_skip_back_10s">Torna indietro di 10 secondi</string>
     <string name="ui_skip_forward_10s">Salta avanti di 10 secondi</string>
     <string name="ui_mute_toggle">Disattivazione audio</string>
-    <string name="ui_petal_shield_hud">HUD dello Scudo Petalo</string>
+    <string name="ui_petal_shield_hud">HUD dello Scudo Freetal</string>
     <string name="ui_blocked_on_this_site">Bloccato su questo sito</string>
     <string name="ui_total_threats_stopped">Le minacce totali sono cessate</string>
     <string name="ui_trust_whitelist_domain">Dominio attendibile e whitelist</string>
@@ -394,12 +394,12 @@
     <string name="ui_download_all">Scarica tutto</string>
     <string name="ui_no_images_found_on_this">Nessuna immagine trovata in questa pagina</string>
     <string name="ui_download_image">Scarica immagine</string>
-    <string name="ui_welcome_to_petal">Benvenuti a Petalo</string>
+    <string name="ui_welcome_to_petal">Benvenuti a Freetal</string>
     <string name="ui_step_of_8">Passaggio %1$s di 8</string>
     <string name="ui_finish">Fine</string>
     <string name="ui_next">Prossimo</string>
     <string name="ui_welcome_to">Benvenuto a</string>
-    <string name="ui_petal">Petalo</string>
+    <string name="ui_petal">Freetal</string>
     <string name="ui_official_release">• Comunicato ufficiale</string>
     <string name="ui_petal_logo">Marchio del petalo</string>
     <string name="ui_fast_private_customizable_web_browser">Browser web veloce, privato e personalizzabile progettato per il moderno Android con interfaccia utente espressiva Material 3.</string>
@@ -445,7 +445,7 @@
     <string name="ui_import_custom_ttf_otf_variable">Importa caratteri variabili TTF/OTF personalizzati dalla memoria del dispositivo</string>
     <string name="ui_ad_tracker_shield">Protezione annunci e tracker</string>
     <string name="ui_block_intrusive_web_ads_popups">Blocca automaticamente annunci web intrusivi, popup e script di monitoraggio per velocità di caricamento della pagina più elevate.</string>
-    <string name="ui_enable_petal_shield">Abilita Scudo Petalo</string>
+    <string name="ui_enable_petal_shield">Abilita Scudo Freetal</string>
     <string name="ui_block_ads_trackers_popups_across">Blocca annunci, tracker e popup su tutti i siti web</string>
     <string name="ui_leave_petal_browser">Lasciare Freetal Browser?</string>
     <string name="ui_do_you_want_to_exit">Vuoi uscire dal browser?</string>
@@ -528,7 +528,7 @@
     <string name="ui_all_project_names_trademarks_and">Tutti i nomi di progetti, marchi e licenze open source appartengono ai rispettivi detentori del copyright.</string>
     <string name="ui_by">di %1$s</string>
     <string name="ui_open_project">Apri progetto</string>
-    <string name="ui_petal_ai">Petalo IA</string>
+    <string name="ui_petal_ai">Freetal IA</string>
     <string name="ui_ask_anything_or_search_with">Chiedi qualsiasi cosa o cerca con l\'intelligenza artificiale...</string>
     <string name="ui_clear_query">Cancella domanda</string>
     <string name="ui_submit_query">Invia domanda</string>
@@ -564,7 +564,7 @@
     <string name="ui_voice_search_mic">Microfono ricerca vocale</string>
     <string name="ui_try_saying_weather_in_india">Prova a dire: \"Meteo in India\" o \"Apri github.com\"</string>
     <string name="ui_close_auto_scroll">Chiudi lo scorrimento automatico</string>
-    <string name="ui_petal_share_qr">Petalo Condividi QR</string>
+    <string name="ui_petal_share_qr">Freetal Condividi QR</string>
     <string name="ui_scan_to_open_immediately">Scansione per aprire immediatamente</string>
     <string name="ui_petal_designed_qr_code">Codice QR progettato dal petalo</string>
     <string name="ui_could_not_generate_qr_code">Impossibile generare il codice QR</string>
@@ -666,7 +666,7 @@
     <string name="ui_this_entry_was_extracted_successfully">Questa voce è stata estratta con successo. Aprilo con un\'altra app per visualizzare questo formato.</string>
     <string name="ui_open_with">Apri con…</string>
     <string name="ui_install_from_amo_xpi">Installa da AMO/.xpi</string>
-    <string name="ui_petal_built_in">Petalo incorporato</string>
+    <string name="ui_petal_built_in">Freetal incorporato</string>
     <string name="ui_firefox_add_ons">Componenti aggiuntivi di Firefox</string>
     <string name="ui_no_firefox_add_ons_installed">Nessun componente aggiuntivo di Firefox ancora installato</string>
     <string name="ui_browse_all">Sfoglia tutto</string>
@@ -843,7 +843,7 @@
     <string name="ui_update_tracker_releases">Tracker aggiornamenti e versioni</string>
     <string name="ui_check_for_updates_on_launch">Controlla gli aggiornamenti all\'avvio</string>
     <string name="ui_automatically_check_for_new_browser">Controlla automaticamente la presenza di nuove versioni del browser all\'avvio dell\'app</string>
-    <string name="ui_petal_v">Petalo v%1$s (%2$s)</string>
+    <string name="ui_petal_v">Freetal v%1$s (%2$s)</string>
     <string name="ui_channel_github_official_last_checked">Canale: GitHub ufficiale • Ultimo controllo: %1$s</string>
     <string name="ui_check_now">Controlla ora</string>
     <string name="ui_changelog">Registro delle modifiche</string>
@@ -1200,7 +1200,7 @@
     <string name="ui_user_accounts_profile">Account utente e profilo</string>
     <string name="ui_manage_account_preferences">Gestisci account e preferenze</string>
     <string name="ui_edit_user_name">Modifica nome utente</string>
-    <string name="ui_petal_explorer_profile">Profilo Explorer Petalo</string>
+    <string name="ui_petal_explorer_profile">Profilo Explorer Freetal</string>
     <string name="ui_choose_profile_picture">SCEGLI L\'IMMAGINE DEL PROFILO</string>
     <string name="ui_select_photo_crop">Seleziona Foto e ritaglia</string>
     <string name="ui_security_privacy">SICUREZZA E PRIVACY</string>
@@ -1305,7 +1305,7 @@
     <string name="ui_1password_csv_export_csv">Esportazione CSV 1Password (*.csv)</string>
     <string name="ui_dashlane">Dashlane</string>
     <string name="ui_dashlane_csv_export_csv">Esportazione CSV Dashlane (*.csv)</string>
-    <string name="ui_petal_vault_backup">Backup della Volta dei Petali</string>
+    <string name="ui_petal_vault_backup">Backup della Volta dei Freetal</string>
     <string name="ui_petal_backup_json_json">JSON di backup del petalo (*.json)</string>
     <string name="ui_password_manager">Gestore delle password</string>
     <string name="ui_hardware_encrypted_local_vault_autofil">Deposito locale e compilazione automatica con crittografia hardware</string>
@@ -1351,16 +1351,16 @@
     <string name="ui_visual_camera_scanner">Scanner per fotocamera visiva</string>
     <string name="ui_ai_assistant">Assistente AI</string>
     <string name="ui_incognito_mode">Modalità di navigazione in incognito</string>
-    <string name="ui_petal_home">Casa dei Petali</string>
-    <string name="ui_ask_petal_ai">Chiedi a Petalo AI</string>
+    <string name="ui_petal_home">Casa dei Freetal</string>
+    <string name="ui_ask_petal_ai">Chiedi a Freetal AI</string>
     <string name="petal_autofill_service_name">Riempimento automatico petalo</string>
     <string name="upload_chooser_title">Scegli la fonte di caricamento</string>
     <string name="upload_chooser_files_title">File</string>
     <string name="upload_chooser_files_desc">Sfoglia cartelle e documenti con il selettore file di Freetal</string>
     <string name="upload_chooser_media_title">Foto e video</string>
     <string name="upload_chooser_media_desc">Scegli dalla tua galleria o prendine una nuova</string>
-    <string name="petal_setup_brand">Petalo in fiore</string>
-    <string name="petal_setup_mini_title">Anteprima Mini Petalo</string>
+    <string name="petal_setup_brand">Freetal in fiore</string>
+    <string name="petal_setup_mini_title">Anteprima Mini Freetal</string>
     <string name="petal_setup_mini_page_title">Un nuovo inizio per il tuo web</string>
     <string name="petal_setup_ad_shield">Blocco pubblicità attivo</string>
     <string name="petal_setup_home">Casa</string>
@@ -1379,7 +1379,7 @@
     <string name="petal_setup_hello_title">Un browser che sembra tuo</string>
     <string name="petal_setup_access_title">Scegli il tuo accesso</string>
     <string name="petal_setup_power_title">Scegli le tue protezioni</string>
-    <string name="petal_setup_you_title">Rendi tuo Petalo</string>
+    <string name="petal_setup_you_title">Rendi tuo Freetal</string>
     <string name="petal_setup_finish_title">Un\'ultima scelta</string>
     <string name="petal_setup_tab_hello">Ciao</string>
     <string name="petal_setup_tab_access">Accesso</string>
@@ -1399,7 +1399,7 @@
     <string name="petal_setup_amoled">Tema nero puro</string>
     <string name="pref_summary_amoled">Sfondo nero pece profondo per schermi OLED</string>
     <string name="petal_setup_palette">Tavolozza dei colori dei petali</string>
-    <string name="petal_setup_palette_petal">Petalo Rosa</string>
+    <string name="petal_setup_palette_petal">Freetal Rosa</string>
     <string name="petal_setup_palette_indigo">Indaco</string>
     <string name="petal_setup_palette_tide">Marea</string>
     <string name="petal_setup_palette_zen">zen</string>
@@ -1433,7 +1433,7 @@
     <string name="petal_setup_ext_copy_reason">Aiuta a selezionare e copiare il testo su pagine riservate.</string>
     <string name="petal_setup_ext_ai_blocker">Blocco IA petalo</string>
     <string name="petal_setup_ext_ai_blocker_reason">Nascondi le schede di risposta generate nei risultati di ricerca.</string>
-    <string name="petal_setup_ext_translate">Petalo Traduci</string>
+    <string name="petal_setup_ext_translate">Freetal Traduci</string>
     <string name="petal_setup_ext_translate_reason">Traduci il testo del sito web con gli strumenti Freetal.</string>
     <string name="petal_setup_ext_search_fixer">Strumento di correzione della ricerca Google</string>
     <string name="petal_setup_ext_search_fixer_reason">Migliora l\'esperienza di ricerca Google mobile.</string>
@@ -1448,7 +1448,7 @@
     <string name="petal_setup_mozilla_reason">Sincronizza segnalibri, cronologia e schede con Firefox.</string>
     <string name="petal_setup_sign_in">Registrazione</string>
     <string name="petal_setup_connected">Collegato</string>
-    <string name="petal_setup_ai_optional">Configura l\'IA Petalo (facoltativo)</string>
+    <string name="petal_setup_ai_optional">Configura l\'IA Freetal (facoltativo)</string>
     <string name="petal_setup_ai_reason">Aggiungi una chiave API per abilitare strumenti AI opzionali.</string>
     <string name="petal_setup_ai_key">Chiave API</string>
     <string name="petal_setup_restore_title">Ripristina i tuoi dati</string>
@@ -1539,7 +1539,7 @@
     <string name="ui_back_exit_follow">Follow gesture</string>
     <string name="ui_back_exit_right">Right</string>
     <string name="ui_back_exit_left">Left</string>
-    <string name="petal_setup_welcome_eyebrow">WELCOME TO PETAL</string>
+    <string name="petal_setup_welcome_eyebrow">WELCOME TO FREETAL</string>
     <string name="petal_setup_hero_headline">Every page worth keeping.</string>
     <string name="petal_setup_hero_subtitle">Discover pages and media with speed and privacy you trust. One thoughtful home for everything.</string>
     <string name="petal_setup_get_started">Get started</string>
@@ -1587,7 +1587,7 @@
     <string name="ui_pdf_crop_margins">Crop whitespace margins</string>
     <string name="ui_pdf_reading_settings">Reading options</string>
     <string name="ui_pdf_scroll_speed">Scroll speed</string>
-    <string name="progress_explorer">PETAL EXPLORER</string>
+    <string name="progress_explorer">FREETAL EXPLORER</string>
     <string name="progress_level_badge">LV %1$d</string>
     <string name="progress_level_title_legend">Freetal Legend</string>
     <string name="progress_level_title_grove">Grove Keeper</string>

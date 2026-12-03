@@ -121,13 +121,17 @@ fun PetalSetupFlow(activity: ComponentActivity, onFinished: () -> Unit) {
     val baseContext = LocalContext.current
     val localizedContext = remember(language, baseContext) {
         if (language == "system") baseContext
-        else {
+        else runCatching {
             val config = android.content.res.Configuration(baseContext.resources.configuration)
-            val locale = java.util.Locale.forLanguageTag(language)
+            val locale = PetalLanguages.toLocale(language)
             config.setLocale(locale)
             config.setLayoutDirection(locale)
-            baseContext.createConfigurationContext(config)
-        }
+            val res = baseContext.createConfigurationContext(config).resources
+            // Keep the Activity in the wrapper chain so casts/unwraps to Activity still work.
+            object : android.content.ContextWrapper(baseContext) {
+                override fun getResources() = res
+            } as android.content.Context
+        }.getOrDefault(baseContext)
     }
 
     PetalExpressiveTheme(

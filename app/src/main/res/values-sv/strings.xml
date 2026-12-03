@@ -971,7 +971,7 @@
     <string name="ui_delete_file_from_storage">Ta bort filen från lagringen</string>
     <string name="ui_use_this_as_the_default">Använd detta som standardval när du tar bort en nedladdning</string>
     <string name="ui_default_download_manager">Standard nedladdningshanterare</string>
-    <string name="ui_choose_whether_downloads_are_handled">Välj om nedladdningar ska hanteras av Petals snabba nedladdningsprogram i appen eller omdirigeras till en extern nedladdningshanterare.</string>
+    <string name="ui_choose_whether_downloads_are_handled">Välj om nedladdningar ska hanteras av Freetal snabba nedladdningsprogram i appen eller omdirigeras till en extern nedladdningshanterare.</string>
     <string name="ui_auto_preview_downloaded_images">Förhandsgranska nedladdade bilder automatiskt</string>
     <string name="ui_show_downloaded_photos_in_the">Visa nedladdade bilder i hanteraren som Chrome</string>
     <string name="ui_live_updates_alerts">Liveuppdateringar och varningar</string>
@@ -1278,7 +1278,7 @@
     <string name="ui_fetching_media_information">Hämtar mediainformation...</string>
     <string name="ui_download_2">Ladda ner %1$s</string>
     <string name="ui_try_again">Försök igen</string>
-    <string name="ui_download_started_check_petal_s">Nedladdningen startade. Kontrollera Petals aviseringar.</string>
+    <string name="ui_download_started_check_petal_s">Nedladdningen startade. Kontrollera Freetal aviseringar.</string>
     <string name="ui_update_extractor">Uppdatera Extractor</string>
     <string name="ui_updating_extractor">Uppdaterar extraktor...</string>
     <string name="ui_extractor_up_to_date">Extractor är uppdaterad</string>
@@ -1356,7 +1356,7 @@
     <string name="petal_autofill_service_name">Kronblad Autofyll</string>
     <string name="upload_chooser_title">Välj uppladdningskälla</string>
     <string name="upload_chooser_files_title">Filer</string>
-    <string name="upload_chooser_files_desc">Bläddra bland mappar och dokument med Petals filväljare</string>
+    <string name="upload_chooser_files_desc">Bläddra bland mappar och dokument med Freetal filväljare</string>
     <string name="upload_chooser_media_title">Foton och videor</string>
     <string name="upload_chooser_media_desc">Välj från ditt galleri eller ta ett nytt</string>
     <string name="petal_setup_brand">Kronblad Bloom</string>
@@ -1539,7 +1539,7 @@
     <string name="ui_back_exit_follow">Follow gesture</string>
     <string name="ui_back_exit_right">Right</string>
     <string name="ui_back_exit_left">Left</string>
-    <string name="petal_setup_welcome_eyebrow">WELCOME TO PETAL</string>
+    <string name="petal_setup_welcome_eyebrow">WELCOME TO FREETAL</string>
     <string name="petal_setup_hero_headline">Every page worth keeping.</string>
     <string name="petal_setup_hero_subtitle">Discover pages and media with speed and privacy you trust. One thoughtful home for everything.</string>
     <string name="petal_setup_get_started">Get started</string>
@@ -1587,7 +1587,7 @@
     <string name="ui_pdf_crop_margins">Crop whitespace margins</string>
     <string name="ui_pdf_reading_settings">Reading options</string>
     <string name="ui_pdf_scroll_speed">Scroll speed</string>
-    <string name="progress_explorer">PETAL EXPLORER</string>
+    <string name="progress_explorer">FREETAL EXPLORER</string>
     <string name="progress_level_badge">LV %1$d</string>
     <string name="progress_level_title_legend">Freetal Legend</string>
     <string name="progress_level_title_grove">Grove Keeper</string>

@@ -161,11 +161,11 @@
     <string name="menu_delete_entry">Ștergeți înregistrarea</string>
     <string name="app_intro_a">Vă mulțumim că folosiți Freetal!</string>
     <string name="app_intro_b">Site-ul web deschis în prezent este WIKI al Freetal. De asemenea, acest site este salvat ca primul marcaj. Pe WIKI puteți găsi sfaturi și link-uri utile.</string>
-    <string name="widget_search_petal1_name">Petala #1</string>
+    <string name="widget_search_petal1_name">Freetal #1</string>
     <string name="widget_search_petal1_desc">Material 3 Bară de căutare expresivă a pastilelor cu emblema P gradient, strălucire AI, voce și scaner de cameră. Se extinde cu comenzi rapide atunci când se redimensionează.</string>
-    <string name="widget_search_petal2_name">Petala #2</string>
+    <string name="widget_search_petal2_name">Freetal #2</string>
     <string name="widget_search_petal2_desc">Material 3 Bară de căutare expresivă cu pilule de căutare încorporate și insulă de acțiune.</string>
-    <string name="widget_search_petal3_name">Petala #3</string>
+    <string name="widget_search_petal3_name">Freetal #3</string>
     <string name="widget_search_petal3_desc">Bară orizontală minimalistă de pastile cu insignă circulară a mărcii în stânga și comandă rapidă AI în dreapta.</string>
     <string name="crash_reporting_title">Raportarea accidentelor și diagnosticării</string>
     <string name="crash_reporting_desc">Capturați automat diagnosticele de blocare și raportați problemele</string>
@@ -337,7 +337,7 @@
     <string name="ui_history">Istorie</string>
     <string name="ui_downloads">Descărcări</string>
     <string name="ui_petal_browser_crashed">Browser petal s-a prăbușit</string>
-    <string name="ui_petal_recovered_from_an_unexpected">Freetal și-a revenit după un accident neașteptat în timpul sesiunii anterioare. Puteți inspecta urma de diagnosticare sau puteți trimite un raport de problemă pentru a menține Petalul solid.</string>
+    <string name="ui_petal_recovered_from_an_unexpected">Freetal și-a revenit după un accident neașteptat în timpul sesiunii anterioare. Puteți inspecta urma de diagnosticare sau puteți trimite un raport de problemă pentru a menține Freetal solid.</string>
     <string name="ui_report_on_github">Raportați pe GitHub</string>
     <string name="ui_view_log">Vizualizare jurnal</string>
     <string name="ui_crash_diagnostics">Diagnosticarea accidentului</string>
@@ -399,7 +399,7 @@
     <string name="ui_finish">Termina</string>
     <string name="ui_next">Următorul</string>
     <string name="ui_welcome_to">Bun venit la</string>
-    <string name="ui_petal">Petală</string>
+    <string name="ui_petal">Freetală</string>
     <string name="ui_official_release">• Lansare oficială</string>
     <string name="ui_petal_logo">Logo petală</string>
     <string name="ui_fast_private_customizable_web_browser">Browser web rapid, privat și personalizabil, conceput pentru Android modern, cu Interfața de utilizare expresivă Material 3.</string>
@@ -498,7 +498,7 @@
     <string name="ui_kotlin">Kotlin</string>
     <string name="ui_m3_expressive">M3 expresiv</string>
     <string name="ui_termux">Termux</string>
-    <string name="ui_the_petal_mission">Misiunea Petalelor</string>
+    <string name="ui_the_petal_mission">Misiunea Freetal</string>
     <string name="ui_petal_browser_was_built_to">Freetal Browser a fost creat pentru a dovedi că un browser web Android poate combina viteza fără compromisuri, confidențialitatea completă a utilizatorului și fizica fluidă a mișcării Material 3 expresiv, fără telemetrie corporativă sau balonare puternică.</string>
     <string name="ui_active_open_source_repositories_librar">Arhive și biblioteci active Open Source</string>
     <string name="ui_free_open_source_redistribute_and">Free &amp; Open Source — Redistribuiți și modificați liber</string>
@@ -666,7 +666,7 @@
     <string name="ui_this_entry_was_extracted_successfully">Această intrare a fost extrasă cu succes. Deschideți-l cu o altă aplicație pentru a vedea acest format.</string>
     <string name="ui_open_with">Deschide cu…</string>
     <string name="ui_install_from_amo_xpi">Instalați de pe AMO / .xpi</string>
-    <string name="ui_petal_built_in">Petală încorporată</string>
+    <string name="ui_petal_built_in">Freetală încorporată</string>
     <string name="ui_firefox_add_ons">Suplimente Firefox</string>
     <string name="ui_no_firefox_add_ons_installed">Încă nu au fost instalate suplimente Firefox</string>
     <string name="ui_browse_all">Răsfoiți toate</string>
@@ -843,7 +843,7 @@
     <string name="ui_update_tracker_releases">Actualizați Tracker și versiuni</string>
     <string name="ui_check_for_updates_on_launch">Verificați actualizările la lansare</string>
     <string name="ui_automatically_check_for_new_browser">Verificați automat noi versiuni de browser când pornește aplicația</string>
-    <string name="ui_petal_v">Petală v%1$s (%2$s)</string>
+    <string name="ui_petal_v">Freetală v%1$s (%2$s)</string>
     <string name="ui_channel_github_official_last_checked">Canal: GitHub Official • Ultima verificare: %1$s</string>
     <string name="ui_check_now">Verificați acum</string>
     <string name="ui_changelog">Jurnalul modificărilor</string>
@@ -1539,7 +1539,7 @@
     <string name="ui_back_exit_follow">Follow gesture</string>
     <string name="ui_back_exit_right">Right</string>
     <string name="ui_back_exit_left">Left</string>
-    <string name="petal_setup_welcome_eyebrow">WELCOME TO PETAL</string>
+    <string name="petal_setup_welcome_eyebrow">WELCOME TO FREETAL</string>
     <string name="petal_setup_hero_headline">Every page worth keeping.</string>
     <string name="petal_setup_hero_subtitle">Discover pages and media with speed and privacy you trust. One thoughtful home for everything.</string>
     <string name="petal_setup_get_started">Get started</string>
@@ -1587,7 +1587,7 @@
     <string name="ui_pdf_crop_margins">Crop whitespace margins</string>
     <string name="ui_pdf_reading_settings">Reading options</string>
     <string name="ui_pdf_scroll_speed">Scroll speed</string>
-    <string name="progress_explorer">PETAL EXPLORER</string>
+    <string name="progress_explorer">FREETAL EXPLORER</string>
     <string name="progress_level_badge">LV %1$d</string>
     <string name="progress_level_title_legend">Freetal Legend</string>
     <string name="progress_level_title_grove">Grove Keeper</string>

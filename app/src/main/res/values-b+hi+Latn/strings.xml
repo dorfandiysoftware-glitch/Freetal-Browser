@@ -1560,7 +1560,7 @@
     <string name="ui_back_exit_follow">Follow gesture</string>
     <string name="ui_back_exit_right">Right</string>
     <string name="ui_back_exit_left">Left</string>
-    <string name="petal_setup_welcome_eyebrow">WELCOME TO PETAL</string>
+    <string name="petal_setup_welcome_eyebrow">WELCOME TO FREETAL</string>
     <string name="petal_setup_hero_headline">Every page worth keeping.</string>
     <string name="petal_setup_hero_subtitle">Discover pages and media with speed and privacy you trust. One thoughtful home for everything.</string>
     <string name="petal_setup_get_started">Get started</string>
@@ -1608,7 +1608,7 @@
     <string name="ui_pdf_crop_margins">Crop whitespace margins</string>
     <string name="ui_pdf_reading_settings">Reading options</string>
     <string name="ui_pdf_scroll_speed">Scroll speed</string>
-    <string name="progress_explorer">PETAL EXPLORER</string>
+    <string name="progress_explorer">FREETAL EXPLORER</string>
     <string name="progress_level_badge">LV %1$d</string>
     <string name="progress_level_title_legend">Freetal Legend</string>
     <string name="progress_level_title_grove">Grove Keeper</string>

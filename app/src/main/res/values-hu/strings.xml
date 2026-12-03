@@ -183,7 +183,7 @@
     <string name="live_updates">Élő frissítések és figyelmeztetések</string>
     <string name="live_updates_sub">Mutasson élő folyamat chipet az állapotsorban és a lezárási képernyőn animált babafutó segítségével az aktív letöltésekhez.</string>
     <string name="live_alerts_permission_title">Élő értesítések engedélyezése</string>
-    <string name="live_alerts_permission_desc">Ahhoz, hogy valós idejű élő letöltési folyamatot, sebességet és vezérlőket jelenítsen meg az állapotsorban, a Petalnak értesítési engedélyre van szüksége ezen az eszközön.</string>
+    <string name="live_alerts_permission_desc">Ahhoz, hogy valós idejű élő letöltési folyamatot, sebességet és vezérlőket jelenítsen meg az állapotsorban, a Freetal értesítési engedélyre van szüksége ezen az eszközön.</string>
     <string name="live_alerts_permission_button">Engedély megadása</string>
     <string name="live_alerts_open_settings">Nyissa meg az Értesítési beállításokat</string>
     <string name="live_alerts_promoted_desc">Eszköze támogatja a kiemelt állapotsor élő chipeket (Android 16+). Győződjön meg arról, hogy az értesítési csatorna beállításaiban engedélyezve van az élő figyelmeztetés promóciója.</string>
@@ -212,7 +212,7 @@
     <string name="file_picker_select_folder">Válassza ki ezt a mappát</string>
     <string name="file_picker_preview">Előnézet</string>
     <string name="file_picker_search_hint">Keresés az aktuális mappában…</string>
-    <string name="file_picker_grant_permission">A Petalnak tárolási engedélyre van szüksége a fájlok böngészéséhez.</string>
+    <string name="file_picker_grant_permission">A Freetal tárolási engedélyre van szüksége a fájlok böngészéséhez.</string>
     <string name="file_picker_grant_button">Tárolási hozzáférés biztosítása</string>
     <string name="widget_quick_search_name">Freetal Search 1 (Compact Bar)</string>
     <string name="widget_quick_search_desc">Kompakt keresősáv AI és Voice parancsikonokkal.</string>
@@ -394,7 +394,7 @@
     <string name="ui_download_all">Az összes letöltése</string>
     <string name="ui_no_images_found_on_this">Ezen az oldalon nem található kép</string>
     <string name="ui_download_image">Kép letöltése</string>
-    <string name="ui_welcome_to_petal">Üdvözöljük a Petalban</string>
+    <string name="ui_welcome_to_petal">Üdvözöljük a Freetal</string>
     <string name="ui_step_of_8">8. %1$s. lépés</string>
     <string name="ui_finish">Befejezés</string>
     <string name="ui_next">Következő</string>
@@ -605,7 +605,7 @@
     <string name="ui_shield_hud_whitelist">Shield HUD és fehérlista</string>
     <string name="ui_inspect_blocked_trackers_ads_and">Vizsgálja meg a blokkolt nyomkövetőket, hirdetéseket és csatlakozási tanúsítványt</string>
     <string name="ui_permissions_required">Engedélyek szükségesek</string>
-    <string name="ui_petal_needs_these_permissions_for">A Petalnak szüksége van ezekre az engedélyekre a webhelyek megfelelő működéséhez, beleértve a videohívásokat, a hangalapú keresést, a térképeket és a fájlletöltéseket.</string>
+    <string name="ui_petal_needs_these_permissions_for">A Freetal szüksége van ezekre az engedélyekre a webhelyek megfelelő működéséhez, beleértve a videohívásokat, a hangalapú keresést, a térképeket és a fájlletöltéseket.</string>
     <string name="ui_you_can_change_or_grant">Bármilyen engedélyt később módosíthat vagy megadhat az Android beállításaiban.</string>
     <string name="ui_home_wallpaper">Kezdőlap Háttérkép</string>
     <string name="ui_customize_your_home_background_style">Szabja testre otthoni háttérstílusát</string>
@@ -977,7 +977,7 @@
     <string name="ui_live_updates_alerts">Élő frissítések és figyelmeztetések</string>
     <string name="ui_show_live_progress_chip_in">Élő folyamatjelző chip megjelenítése az állapotsorban animált babafutó segítségével az aktív letöltésekhez</string>
     <string name="ui_enable_live_notifications">Élő értesítések engedélyezése</string>
-    <string name="ui_to_display_real_time_download">Ahhoz, hogy valós idejű letöltési folyamatot, sebességet és animált futó babát jelenítsen meg az állapotsorban, a Petalnak értesítési engedélyre van szüksége.</string>
+    <string name="ui_to_display_real_time_download">Ahhoz, hogy valós idejű letöltési folyamatot, sebességet és animált futó babát jelenítsen meg az állapotsorban, a Freetal értesítési engedélyre van szüksége.</string>
     <string name="ui_promoted_live_updates">Kiemelt élő frissítések</string>
     <string name="ui_your_device_supports_promoted_status">Eszköze támogatja a kiemelt állapotsor élő chipeket (Android 16+). Ahhoz, hogy a futó baba chip folyamatosan megjelenjen az állapotsorban, ellenőrizze, hogy az értesítési beállításokban engedélyezettek-e az élő frissítések.</string>
     <string name="ui_open_settings">Nyissa meg a Beállítások lehetőséget</string>
@@ -1539,7 +1539,7 @@
     <string name="ui_back_exit_follow">Follow gesture</string>
     <string name="ui_back_exit_right">Right</string>
     <string name="ui_back_exit_left">Left</string>
-    <string name="petal_setup_welcome_eyebrow">WELCOME TO PETAL</string>
+    <string name="petal_setup_welcome_eyebrow">WELCOME TO FREETAL</string>
     <string name="petal_setup_hero_headline">Every page worth keeping.</string>
     <string name="petal_setup_hero_subtitle">Discover pages and media with speed and privacy you trust. One thoughtful home for everything.</string>
     <string name="petal_setup_get_started">Get started</string>
@@ -1587,7 +1587,7 @@
     <string name="ui_pdf_crop_margins">Crop whitespace margins</string>
     <string name="ui_pdf_reading_settings">Reading options</string>
     <string name="ui_pdf_scroll_speed">Scroll speed</string>
-    <string name="progress_explorer">PETAL EXPLORER</string>
+    <string name="progress_explorer">FREETAL EXPLORER</string>
     <string name="progress_level_badge">LV %1$d</string>
     <string name="progress_level_title_legend">Freetal Legend</string>
     <string name="progress_level_title_grove">Grove Keeper</string>

@@ -936,7 +936,7 @@ object PetalAndroidUtils {
                         Locale.forLanguageTag("hi-Latn")
                     }
                 } else {
-                    Locale.forLanguageTag(lang)
+                    com.petal.browser.unit.PetalLanguages.toLocale(lang)
                 }
             }
         }
@@ -964,7 +964,7 @@ object PetalAndroidUtils {
         val localeList = if ("system" == langTag) {
             LocaleListCompat.getEmptyLocaleList()
         } else {
-            LocaleListCompat.forLanguageTags(langTag)
+            LocaleListCompat.create(com.petal.browser.unit.PetalLanguages.toLocale(langTag))
         }
         AppCompatDelegate.setApplicationLocales(localeList)
 
@@ -979,7 +979,7 @@ object PetalAndroidUtils {
             Locale.setDefault(loc)
             loc
         } else {
-            val loc = Locale.forLanguageTag(langTag)
+            val loc = com.petal.browser.unit.PetalLanguages.toLocale(langTag)
             Locale.setDefault(loc)
             loc
         }

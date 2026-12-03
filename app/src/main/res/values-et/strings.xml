@@ -337,7 +337,7 @@
     <string name="ui_history">Ajalugu</string>
     <string name="ui_downloads">Allalaadimised</string>
     <string name="ui_petal_browser_crashed">Kroonlehtede brauser jooksis kokku</string>
-    <string name="ui_petal_recovered_from_an_unexpected">Freetal taastus eelmise seansi ajal ootamatust krahhist. Saate kontrollida diagnostilist jälge või esitada probleemiaruande, et aidata Petali kaljukindlana hoida.</string>
+    <string name="ui_petal_recovered_from_an_unexpected">Freetal taastus eelmise seansi ajal ootamatust krahhist. Saate kontrollida diagnostilist jälge või esitada probleemiaruande, et aidata Freetal kaljukindlana hoida.</string>
     <string name="ui_report_on_github">Aruanne GitHubis</string>
     <string name="ui_view_log">Vaata logi</string>
     <string name="ui_crash_diagnostics">Krahhi diagnostika</string>
@@ -394,7 +394,7 @@
     <string name="ui_download_all">Laadige kõik alla</string>
     <string name="ui_no_images_found_on_this">Sellelt lehelt pilte ei leitud</string>
     <string name="ui_download_image">Laadige pilt alla</string>
-    <string name="ui_welcome_to_petal">Tere tulemast Petalisse</string>
+    <string name="ui_welcome_to_petal">Tere tulemast Freetal</string>
     <string name="ui_step_of_8">Samm %1$s 8-st</string>
     <string name="ui_finish">Lõpeta</string>
     <string name="ui_next">Edasi</string>
@@ -677,7 +677,7 @@
     <string name="ui_whitelisted_domains_disable_dark_mode">Valgesse nimekirja kantud domeenid (keela tume režiim):</string>
     <string name="ui_add">Lisa</string>
     <string name="ui_extension_id">Laienduse ID: %1$s</string>
-    <string name="ui_this_petal_built_in_webextension">See Petali sisseehitatud WebExtension on integreeritud GeckoView sisuskriptidega ja aktiveerub automaatselt lehel navigeerimisel.</string>
+    <string name="ui_this_petal_built_in_webextension">See Freetal sisseehitatud WebExtension on integreeritud GeckoView sisuskriptidega ja aktiveerub automaatselt lehel navigeerimisel.</string>
     <string name="ui_add_firefox_extension">Lisage Firefoxi laiendus</string>
     <string name="ui_installs_compatible_firefox_webextensi">Installib ühilduvad Firefox WebExtensions (.xpi) otse saidilt addons.mozilla.org või kettalt.</string>
     <string name="ui_import_local_xpi_file">Importige kohalik .xpi-fail</string>
@@ -917,7 +917,7 @@
     <string name="ui_open_links_from_external_apps">Avage väliste rakenduste lingid kiires ja kerges kohandatud vahekaardi ülekattes</string>
     <string name="ui_isolate_cross_site_trackers_and">Eraldage saidiülesed jälgijad ja blokeerige kohandatud vahelehtedel teadaolevad jälgimisskriptid</string>
     <string name="ui_auto_open_external_apps">Väliste rakenduste automaatne avamine</string>
-    <string name="ui_allow_youtube_maps_play_store">Lubage YouTube\'i, Mapsi ja Play poe linkide avamine Petali asemel välistes omarakendustes</string>
+    <string name="ui_allow_youtube_maps_play_store">Lubage YouTube\'i, Mapsi ja Play poe linkide avamine Freetal asemel välistes omarakendustes</string>
     <string name="ui_appearance_theme">Välimus ja teema</string>
     <string name="ui_fonts_theme_modes_color_palettes">Fondid, teemarežiimid, värvipaletid, AMOLED ja Material You</string>
     <string name="ui_theme_color_palette">Teema ja värvipalett</string>
@@ -971,7 +971,7 @@
     <string name="ui_delete_file_from_storage">Kustutage fail salvestusruumist</string>
     <string name="ui_use_this_as_the_default">Kasutage seda allalaadimise kustutamisel vaikevalikuna</string>
     <string name="ui_default_download_manager">Vaikimisi allalaadimishaldur</string>
-    <string name="ui_choose_whether_downloads_are_handled">Valige, kas allalaadimisi haldab Petali kiire rakendusesisene allalaadija või suunatakse need ümber välisesse allalaadimishaldurisse.</string>
+    <string name="ui_choose_whether_downloads_are_handled">Valige, kas allalaadimisi haldab Freetal kiire rakendusesisene allalaadija või suunatakse need ümber välisesse allalaadimishaldurisse.</string>
     <string name="ui_auto_preview_downloaded_images">Allalaaditud piltide automaatne eelvaade</string>
     <string name="ui_show_downloaded_photos_in_the">Kuva allalaaditud fotod halduris, nagu Chrome</string>
     <string name="ui_live_updates_alerts">Reaalajas värskendused ja märguanded</string>
@@ -990,7 +990,7 @@
     <string name="ui_tab_management">Vahekaardi haldamine</string>
     <string name="ui_configure_inactive_tab_archiving_and">Konfigureerige passiivsete vahelehtede arhiveerimine ja mitme seadmega vahelehtede sünkroonimine</string>
     <string name="ui_restore_tabs_on_startup">Taastage käivitamisel vahelehed</string>
-    <string name="ui_reopen_your_open_tabs_when">Avage avatud vahelehed uuesti Petali käivitamisel või pärast rakenduse taaskäivitamist</string>
+    <string name="ui_reopen_your_open_tabs_when">Avage avatud vahelehed uuesti Freetal käivitamisel või pärast rakenduse taaskäivitamist</string>
     <string name="ui_automatically_open_tab_groups_from">Vahelehtede rühmade automaatne avamine teistest seadmetest</string>
     <string name="ui_sync_tab_sessions_seamlessly_across">Sünkroonige vahelehtede seansse sujuvalt ühendatud seadmetes</string>
     <string name="ui_confirm_before_closing_tab">Kinnitage enne vahekaardi sulgemist</string>
@@ -1278,7 +1278,7 @@
     <string name="ui_fetching_media_information">Meedia teabe toomine…</string>
     <string name="ui_download_2">Laadi alla %1$s</string>
     <string name="ui_try_again">Proovi uuesti</string>
-    <string name="ui_download_started_check_petal_s">Allalaadimine algas. Kontrollige Petali teatisi.</string>
+    <string name="ui_download_started_check_petal_s">Allalaadimine algas. Kontrollige Freetal teatisi.</string>
     <string name="ui_update_extractor">Värskenda ekstraktorit</string>
     <string name="ui_updating_extractor">Ekstraktori värskendamine…</string>
     <string name="ui_extractor_up_to_date">Ekstraktor on ajakohane</string>
@@ -1356,7 +1356,7 @@
     <string name="petal_autofill_service_name">Kroonlehtede automaatne täitmine</string>
     <string name="upload_chooser_title">Valige üleslaadimise allikas</string>
     <string name="upload_chooser_files_title">Failid</string>
-    <string name="upload_chooser_files_desc">Sirvige kaustu ja dokumente Petali failivalijaga</string>
+    <string name="upload_chooser_files_desc">Sirvige kaustu ja dokumente Freetal failivalijaga</string>
     <string name="upload_chooser_media_title">Fotod ja videod</string>
     <string name="upload_chooser_media_desc">Valige oma galeriist või võtke uus</string>
     <string name="petal_setup_brand">Kroonlehtede õitsemine</string>
@@ -1452,7 +1452,7 @@
     <string name="petal_setup_ai_reason">Lisage API-võti, et lubada valikulised AI tööriistad.</string>
     <string name="petal_setup_ai_key">API võti</string>
     <string name="petal_setup_restore_title">Taasta oma andmed</string>
-    <string name="petal_setup_restore_desc">Taastage järjehoidjad, ajalugu, käivitussaidid ja seaded olemasolevast Petali varukoopiast.</string>
+    <string name="petal_setup_restore_desc">Taastage järjehoidjad, ajalugu, käivitussaidid ja seaded olemasolevast Freetal varukoopiast.</string>
     <string name="petal_setup_restore_button">Taastamine varukoopiast</string>
     <string name="petal_setup_restore_success">Andmed ja seaded taastati edukalt!</string>
     <string name="petal_setup_skip_button">Jäta seadistamine vahele</string>
@@ -1539,7 +1539,7 @@
     <string name="ui_back_exit_follow">Follow gesture</string>
     <string name="ui_back_exit_right">Right</string>
     <string name="ui_back_exit_left">Left</string>
-    <string name="petal_setup_welcome_eyebrow">WELCOME TO PETAL</string>
+    <string name="petal_setup_welcome_eyebrow">WELCOME TO FREETAL</string>
     <string name="petal_setup_hero_headline">Every page worth keeping.</string>
     <string name="petal_setup_hero_subtitle">Discover pages and media with speed and privacy you trust. One thoughtful home for everything.</string>
     <string name="petal_setup_get_started">Get started</string>
@@ -1587,7 +1587,7 @@
     <string name="ui_pdf_crop_margins">Crop whitespace margins</string>
     <string name="ui_pdf_reading_settings">Reading options</string>
     <string name="ui_pdf_scroll_speed">Scroll speed</string>
-    <string name="progress_explorer">PETAL EXPLORER</string>
+    <string name="progress_explorer">FREETAL EXPLORER</string>
     <string name="progress_level_badge">LV %1$d</string>
     <string name="progress_level_title_legend">Freetal Legend</string>
     <string name="progress_level_title_grove">Grove Keeper</string>
