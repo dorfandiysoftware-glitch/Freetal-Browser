@@ -372,16 +372,16 @@ fun PrivacySettingsScreenContent(
     }
 
     if (showPasswordsScreen) {
-        androidx.compose.material3.AlertDialog(
+        com.petal.browser.ui.containment.PetalAlertDialog(
             onDismissRequest = { showPasswordsScreen = false },
-            title = { androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(com.petal.browser.R.string.freetal_pw_title)) },
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    com.petal.browser.passwords.PasswordManagerChooser(sp)
-                }
-            },
-            confirmButton = { androidx.compose.material3.TextButton({ showPasswordsScreen = false }) { androidx.compose.material3.Text("OK") } },
-        )
+            title = androidx.compose.ui.res.stringResource(com.petal.browser.R.string.freetal_pw_title),
+            confirmText = "OK",
+            onConfirm = { showPasswordsScreen = false },
+            dismissText = null,
+            icon = Icons.Rounded.VpnKey,
+        ) {
+            com.petal.browser.passwords.PasswordManagerChooser(sp)
+        }
     }
 
     CompositionLocalProvider(LocalPetalGlassWallpaper provides wallpaper) {
