@@ -274,6 +274,7 @@ fun PetalPredictiveBackSurface(
     val progressAnim = remember { Animatable(0f).apply { updateBounds(0f, 1f) } }
     var backState by remember { mutableStateOf(PredictiveBackState.Idle) }
     val disposedSignal = remember { kotlinx.coroutines.CompletableDeferred<Unit>() }
+    val gestureGen = remember { intArrayOf(0) }
     var activeLiveUnderlay by remember { mutableStateOf(false) }
     var liveCommitSucceeded by remember { mutableStateOf(false) }
     val configuration = LocalConfiguration.current
@@ -294,6 +295,11 @@ fun PetalPredictiveBackSurface(
     if (!isUnderlayPreview && enabled) {
         if (junctionPredictiveEnabled) {
             PredictiveBackHandler(enabled = true) { progressFlow ->
+                // A new gesture cancels the previous handler coroutine, but the old one keeps running its
+                // cleanup afterwards. Each gesture takes a generation number and only the newest one may
+                // touch the shared state, otherwise the old cleanup wipes the new gesture (frozen screen).
+                val myGen = ++gestureGen[0]
+                fun mine() = myGen == gestureGen[0]
                 // The style is latched per gesture so changing it mid-swipe can't glitch the frame.
                 val style = PetalPredictiveJunction.backStyle.value
                 val exitDirection = PetalPredictiveJunction.backExitDirection.value
@@ -308,7 +314,7 @@ fun PetalPredictiveBackSurface(
                 var cancelled = false
 
                 fun publishUnderlay(state: PredictiveBackState) {
-                    if (!liveUnderlay) return
+                    if (!liveUnderlay || !mine()) return
                     val frame = PetalBackMotion.frame(
                         style,
                         state.toInput(style, exitDirection, junctionBlurEnabled, screenWidthPx, screenHeightPx, density),
@@ -362,8 +368,10 @@ fun PetalPredictiveBackSurface(
                             initialVelocity = velocity.coerceIn(0f, 6f),
                         ) {
                             val settle = ((value - release) / (1f - release).coerceAtLeast(0.01f)).coerceIn(0f, 1f)
-                            backState = backState.copy(progress = value, settleTime = settle)
-                            publishUnderlay(backState)
+                            if (mine()) {
+                                backState = backState.copy(progress = value, settleTime = settle)
+                                publishUnderlay(backState)
+                            }
                         }
                     } else {
                         val settleAnim = Animatable(0f)
@@ -372,21 +380,26 @@ fun PetalPredictiveBackSurface(
                             animationSpec = tween(style.commitDurationMs, easing = LinearEasing)
                         ) {
                             val eased = style.commitEasing.transform(value)
-                            backState = backState.copy(
-                                progress = release + (1f - release) * eased,
-                                settleTime = value,
-                            )
-                            publishUnderlay(backState)
+                            if (mine()) {
+                                backState = backState.copy(
+                                    progress = release + (1f - release) * eased,
+                                    settleTime = value,
+                                )
+                                publishUnderlay(backState)
+                            }
                         }
                     }
-                    backState = backState.copy(progress = 1f, settleTime = 1f)
-                    publishUnderlay(backState)
+                    if (mine()) {
+                        backState = backState.copy(progress = 1f, settleTime = 1f)
+                        publishUnderlay(backState)
+                    }
                 } catch (_: CancellationException) {
                     cancelled = true
                     // A new gesture (or the host) can cancel this coroutine again while the spring-back
                     // below is running; the reset in `finally` must survive that, otherwise the screen
                     // stays parked half-scaled and the live underlay stays dimmed/blurred.
                     try {
+                        if (!mine()) return@PredictiveBackHandler
                         val from = backState.progress
                         backState = backState.copy(committing = false)
                         progressAnim.snapTo(from)
@@ -398,17 +411,21 @@ fun PetalPredictiveBackSurface(
                                 PetalSpring.quick()
                             }
                         ) {
-                            backState = backState.copy(isActive = true, progress = value)
-                            publishUnderlay(backState)
+                            if (mine()) {
+                                backState = backState.copy(isActive = true, progress = value)
+                                publishUnderlay(backState)
+                            }
                         }
                     } finally {
-                        backState = PredictiveBackState.Idle
-                        if (liveUnderlay) {
-                            PetalLiveUnderlay.end(false)
-                            liveUnderlay = false
-                            activeLiveUnderlay = false
+                        if (mine()) {
+                            backState = PredictiveBackState.Idle
+                            if (liveUnderlay) {
+                                PetalLiveUnderlay.end(false)
+                                liveUnderlay = false
+                                activeLiveUnderlay = false
+                            }
+                            kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) { progressAnim.snapTo(0f) }
                         }
-                        kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) { progressAnim.snapTo(0f) }
                     }
                 }
 
@@ -431,13 +448,15 @@ fun PetalPredictiveBackSurface(
                             }
                         }
                     } finally {
-                        if (liveUnderlay && activeLiveUnderlay) {
-                            PetalLiveUnderlay.end(true)
-                            activeLiveUnderlay = false
+                        if (mine()) {
+                            if (liveUnderlay && activeLiveUnderlay) {
+                                PetalLiveUnderlay.end(true)
+                                activeLiveUnderlay = false
+                            }
+                            liveUnderlay = false
+                            backState = PredictiveBackState.Idle
+                            kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) { progressAnim.snapTo(0f) }
                         }
-                        liveUnderlay = false
-                        backState = PredictiveBackState.Idle
-                        kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) { progressAnim.snapTo(0f) }
                     }
                 }
             }
