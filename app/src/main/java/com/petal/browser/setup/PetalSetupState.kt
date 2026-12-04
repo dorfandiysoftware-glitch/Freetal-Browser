@@ -58,13 +58,14 @@ class PetalSetupState(private val savedStateHandle: SavedStateHandle) : ViewMode
 
     companion object {
         // Hello · Look · Privacy · Access · Search · Ready
-        const val STAGE_COUNT = 6
+        const val STAGE_COUNT = 7
         const val STAGE_WELCOME = 0
         const val STAGE_LOOK = 1
         const val STAGE_PRIVACY = 2
         const val STAGE_ACCESS = 3
         const val STAGE_SEARCH = 4
-        const val STAGE_READY = 5
+        const val STAGE_PASSWORDS = 5
+        const val STAGE_READY = 6
 
         private const val KEY_STAGE = "petal_setup_stage"
         private const val KEY_LANGUAGE = "petal_setup_language"

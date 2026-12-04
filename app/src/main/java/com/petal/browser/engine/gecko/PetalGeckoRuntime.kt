@@ -278,7 +278,7 @@ object PetalGeckoRuntime {
         //   • fetch saved logins when a login form is detected (onLoginFetch)
         //   • save new credentials after form submission (onLoginSave)
         //   • track last-used timestamps (onLoginUsed)
-        try {
+        if (com.petal.browser.passwords.PetalPasswordManagers.BUILTIN_VAULT) try {
             newRuntime.autocompleteStorageDelegate =
                 com.petal.browser.passwords.PetalAutofillGeckoDelegate(appContext)
             Log.i(TAG, "Registered PetalAutofillGeckoDelegate as autocomplete storage delegate")

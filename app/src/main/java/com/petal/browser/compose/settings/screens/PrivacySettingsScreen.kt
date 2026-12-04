@@ -371,10 +371,23 @@ fun PrivacySettingsScreenContent(
         )
     }
 
+    if (showPasswordsScreen) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { showPasswordsScreen = false },
+            title = { androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(com.petal.browser.R.string.freetal_pw_title)) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    com.petal.browser.passwords.PasswordManagerChooser(sp)
+                }
+            },
+            confirmButton = { androidx.compose.material3.TextButton({ showPasswordsScreen = false }) { androidx.compose.material3.Text("OK") } },
+        )
+    }
+
     CompositionLocalProvider(LocalPetalGlassWallpaper provides wallpaper) {
         val passwordsActivity = context as? ComponentActivity
         val hasAdBlockSub = showAdBlockSettings
-        val hasPasswordsSub = showPasswordsScreen && passwordsActivity != null
+        val hasPasswordsSub = false
         // AdBlock Settings and Password Manager are real sub-pages: this page stays composed
         // (and blurred / dimmed by the sub-page's own back gesture) behind them.
         com.petal.browser.predictive.PetalSubPageHost(
@@ -651,8 +664,8 @@ fun PrivacySettingsScreenContent(
 
                         PetalGroupNavigationRow(
                             variant = privacyRowVariants[0],
-                            title = "Password Manager & Autofill Vault",
-                            subtitle = "Encrypted local credentials, passkeys, and breach alert monitoring",
+                            title = "Password manager",
+                            subtitle = "Bitwarden or KeePassDX through Android autofill",
                             position = PetalGroupPosition.BOTTOM,
                             onClick = { showPasswordsScreen = true },
                             leadingIcon = { Icon(Icons.Rounded.VpnKey, contentDescription = null) }

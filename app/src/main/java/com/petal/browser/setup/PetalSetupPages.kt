@@ -844,3 +844,17 @@ private fun SummaryChip(icon: androidx.compose.ui.graphics.vector.ImageVector, t
         }
     }
 }
+
+
+@Composable
+internal fun PasswordsPage(sp: SharedPreferences) {
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        SetupPageHeader(
+            icon = Icons.Rounded.VpnKey,
+            badgeShape = PetalMaterialShapes.Clover4Leaf.toShape(),
+            title = stringResource(R.string.freetal_pw_title),
+            body = stringResource(R.string.freetal_pw_body)
+        )
+        com.petal.browser.passwords.PasswordManagerChooser(sp)
+    }
+}

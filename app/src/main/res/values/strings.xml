@@ -2280,5 +2280,14 @@
     <string name="shortcut_search">Search</string>
     <string name="shortcut_new_tab">New tab</string>
     <string name="shortcut_new_private_tab">New private tab</string>
+    <string name="proxy_mode_direct">Direct</string>
+    <string name="freetal_pw_title">Password manager</string>
+    <string name="freetal_pw_body">Freetal has no built-in vault. Pick the manager you trust and Android will fill passwords in the browser.</string>
+    <string name="freetal_pw_bitwarden_desc">Open-source cloud vault. Self-hosting is possible.</string>
+    <string name="freetal_pw_keepass_desc">Local KeePass / KeePassXC (.kdbx) database. KeePassXC itself has no Android app; KeePassDX opens the same files.</string>
+    <string name="freetal_pw_none">None</string>
+    <string name="freetal_pw_none_desc">No password manager. You can choose one later in Privacy settings.</string>
+    <string name="freetal_pw_enable_autofill">Enable autofill in Android</string>
+    <string name="petal_setup_tab_passwords">Passwords</string>
 </resources>
 

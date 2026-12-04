@@ -1925,4 +1925,13 @@
     <string name="ui_shape_cat_organic">Organic</string>
     <string name="ui_shape_cat_energetic">Energetic</string>
     <string name="ui_hide">Hide</string>
+    <string name="proxy_mode_direct">Звичайна</string>
+    <string name="freetal_pw_title">Менеджер паролів</string>
+    <string name="freetal_pw_body">У Freetal немає власного сховища. Обери менеджер, якому довіряєш, і Android заповнюватиме паролі в браузері.</string>
+    <string name="freetal_pw_bitwarden_desc">Відкрите хмарне сховище. Можна розгорнути власний сервер.</string>
+    <string name="freetal_pw_keepass_desc">Локальна база KeePass / KeePassXC (.kdbx). Для KeePassXC немає Android-версії, KeePassDX відкриває ті самі файли.</string>
+    <string name="freetal_pw_none">Жодного</string>
+    <string name="freetal_pw_none_desc">Без менеджера паролів. Обрати можна пізніше в налаштуваннях приватності.</string>
+    <string name="freetal_pw_enable_autofill">Увімкнути автозаповнення в Android</string>
+    <string name="petal_setup_tab_passwords">Паролі</string>
 </resources>

@@ -5,7 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TextField
 import androidx.compose.material3.Text
@@ -36,13 +38,18 @@ fun PetalProxySettingsBody() {
     val torState by tor.state.collectAsState()
 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(PetalProxyMode.DIRECT to "Direct", PetalProxyMode.SOCKS5 to "SOCKS5", PetalProxyMode.TOR to "Tor").forEach { (m, label) ->
-                FilterChip(
+        val modes = listOf(
+            PetalProxyMode.DIRECT to androidx.compose.ui.res.stringResource(com.petal.browser.R.string.proxy_mode_direct),
+            PetalProxyMode.SOCKS5 to "SOCKS5",
+            PetalProxyMode.TOR to "Tor",
+        )
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            modes.forEachIndexed { i, (m, label) ->
+                SegmentedButton(
                     selected = mode == m,
                     onClick = { mode = m; PetalProxyConfig.setMode(ctx, m) },
-                    label = { Text(label) }
-                )
+                    shape = SegmentedButtonDefaults.itemShape(index = i, count = modes.size),
+                ) { Text(label) }
             }
         }
         when (mode) {

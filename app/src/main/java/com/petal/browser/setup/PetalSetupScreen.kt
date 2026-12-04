@@ -207,6 +207,7 @@ private fun SetupScaffold(
         stringResource(R.string.petal_setup_tab_privacy),
         stringResource(R.string.petal_setup_tab_access),
         stringResource(R.string.petal_setup_search),
+        stringResource(R.string.petal_setup_tab_passwords),
         stringResource(R.string.petal_setup_tab_finish)
     )
     val isLast = stage == PetalSetupState.STAGE_READY
@@ -287,6 +288,7 @@ private fun SetupScaffold(
                                     state.setSelectedEngine(it)
                                     sp.edit().putString("sp_search_engine", it.toString()).putBoolean("sp_search_engine_chosen", true).apply()
                                 }
+                                PetalSetupState.STAGE_PASSWORDS -> PasswordsPage(sp)
                                 else -> ReadyPage(
                                     activity,
                                     SetupSummary(
