@@ -395,7 +395,7 @@ class SettingsRepositoryImpl @Inject constructor(
     }
 
     override val predictiveBack: Flow<Boolean> = preferenceFlow(PetalPredictiveJunction.KEY_PREDICTIVE_BACK_ENABLED) {
-        sp.getBoolean(PetalPredictiveJunction.KEY_PREDICTIVE_BACK_ENABLED, true)
+        sp.getBoolean(PetalPredictiveJunction.KEY_PREDICTIVE_BACK_ENABLED, false)
     }
 
     override val depthBlur: Flow<Boolean> = preferenceFlow(PetalPredictiveJunction.KEY_DEPTH_BLUR_ENABLED) {

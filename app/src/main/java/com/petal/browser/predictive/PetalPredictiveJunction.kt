@@ -87,13 +87,13 @@ import kotlinx.coroutines.flow.asStateFlow
  * Ported 1:1 from RvSystem-Monitor & PixelPlayer's official architecture.
  */
 object PetalPredictiveJunction {
-    const val KEY_PREDICTIVE_BACK_ENABLED = "sp_predictive_back_junction_enabled"
+    const val KEY_PREDICTIVE_BACK_ENABLED = "sp_predictive_back_junction_enabled_v2"
     const val KEY_DEPTH_BLUR_ENABLED = "sp_depth_blur_junction_enabled"
     const val KEY_LIVE_UNDERLAY_ENABLED = "sp_live_underlay_junction_enabled"
     const val KEY_BACK_STYLE = "sp_predictive_back_style"
     const val KEY_BACK_EXIT_DIRECTION = "sp_predictive_back_exit_direction"
 
-    private val _isPredictiveBackEnabled = MutableStateFlow(true)
+    private val _isPredictiveBackEnabled = MutableStateFlow(false)
     val isPredictiveBackEnabled: StateFlow<Boolean> = _isPredictiveBackEnabled.asStateFlow()
 
     private val _isDepthBlurEnabled = MutableStateFlow(true)
@@ -144,7 +144,8 @@ object PetalPredictiveJunction {
     @JvmStatic
     fun init(prefs: SharedPreferences) {
         _isLiveUnderlayEnabled.value = prefs.getBoolean(KEY_LIVE_UNDERLAY_ENABLED, true)
-        _isPredictiveBackEnabled.value = prefs.getBoolean(KEY_PREDICTIVE_BACK_ENABLED, true)
+        // Off by default: the custom animated back handler proved unreliable; plain system back is used instead.
+        _isPredictiveBackEnabled.value = prefs.getBoolean(KEY_PREDICTIVE_BACK_ENABLED, false)
         _isDepthBlurEnabled.value = prefs.getBoolean(KEY_DEPTH_BLUR_ENABLED, true)
         val defaultBackStyle = PetalBackStyle.Petal
         _backStyle.value = PetalBackStyle.fromKey(prefs.getString(KEY_BACK_STYLE, defaultBackStyle.key))
