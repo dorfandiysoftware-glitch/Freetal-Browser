@@ -796,6 +796,15 @@ internal fun ReadyPage(activity: ComponentActivity, summary: SetupSummary) {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     val isDefault = remember(refresh) { PetalBrowserPermissionDialog.isDefaultBrowser(activity) }
+    var roleStarted by remember { mutableStateOf(0L) }
+    val roleLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        // Android silently refuses the role dialog after it was dismissed twice: it returns at once, so
+        // fall back to the system default-apps page instead of leaving the button looking dead.
+        if (r.resultCode != android.app.Activity.RESULT_OK && android.os.SystemClock.elapsedRealtime() - roleStarted < 600) {
+            PetalBrowserPermissionDialog.openDefaultAppsSettings(activity)
+        }
+        refresh++
+    }
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         SetupPageHeader(
@@ -823,7 +832,15 @@ internal fun ReadyPage(activity: ComponentActivity, summary: SetupSummary) {
                 title = stringResource(if (isDefault) R.string.petal_setup_ready_default_done else R.string.petal_setup_ready_default_title),
                 subtitle = stringResource(R.string.petal_setup_ready_default_reason),
                 position = position,
-                onClick = { if (!isDefault) PetalBrowserPermissionDialog.requestSetDefaultBrowser(activity) },
+                onClick = {
+                    if (!isDefault) {
+                        val intent = PetalBrowserPermissionDialog.createDefaultBrowserRoleIntent(activity)
+                        if (intent != null) {
+                            roleStarted = android.os.SystemClock.elapsedRealtime()
+                            runCatching { roleLauncher.launch(intent) }.onFailure { PetalBrowserPermissionDialog.openDefaultAppsSettings(activity) }
+                        } else PetalBrowserPermissionDialog.openDefaultAppsSettings(activity)
+                    }
+                },
                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer
             )

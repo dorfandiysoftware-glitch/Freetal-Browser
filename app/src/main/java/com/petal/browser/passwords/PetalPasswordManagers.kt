@@ -75,13 +75,17 @@ object PetalPasswordManagers {
         runCatching { ctx.packageManager.getPackageInfo(it, 0) }.isSuccess
     }
 
-    fun openAutofillSettings(ctx: Context, pkg: String?) {
-        val intents = listOfNotNull(
-            pkg?.let { Intent(Settings.ACTION_REQUEST_SET_AUTOFILL_SERVICE, Uri.parse("package:$it")) },
-            Intent(Settings.ACTION_REQUEST_SET_AUTOFILL_SERVICE, Uri.parse("package:")),
-        )
-        for (i in intents) if (runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) return
+    fun autofillIntent(pkg: String?): Intent =
+        Intent(Settings.ACTION_REQUEST_SET_AUTOFILL_SERVICE, Uri.parse("package:" + (pkg ?: "")))
+
+    fun openAutofillFallback(ctx: Context) {
+        val tries = listOf(Intent("android.settings.AUTOFILL_SETTINGS"), Intent(Settings.ACTION_SETTINGS))
+        for (i in tries) if (runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) return
     }
+
+    fun isAutofillOn(ctx: Context): Boolean = runCatching {
+        ctx.getSystemService(android.view.autofill.AutofillManager::class.java)?.hasEnabledAutofillServices() == true
+    }.getOrDefault(false)
 
     fun openUrl(ctx: Context, url: String) {
         runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
@@ -96,6 +100,16 @@ fun PasswordManagerChooser(sp: SharedPreferences, modifier: Modifier = Modifier)
     var selected by remember { mutableStateOf(PetalPasswordManagers.selected(sp)) }
     var refresh by remember { mutableIntStateOf(0) }
     val owner = LocalLifecycleOwner.current
+    var started by remember { mutableStateOf(0L) }
+    // The system dialog needs a real result-style launch (no NEW_TASK), otherwise it closes at once.
+    val autofillLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
+    ) {
+        if (android.os.SystemClock.elapsedRealtime() - started < 600 && !PetalPasswordManagers.isAutofillOn(ctx)) {
+            PetalPasswordManagers.openAutofillFallback(ctx)
+        }
+        refresh++
+    }
     DisposableEffect(owner) {
         val o = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_RESUME) refresh++ }
         owner.lifecycle.addObserver(o)
@@ -132,7 +146,11 @@ fun PasswordManagerChooser(sp: SharedPreferences, modifier: Modifier = Modifier)
             Card(p.id, p.name, stringResource(p.descRes)) {
                 if (pkg != null) {
                     FilledTonalButton(
-                        onClick = { PetalPasswordManagers.openAutofillSettings(ctx, pkg) },
+                        onClick = {
+                            started = android.os.SystemClock.elapsedRealtime()
+                            runCatching { autofillLauncher.launch(PetalPasswordManagers.autofillIntent(pkg)) }
+                                .onFailure { PetalPasswordManagers.openAutofillFallback(ctx) }
+                        },
                         modifier = Modifier.fillMaxWidth()
                     ) { Text(stringResource(R.string.freetal_pw_enable_autofill)) }
                 } else {

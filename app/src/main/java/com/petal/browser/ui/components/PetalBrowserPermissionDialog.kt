@@ -95,6 +95,31 @@ object PetalBrowserPermissionDialog {
         }
     }
 
+    /** The system "make default browser" role dialog; must be launched for a result, not with startActivity. */
+    @JvmStatic
+    fun createDefaultBrowserRoleIntent(activity: Activity): Intent? = try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val rm = activity.getSystemService(android.app.role.RoleManager::class.java)
+            if (rm != null && rm.isRoleAvailable(android.app.role.RoleManager.ROLE_BROWSER) &&
+                !rm.isRoleHeld(android.app.role.RoleManager.ROLE_BROWSER)
+            ) rm.createRequestRoleIntent(android.app.role.RoleManager.ROLE_BROWSER) else null
+        } else null
+    } catch (_: Exception) { null }
+
+    @JvmStatic
+    fun openDefaultAppsSettings(activity: Activity) {
+        try {
+            activity.startActivity(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (_: Exception) {
+            try {
+                activity.startActivity(
+                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:${activity.packageName}"))
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+            } catch (_: Exception) {}
+        }
+    }
+
     @JvmStatic
     fun requestSetDefaultBrowser(activity: Activity) {
         try {
@@ -103,7 +128,7 @@ object PetalBrowserPermissionDialog {
                 if (roleManager != null && roleManager.isRoleAvailable(android.app.role.RoleManager.ROLE_BROWSER)) {
                     if (!roleManager.isRoleHeld(android.app.role.RoleManager.ROLE_BROWSER)) {
                         val roleIntent = roleManager.createRequestRoleIntent(android.app.role.RoleManager.ROLE_BROWSER)
-                        activity.startActivity(roleIntent)
+                        activity.startActivityForResult(roleIntent, 4712)
                         return
                     }
                 }
