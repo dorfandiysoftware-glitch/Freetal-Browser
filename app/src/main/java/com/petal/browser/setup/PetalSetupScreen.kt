@@ -1,5 +1,6 @@
 package com.petal.browser.setup
 
+import androidx.compose.foundation.gestures.detectTapGestures
 import com.petal.browser.ui.components.PetalSpring
 import com.petal.browser.ui.theme.PetalText
 
@@ -66,7 +67,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.preference.PreferenceManager
 import com.petal.browser.R
-import com.petal.browser.account.progress.PetalProgressStore
 import com.petal.browser.browser.PetalAdBlockEngine
 import com.petal.browser.ui.components.PetalPageBackground
 import com.petal.browser.ui.components.allSearchEngines
@@ -121,13 +121,17 @@ fun PetalSetupFlow(activity: ComponentActivity, onFinished: () -> Unit) {
     val baseContext = LocalContext.current
     val localizedContext = remember(language, baseContext) {
         if (language == "system") baseContext
-        else {
+        else runCatching {
             val config = android.content.res.Configuration(baseContext.resources.configuration)
-            val locale = java.util.Locale.forLanguageTag(language)
+            val locale = PetalLanguages.toLocale(language)
             config.setLocale(locale)
             config.setLayoutDirection(locale)
-            baseContext.createConfigurationContext(config)
-        }
+            val res = baseContext.createConfigurationContext(config).resources
+            // Keep the Activity in the wrapper chain so casts/unwraps to Activity still work.
+            object : android.content.ContextWrapper(baseContext) {
+                override fun getResources() = res
+            } as android.content.Context
+        }.getOrDefault(baseContext)
     }
 
     PetalExpressiveTheme(
@@ -150,20 +154,13 @@ fun PetalSetupFlow(activity: ComponentActivity, onFinished: () -> Unit) {
                 onTheme = { theme = it },
                 onFinish = { completed, forceRecreate ->
                     val themeChanged = forceRecreate || theme != initialTheme
-                    if (completed && !sp.getBoolean(PetalSetupGate.KEY_XP_AWARDED, false)) {
-                        // Reuse Petal's existing XP system; guarded so a replayed setup never pays twice.
-                        sp.edit().putBoolean(PetalSetupGate.KEY_XP_AWARDED, true).apply()
-                        runCatching { PetalProgressStore.addXp(activity, PetalSetupGate.WELCOME_XP) }
-                    }
                     val chosenLanguage = state.language.value
                     val priorLanguage = sp.getString("sp_app_language", "system") ?: "system"
                     onFinished()
+                    // No recreate()/restart here: both froze or killed the app right after setup. Theme and
+                    // language are already persisted and apply from the next cold start.
                     if (chosenLanguage != priorLanguage) {
-                        // Applies the locale (and recreates the activity, which also applies the theme).
-                        PetalAndroidUtils.setAppLanguage(activity, chosenLanguage)
-                    } else if (themeChanged) {
-                        // The root theme was composed before setup ran; recreate so it picks up the new look.
-                        activity.window.decorView.post { if (!activity.isFinishing) activity.recreate() }
+                        sp.edit().putString("sp_app_language", chosenLanguage).apply()
                     }
                 }
             )
@@ -210,6 +207,7 @@ private fun SetupScaffold(
         stringResource(R.string.petal_setup_tab_privacy),
         stringResource(R.string.petal_setup_tab_access),
         stringResource(R.string.petal_setup_search),
+        stringResource(R.string.petal_setup_tab_passwords),
         stringResource(R.string.petal_setup_tab_finish)
     )
     val isLast = stage == PetalSetupState.STAGE_READY
@@ -221,10 +219,10 @@ private fun SetupScaffold(
         modifier = Modifier
             .fillMaxSize()
             // The browser surface underneath must not receive touches while setup is showing.
+            // A pointer handler on the topmost sibling is enough to stop hit-testing there; the old
+            // "consume every event" loop could swallow the drags of the scrollable page content.
             .pointerInput(Unit) {
-                awaitPointerEventScope {
-                    while (true) awaitPointerEvent().changes.forEach { it.consume() }
-                }
+                detectTapGestures { }
             },
         color = MaterialTheme.colorScheme.background
     ) {
@@ -290,6 +288,7 @@ private fun SetupScaffold(
                                     state.setSelectedEngine(it)
                                     sp.edit().putString("sp_search_engine", it.toString()).putBoolean("sp_search_engine_chosen", true).apply()
                                 }
+                                PetalSetupState.STAGE_PASSWORDS -> PasswordsPage(sp)
                                 else -> ReadyPage(
                                     activity,
                                     SetupSummary(
@@ -298,7 +297,7 @@ private fun SetupScaffold(
                                         engine = engines.firstOrNull { it.index == engineIndex }?.name ?: "",
                                         adBlock = adBlock,
                                         permissionsGranted = permissions.count { it.isGranted(context) },
-                                        xpAvailable = !sp.getBoolean(PetalSetupGate.KEY_XP_AWARDED, false)
+                                        xpAvailable = false
                                     )
                                 )
                             }
@@ -386,3 +385,4 @@ private fun PrimaryAction(label: String, modifier: Modifier = Modifier, onClick:
         Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(20.dp))
     }
 }
+

@@ -319,7 +319,7 @@ private fun PetalSplashContent(
         ) {
             // Glowing Brand Headline
             Text(
-                text = "Petal",
+                text = "Freetal",
                 color = textColor,
                 fontSize = 44.sp,
                 fontWeight = FontWeight.Bold,

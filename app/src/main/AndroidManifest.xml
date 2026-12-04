@@ -19,7 +19,6 @@
     <!-- Android 16 (API 36+) Promoted Ongoing Notifications / Live Updates -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <!-- Optional: lets the expressive live island appear over other apps on devices without Android 16 Live Updates. Off until the user enables it. -->
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.CAMERA" />
@@ -66,10 +65,12 @@
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:node="remove" />
 
-    <!-- Samsung Internet Content Blocker Integration -->
-    <uses-permission android:name="com.samsung.android.sbrowser.permission.CONTENTBLOCKER" />
 
     <queries>
+        <package android:name="com.x8bit.bitwarden" />
+        <package android:name="com.x8bit.bitwarden.beta" />
+        <package android:name="com.kunzisoft.keepass.libre" />
+        <package android:name="com.kunzisoft.keepass.free" />
         <package android:name="com.android.vending" />
         <package android:name="com.github.android" />
         <!-- Samsung Content Blocker packages and providers -->
@@ -133,7 +134,7 @@
 
     <application
         android:name=".PetalApplication"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:largeHeap="true"
         android:fullBackupContent="@xml/petal_backup_rules"
         android:dataExtractionRules="@xml/petal_data_extraction_rules"
@@ -199,20 +200,6 @@
             android:process=":gecko_crash"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
-
-        <!-- Petal System Autofill Service -->
-        <service
-            android:name="com.petal.browser.passwords.PetalAutofillService"
-            android:label="@string/petal_autofill_service_name"
-            android:permission="android.permission.BIND_AUTOFILL_SERVICE"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.service.autofill.AutofillService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.autofill"
-                android:resource="@xml/petal_autofill_service_config" />
-        </service>
 
         <!-- Stage 6: PetalAutofillAuthActivity is started internally via Petal's own PendingIntent for dataset auth; must NOT be exported to third-party apps -->
         <activity
@@ -987,20 +974,6 @@
             android:name="com.petal.browser.tiles.PetalBookmarksTileService"
             android:label="@string/quick_tile_bookmarks_label"
             android:icon="@drawable/ic_tile_bookmarks"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.service.quicksettings.ACTIVE_TILE"
-                android:value="true" />
-        </service>
-
-        <service
-            android:name="com.petal.browser.tiles.PetalAiSearchTileService"
-            android:label="@string/quick_tile_ai_search_label"
-            android:icon="@drawable/ic_tile_ai"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
             <intent-filter>

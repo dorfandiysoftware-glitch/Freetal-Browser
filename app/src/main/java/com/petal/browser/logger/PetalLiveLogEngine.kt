@@ -77,7 +77,7 @@ object PetalLiveLogEngine {
 
     // Current State for /status and /blank-check diagnostics
     @Volatile var currentUrl: String = "about:blank"
-    @Volatile var currentTitle: String = "Petal Home"
+    @Volatile var currentTitle: String = "Freetal Home"
     @Volatile var isLoading: Boolean = false
     @Volatile var currentProgress: Int = 0
     @Volatile var firstContentfulPaint: Boolean = false
@@ -356,7 +356,7 @@ object PetalLiveLogEngine {
                         // Send greeting event
                         val welcomeJson = JSONObject().apply {
                             put("event", "connected")
-                            put("app", "Petal Browser")
+                            put("app", "Freetal Browser")
                             put("pid", Process.myPid())
                             put("url", currentUrl)
                             put("message", "Live log stream connected to Termux")
@@ -444,7 +444,7 @@ object PetalLiveLogEngine {
 
                     else -> {
                         val help = buildString {
-                            appendLine("Petal Browser Live Diagnostic Server (v1.0)")
+                            appendLine("Freetal Browser Live Diagnostic Server (v1.0)")
                             appendLine("──────────────────────────────────────────")
                             appendLine("GET /stream       - Real-time Server-Sent Events (SSE) log stream")
                             appendLine("GET /status       - JSON snapshot of current tab, engine & surface state")

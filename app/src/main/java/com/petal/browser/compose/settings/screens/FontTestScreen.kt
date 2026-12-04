@@ -191,7 +191,7 @@ fun FontTestScreen(
                             )
                         }
                         Text(
-                            "Material 3 Expressive typography preset tuned for Petal across headings, labels, and reading surfaces.",
+                            "Material 3 Expressive typography preset tuned for Freetal across headings, labels, and reading surfaces.",
                             style = dynamicTypography.bodyMedium,
                             color = colorScheme.onSurfaceVariant
                         )
@@ -265,7 +265,7 @@ fun FontTestScreen(
             ) {
                 Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Apply to Petal")
+                Text("Apply to Freetal")
             }
         }
     }

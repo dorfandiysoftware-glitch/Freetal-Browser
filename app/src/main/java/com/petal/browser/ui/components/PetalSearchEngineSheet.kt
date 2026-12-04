@@ -66,7 +66,7 @@ val torraysSearchEngine = SearchEngineItem(
 
 fun getStandardSearchEngines(context: Context): List<SearchEngineItem> {
     val sp = PreferenceManager.getDefaultSharedPreferences(context)
-    val isTorraysEnabled = sp.getBoolean("petal_builtin_torrays", true)
+    val isTorraysEnabled = sp.getBoolean("petal_builtin_torrays", false)
     return if (isTorraysEnabled) {
         availableSearchEngines + torraysSearchEngine
     } else {

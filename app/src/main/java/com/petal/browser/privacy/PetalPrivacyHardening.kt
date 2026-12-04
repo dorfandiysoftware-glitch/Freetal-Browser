@@ -33,11 +33,11 @@ object PetalPrivacyHardening {
 
     @JvmStatic
     fun getPrivacyProfile(sp: SharedPreferences): PrivacyProfile {
-        val str = sp.getString(PREF_PRIVACY_PROFILE, PrivacyProfile.STANDARD.name) ?: PrivacyProfile.STANDARD.name
+        val str = sp.getString(PREF_PRIVACY_PROFILE, PrivacyProfile.HARDENED.name) ?: PrivacyProfile.HARDENED.name
         return try {
             PrivacyProfile.valueOf(str.uppercase())
         } catch (_: Exception) {
-            PrivacyProfile.STANDARD
+            PrivacyProfile.HARDENED
         }
     }
 
@@ -75,7 +75,7 @@ object PetalPrivacyHardening {
         val webrtcProtect = isWebRtcLeakProtectionEnabled(sp)
 
         val sb = StringBuilder()
-        sb.appendLine("// ── Petal Browser Hardened Privacy Profile: ${profile.name} ──")
+        sb.appendLine("// ── Freetal Browser Hardened Privacy Profile: ${profile.name} ──")
 
         // 1. Telemetry & Metrics Severed (Mull / IronFox / LibreWolf)
         sb.appendLine("""
@@ -95,6 +95,12 @@ object PetalPrivacyHardening {
             user_pref("privacy.partition.always_partition_third_party_non_cookie_storage", true);
             user_pref("privacy.query_stripping.enabled", true);
             user_pref("privacy.query_stripping.enabled.pbmode", true);
+            // Freetal: background connections the browser makes on its own (all profiles)
+            user_pref("network.captive-portal-service.enabled", false);
+            user_pref("network.connectivity-service.enabled", false);
+            user_pref("network.predictor.enabled", false);
+            user_pref("browser.send_pings", false);
+            user_pref("extensions.webcompat-reporter.enabled", false);
         """.trimIndent())
 
         // 2. Anti-Fingerprinting Baseline (Hardened and Strict only)
@@ -142,7 +148,8 @@ object PetalPrivacyHardening {
                 user_pref("device.sensors.enabled", false);
                 user_pref("dom.gamepad.enabled", false);
                 user_pref("dom.vibrator.enabled", false);
-                // Tor-grade Resist Fingerprinting (rounds time to 100ms, forces light theme, UTC timezone & reduced canvas)
+                // Full Resist Fingerprinting (Tor-style). It deliberately reports prefers-color-scheme: light to every
+                // site, so sites show their light theme in Strict: dark/light preference is one fingerprint bit.
                 user_pref("privacy.resistFingerprinting", true);
                 user_pref("privacy.resistFingerprinting.block_mozAddonManager", true);
                 user_pref("privacy.resistFingerprinting.letterboxing", true);

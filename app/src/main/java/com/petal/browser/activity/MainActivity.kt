@@ -250,7 +250,6 @@ class MainActivity : FragmentActivity(), BrowserController {
         }
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) {
-            com.petal.browser.feedback.PetalFeedbackManager.recordLaunch(sp)
         }
         com.petal.browser.browser.PetalTabMetadataStore.preload(this)
         // Keep the next cold-start splash in sync with the selected app icon (Android 13+; no-op elsewhere).
@@ -333,6 +332,8 @@ class MainActivity : FragmentActivity(), BrowserController {
             if (isFinishing || isDestroyed) return@postDelayed
             PetalExtensionManager.attach(applicationContext)
             PetalBuiltInExtensionManager.installAll(applicationContext)
+            com.petal.browser.extensions.PetalExtensionManager.ensureDefaultExtensions(applicationContext)
+            com.petal.browser.privacy.PetalProxyConfig.resume(applicationContext)
             PetalFolderSync.onAppStart(this)
             browserFeatures = PetalBrowserFeatures(this).also { it.start() }
             if (!newIntentReceived && !launchHandled) {
@@ -341,20 +342,6 @@ class MainActivity : FragmentActivity(), BrowserController {
             com.petal.browser.unit.PetalUpdateUtils.checkForUpdates(this, isLaunchCheck = true)
         }, 250L)
 
-        // Check Play Store + GitHub stars engagement cadence only after splash, ripple, welcome,
-        // and external link checks settle.
-        window.decorView.postDelayed({
-            if (isFinishing || isDestroyed) return@postDelayed
-            val splashActiveNow = com.petal.browser.compose.splash.PetalSplashState.splashActive.value
-            val welcomeShown = sp.getBoolean("sp_welcome_shown", false)
-            val appLockEnabled = sp.getBoolean("sp_app_lock_enabled", false)
-            val isExternalViewIntent = intent?.action == Intent.ACTION_VIEW
-            if (!splashActiveNow && welcomeShown && !appLockEnabled && !isExternalViewIntent &&
-                com.petal.browser.feedback.PetalFeedbackManager.shouldAutoPrompt(sp)
-            ) {
-                com.petal.browser.feedback.PetalFeedbackManager.openPromptSheet(autoPrompt = true)
-            }
-        }, 2600L)
     }
 
     override fun onStart() {
@@ -567,10 +554,6 @@ class MainActivity : FragmentActivity(), BrowserController {
     @JvmOverloads
     fun openSettingsScreen(category: SettingsCategory? = null) {
         viewModel.openSettings(category ?: SettingsCategory.OVERVIEW)
-    }
-
-    fun openApiIntegrationsHub() {
-        viewModel.openSettings(SettingsCategory.API_INTEGRATIONS)
     }
 
     fun showDownloads() {
@@ -813,7 +796,7 @@ class MainActivity : FragmentActivity(), BrowserController {
             savePageOffline()
             return
         }
-        val jobName = "${curTitle.ifBlank { "Petal Web Document" }} Document"
+        val jobName = "${curTitle.ifBlank { "Freetal Web Document" }} Document"
         val adapter = object : android.print.PrintDocumentAdapter() {
             override fun onLayout(
                 oldAttributes: android.print.PrintAttributes?,
@@ -1293,7 +1276,7 @@ class MainActivity : FragmentActivity(), BrowserController {
         if (Intent.ACTION_PROCESS_TEXT == action) {
             val text = intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString()
             if (!text.isNullOrBlank()) {
-                viewModel.openAiSheet(query = "", selectedQuote = text)
+                addAlbum(text.take(24), com.petal.browser.unit.PetalBrowserUtils.queryWrapper(this, text), true)
             }
             return
         }
@@ -1388,7 +1371,7 @@ class MainActivity : FragmentActivity(), BrowserController {
                     val text = intent.getStringExtra(Intent.EXTRA_TEXT)
                     if (!text.isNullOrBlank()) {
                         viewModel.dismissAllOverlays()
-                        com.petal.browser.live.PetalLiveActionBus.postSimple(com.petal.browser.live.LiveEventKind.SHARED_TO_PETAL, "shared", "Shared to Petal", text.take(60))
+                        com.petal.browser.live.PetalLiveActionBus.postSimple(com.petal.browser.live.LiveEventKind.SHARED_TO_PETAL, "shared", "Shared to Freetal", text.take(60))
                         viewModel.loadUrl(text)
                     }
                 }

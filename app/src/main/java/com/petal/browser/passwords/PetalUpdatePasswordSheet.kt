@@ -319,7 +319,7 @@ private fun UpdatePasswordSheetContent(
                             }
 
                             Text(
-                                text = "Petal detected a new password entered for this account. Update it in your encrypted vault?",
+                                text = "Freetal detected a new password entered for this account. Update it in your encrypted vault?",
                                 style = PetalText.cardBody,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

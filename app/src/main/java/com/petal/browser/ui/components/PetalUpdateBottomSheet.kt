@@ -82,7 +82,7 @@ data class PetalUpdateInfo(
     val versionName: String,
     val releaseNotes: String,
     val downloadUrl: String,
-    val releaseUrl: String = "https://github.com/shreyagarwal72/petal/releases",
+    val releaseUrl: String = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases",
     val isUpdateAvailable: Boolean = false
 )
 
@@ -90,20 +90,11 @@ object PetalUpdateSheetBridge {
     private val executor = Executors.newSingleThreadExecutor()
 
     @JvmStatic
-    fun checkForUpdates(activity: ComponentActivity, isLaunchCheck: Boolean) {
-        try {
-            com.petal.browser.update.PetalPlayUpdateManager.getInstance(activity).checkForUpdates(activity, isLaunchCheck)
-        } catch (e: Exception) {
-            android.util.Log.w("PetalUpdateSheetBridge", "Could not check for Play Store updates", e)
-        }
-    }
-
-    @JvmStatic
     fun showChangelogHistorySheet(activity: ComponentActivity) {
         executor.execute {
             var releases: List<PetalUpdateInfo>? = null
             try {
-                val url = URL("https://api.github.com/repos/shreyagarwal72/petal/releases")
+                val url = URL("https://api.github.com/repos/dorfandiysoftware-glitch/Freetal-Browser/releases")
                 val conn = url.openConnection() as HttpURLConnection
                 conn.requestMethod = "GET"
                 conn.setRequestProperty("Accept", "application/vnd.github.v3+json")
@@ -124,7 +115,7 @@ object PetalUpdateSheetBridge {
                         val obj = jsonArray.get(i).asJsonObject
                         val tag = obj.get("tag_name")?.asString ?: ""
                         val body = obj.get("body")?.asString ?: ""
-                        val htmlUrl = obj.get("html_url")?.asString ?: "https://github.com/shreyagarwal72/petal/releases"
+                        val htmlUrl = obj.get("html_url")?.asString ?: "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases"
                         fetchedReleases.add(PetalUpdateInfo(versionName = tag, releaseNotes = body, downloadUrl = "", releaseUrl = htmlUrl, isUpdateAvailable = false))
                     }
                     if (fetchedReleases.isNotEmpty()) {
@@ -170,8 +161,8 @@ object PetalUpdateSheetBridge {
 * **🖤 AMOLED High-Contrast Engine**: Deep pitch-black surfaces with refined subtle surface borders and low-power rendering.
 * **🔄 Smooth Pull-to-Refresh & Back Gestures**: Fixed session tracking, gesture-exclusion zone management, and seamless Predictive Back support across all pages.
                 """.trimIndent(),
-                downloadUrl = "https://github.com/shreyagarwal72/petal/releases",
-                releaseUrl = "https://github.com/shreyagarwal72/petal/releases"
+                downloadUrl = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases",
+                releaseUrl = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases"
             ),
             PetalUpdateInfo(
                 versionName = "v$currentVer",
@@ -180,8 +171,8 @@ object PetalUpdateSheetBridge {
 * **First-Launch Update Changelog Showcase**: One-time interactive popup on app update highlighting new features and categorized changelogs.
 * **Full Official v2.0 Changelog History**: Complete feature documentation and offline changelog history integration.
                 """.trimIndent(),
-                downloadUrl = "https://github.com/shreyagarwal72/petal/releases",
-                releaseUrl = "https://github.com/shreyagarwal72/petal/releases"
+                downloadUrl = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases",
+                releaseUrl = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases"
             ),
             PetalUpdateInfo(
                 versionName = "v2.0",
@@ -195,26 +186,26 @@ object PetalUpdateSheetBridge {
 * **🌐 Visual Search & QR Scanner**: Full QR & Barcode scanner integration across Omnibox search bar, context menus, and home widgets.
 * **🔒 Advanced Privacy, Passkeys & High-Performance Web Engine**: Full WebAuthn & biometric passkey support, AdBlock Trie filtering engine, and 120Hz/144Hz high refresh rate hardware pacing.
                 """.trimIndent(),
-                downloadUrl = "https://github.com/shreyagarwal72/petal/releases",
-                releaseUrl = "https://github.com/shreyagarwal72/petal/releases/tag/v2.0.0"
+                downloadUrl = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases",
+                releaseUrl = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases/tag/v2.0.0"
             ),
             PetalUpdateInfo(
                 versionName = "v1.9.9",
                 releaseNotes = "* **Material 3 Expressive Container Colors**: High-contrast container elevation model with dynamic palette switching.\n* **Universal Touch Haptics Engine**: Multi-tiered vibration execution for tactile feedback on all Android devices.\n* **Dynamic Per-App Language & Natural Hinglish**: Full conversational Hinglish translations across all string resources.\n* **High Refresh Rate (120Hz/144Hz+) Native Synchronization**: Hardware display mode locking and frame pacing.",
-                downloadUrl = "https://github.com/shreyagarwal72/petal/releases",
-                releaseUrl = "https://github.com/shreyagarwal72/petal/releases/tag/v1.9.9"
+                downloadUrl = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases",
+                releaseUrl = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases/tag/v1.9.9"
             ),
             PetalUpdateInfo(
                 versionName = "v1.9.8",
                 releaseNotes = "* **100% Java-to-Kotlin Migration**: Complete codebase conversion to Kotlin with zero remaining Java files.\n* **35 Material 3 Expressive Shapes**: Full system-wide catalog integration across all UI components.\n* **120Hz Smooth Scrolling Physics**: Nested scrolling and hardware-accelerated rendering.",
-                downloadUrl = "https://github.com/shreyagarwal72/petal/releases",
-                releaseUrl = "https://github.com/shreyagarwal72/petal/releases/tag/v1.9.8"
+                downloadUrl = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases",
+                releaseUrl = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases/tag/v1.9.8"
             ),
             PetalUpdateInfo(
                 versionName = "v1.9.4",
                 releaseNotes = "* **Visual Search & QR Scanner**: In-app camera capture, photo picker, and context menu search.\n* **Multi-Engine Torrent & Magnet Downloader**: 1DM integration, in-app native streamer, and system downloader.\n* **Dynamic Morphing Background Timer**: Periodic ambient background shape rotation with customizable interval.",
-                downloadUrl = "https://github.com/shreyagarwal72/petal/releases",
-                releaseUrl = "https://github.com/shreyagarwal72/petal/releases/tag/v1.9.4"
+                downloadUrl = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases",
+                releaseUrl = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases/tag/v1.9.4"
             )
         )
     }
@@ -277,7 +268,7 @@ object PetalUpdateSheetBridge {
         executor.execute {
             var releases: List<PetalUpdateInfo>? = null
             try {
-                val url = URL("https://api.github.com/repos/shreyagarwal72/petal/releases")
+                val url = URL("https://api.github.com/repos/dorfandiysoftware-glitch/Freetal-Browser/releases")
                 val conn = url.openConnection() as HttpURLConnection
                 conn.requestMethod = "GET"
                 conn.setRequestProperty("Accept", "application/vnd.github.v3+json")
@@ -298,7 +289,7 @@ object PetalUpdateSheetBridge {
                         val obj = jsonArray.get(i).asJsonObject
                         val tag = obj.get("tag_name")?.asString ?: ""
                         val body = obj.get("body")?.asString ?: ""
-                        val htmlUrl = obj.get("html_url")?.asString ?: "https://github.com/shreyagarwal72/petal/releases"
+                        val htmlUrl = obj.get("html_url")?.asString ?: "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases"
                         fetchedReleases.add(PetalUpdateInfo(versionName = tag, releaseNotes = body, downloadUrl = "", releaseUrl = htmlUrl, isUpdateAvailable = false))
                     }
                     if (fetchedReleases.isNotEmpty()) {
@@ -535,9 +526,9 @@ fun PetalUpdateSheetContent(
 
                 Text(
                     text = if (updateInfo.isUpdateAvailable) {
-                        "Petal Browser ${updateInfo.versionName}"
+                        "Freetal Browser ${updateInfo.versionName}"
                     } else {
-                        "Petal Browser is Up to Date"
+                        "Freetal Browser is Up to Date"
                     },
                     style = PetalText.sheetTitle,
                     textAlign = TextAlign.Center
@@ -811,7 +802,7 @@ fun PetalUpdateSheetContent(
                                         style = PetalText.cardTitle
                                     )
                                     Text(
-                                        text = "Petal v${state.version} is ready to be inspected & installed.",
+                                        text = "Freetal v${state.version} is ready to be inspected & installed.",
                                         style = PetalText.cardBody
                                     )
                                 }

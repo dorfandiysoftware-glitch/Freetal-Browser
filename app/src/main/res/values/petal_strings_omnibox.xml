@@ -14,7 +14,7 @@
     <string name="ui_slash_downloads">Downloads</string>
     <string name="ui_slash_downloads_desc">Files you downloaded</string>
     <string name="ui_slash_settings">Settings</string>
-    <string name="ui_slash_settings_desc">Change how Petal works</string>
+    <string name="ui_slash_settings_desc">Change how Freetal works</string>
     <string name="ui_slash_reader">Reader mode</string>
     <string name="ui_slash_reader_desc">Distraction-free view of this page</string>
     <string name="ui_slash_unlock_title">Unlock private tabs</string>

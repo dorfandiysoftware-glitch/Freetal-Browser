@@ -77,7 +77,7 @@ import com.petal.browser.R
 @Composable
 fun PetalBiometricExpressiveSheet(
     title: String = "Biometric Authentication",
-    subtitle: String = "Confirm your fingerprint to access Petal Browser",
+    subtitle: String = "Confirm your fingerprint to access Freetal Browser",
     allowPasswordFallback: Boolean = true,
     onSuccess: () -> Unit,
     onCancel: () -> Unit,

@@ -538,7 +538,7 @@ fun DataBackupSettingsScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
-                        "Choose a password to protect the file. You will need the same password to import it. Petal cannot recover it.",
+                        "Choose a password to protect the file. You will need the same password to import it. Freetal cannot recover it.",
                         style = PetalText.dialogBody,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -644,16 +644,7 @@ fun DataBackupSettingsScreen(
                                     title = stringResource(R.string.ui_backup_json),
                                     subtitle = "Bookmarks, reading list, history, shortcuts, tabs, site rules, settings, wallpapers & fonts",
                                     position = position,
-                                    onClick = { showBackupDialog = true },
-                                    trailing = {
-                                        Button(
-                                            onClick = { showBackupDialog = true },
-                                            shape = RoundedCornerShape(12.dp),
-                                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
-                                        ) {
-                                            Text(stringResource(R.string.ui_backup_json))
-                                        }
-                                    }
+                                    onClick = { showBackupDialog = true }
                                 )
                             }
                             1 -> {
@@ -662,20 +653,7 @@ fun DataBackupSettingsScreen(
                                     title = stringResource(R.string.ui_restore_json),
                                     subtitle = "Restore browser profile from local JSON file",
                                     position = position,
-                                    onClick = { showRestoreDialog = true },
-                                    trailing = {
-                                        FilledTonalButton(
-                                            onClick = { showRestoreDialog = true },
-                                            shape = RoundedCornerShape(50.dp),
-                                            colors = ButtonDefaults.filledTonalButtonColors(
-                                                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                                                contentColor = MaterialTheme.colorScheme.onSurface
-                                            ),
-                                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
-                                        ) {
-                                            Text(stringResource(R.string.ui_restore_json))
-                                        }
-                                    }
+                                    onClick = { showRestoreDialog = true }
                                 )
                             }
                             2 -> {

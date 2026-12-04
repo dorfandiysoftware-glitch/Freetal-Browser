@@ -192,10 +192,10 @@ private fun resolveEntries(context: android.content.Context): Pair<Boolean, List
         val rawUrl = tab.content.url
         val title = when {
             rawTitle.isNotBlank() && !rawTitle.equals("about:blank", true) &&
-                !rawTitle.equals("Petal Start", true) && !rawTitle.equals("Petal Home", true) -> rawTitle
+                !rawTitle.equals("Freetal Start", true) && !rawTitle.equals("Freetal Home", true) -> rawTitle
             rawUrl.isNotBlank() && !rawUrl.equals("about:blank", true) &&
                 !rawUrl.startsWith("file:///android_asset/") && !rawUrl.equals("petal://home", true) -> rawUrl
-            else -> "Petal Home"
+            else -> "Freetal Home"
         }
         PetalDesktopTabEntry(
             key = tab.id,

@@ -103,8 +103,6 @@ import com.petal.browser.ui.components.PetalAddressBar
 import com.petal.browser.ui.components.PetalMergedBar
 import com.petal.browser.ui.components.BarPrefs
 import com.petal.browser.appleduo.appleDuoFoldEffect
-import com.petal.browser.ui.components.PetalAiChatSheet
-import com.petal.browser.ui.components.PetalAiSearchResultSheet
 import com.petal.browser.ui.components.PetalBottomNavBar
 import com.petal.browser.ui.components.PetalNavTab
 import com.petal.browser.ui.components.PetalOmniboxPage
@@ -2032,26 +2030,6 @@ fun PetalRootApp(
                 )
             }
 
-            // AI Chat Bottom Sheet Overlay
-            androidx.compose.animation.AnimatedVisibility(
-                visible = isAiSheetOpen,
-                enter = androidx.compose.animation.fadeIn(animationSpec = PetalSpring.calm()) +
-                        androidx.compose.animation.slideInVertically(animationSpec = PetalSpring.calm()) { it / 2 },
-                exit = androidx.compose.animation.fadeOut(animationSpec = PetalSpring.calm()) +
-                        androidx.compose.animation.slideOutVertically(animationSpec = PetalSpring.calm()) { it / 2 },
-                modifier = Modifier.fillMaxSize().zIndex(9f)
-                    .overlayBackPose(overlayPose, 0.5f, 1f)
-            ) {
-                PetalAiChatSheet(
-                    viewModel = viewModel,
-                    activeTabId = activeTab?.id.orEmpty(),
-                    activeTitle = activeTitle,
-                    activeUrl = activeUrl,
-                    isPrivate = isIncognito || (activeTab?.content?.private == true),
-                    onDismiss = { viewModel.setAiSheetOpen(false) }
-                )
-            }
-
             // In-App Developer Console Sheet Overlay
             if (isDevConsoleOpen) {
                 Box(
@@ -2089,13 +2067,6 @@ fun PetalRootApp(
                     }
                 )
             }
-
-        if (com.petal.browser.feedback.PetalFeedbackManager.isPromptSheetOpen.value) {
-            com.petal.browser.feedback.PetalFeedbackSheet(
-                onDismiss = { com.petal.browser.feedback.PetalFeedbackManager.dismissPromptSheet() },
-                isAutoPrompt = com.petal.browser.feedback.PetalFeedbackManager.isAutoPromptSession.value
-            )
-        }
 
         // Offer clipboard link import when Petal opens/resumes with links on the clipboard (opt-in setting).
         var rootImportLinks by remember { mutableStateOf<List<com.petal.browser.download.PetalLinkImport.ImportLink>?>(null) }

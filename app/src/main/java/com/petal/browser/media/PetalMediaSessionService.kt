@@ -123,7 +123,7 @@ class PetalMediaSessionService : Service() {
 
     private var isPlaying = false
     private var currentTitle = "Web Media"
-    private var currentArtist = "Petal Browser"
+    private var currentArtist = "Freetal Browser"
     private var currentPosition: Long = 0
     private var currentDuration: Long = 0
     private var currentSpeed = 1.0f
@@ -290,7 +290,7 @@ class PetalMediaSessionService : Service() {
         targetActivity: Class<*>? = MainActivity::class.java
     ) {
         this.currentTitle = if (!title.isNullOrEmpty()) title else "Media"
-        this.currentArtist = if (!artist.isNullOrEmpty()) artist else "Petal"
+        this.currentArtist = if (!artist.isNullOrEmpty()) artist else "Freetal"
         this.isPlaying = playing
         this.currentPosition = positionMs
         this.currentDuration = durationMs

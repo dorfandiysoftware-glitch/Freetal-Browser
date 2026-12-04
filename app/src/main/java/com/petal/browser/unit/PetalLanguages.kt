@@ -55,6 +55,16 @@ object PetalLanguages {
         PetalLanguage("uk", "Українська", "Ukrainian")
     )
 
+    /** Converts the app's tag formats (incl. "b+sr+Latn" and "hinglish") into a real Locale. */
+    fun toLocale(tag: String): java.util.Locale {
+        val t = when {
+            tag.equals("hinglish", true) -> "hi-Latn"
+            tag.startsWith("b+") -> tag.removePrefix("b+").replace('+', '-')
+            else -> tag
+        }
+        return java.util.Locale.forLanguageTag(t)
+    }
+
     fun findLanguage(tag: String?): PetalLanguage {
         if (tag.isNullOrBlank() || tag == "system") return ALL_LANGUAGES.first()
         return ALL_LANGUAGES.firstOrNull { it.tag.equals(tag, ignoreCase = true) }

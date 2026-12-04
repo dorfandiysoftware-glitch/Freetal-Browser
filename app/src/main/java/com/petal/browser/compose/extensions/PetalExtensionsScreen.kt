@@ -1022,6 +1022,25 @@ private fun TweaksExtensionsTab(
         verticalArrangement = Arrangement.spacedBy(14.dp),
         modifier = Modifier.fillMaxSize()
     ) {
+        // Freetal: built-in extensions (Universal Copy, Proxy Router, ...) are hidden from the installed list,
+        // so their on/off switches live here.
+        item { PetalSectionLabel("Built-in extensions") }
+        items(PetalBuiltInExtensionManager.builtIns.size) { i ->
+            val spec = PetalBuiltInExtensionManager.builtIns[i]
+            var enabled by remember(spec.prefKey) { mutableStateOf(sp.getBoolean(spec.prefKey, spec.defaultOn)) }
+            com.petal.browser.ui.containment.PetalSettingsToggleRow(
+                title = spec.label,
+                subtitle = spec.description,
+                icon = Icons.Rounded.Extension,
+                checked = enabled,
+                onCheckedChange = {
+                    enabled = it
+                    PetalBuiltInExtensionManager.setEnabled(context, spec.prefKey, it)
+                },
+                position = com.petal.browser.ui.containment.PetalGroupPosition.SINGLE
+            )
+        }
+
         // Section 1: Package & File Loader
         item {
             PetalSectionLabel("Local Package Loader")
@@ -1706,7 +1725,7 @@ private fun ExtensionDetailSheet(
             onDismissRequest = { showUninstallConfirm = false },
             icon = { Icon(Icons.Rounded.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
             title = { Text("Remove ${extension.name}?") },
-            text = { Text("This will completely remove the add-on and all its saved settings from Petal Browser.") },
+            text = { Text("This will completely remove the add-on and all its saved settings from Freetal Browser.") },
             confirmButton = {
                 TextButton(
                     onClick = {

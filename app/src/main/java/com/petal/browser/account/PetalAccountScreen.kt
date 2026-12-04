@@ -43,8 +43,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.preference.PreferenceManager
-import com.petal.browser.account.progress.PetalProgressStore
-import com.petal.browser.account.progress.PetalXp
 import com.petal.browser.account.sync.PetalFolderSync
 import com.petal.browser.account.sync.SyncDevice
 import com.petal.browser.predictive.PetalPredictiveBackSurface
@@ -101,7 +99,6 @@ fun PetalAccountScreen(
 
     LaunchedEffect(Unit) {
         PetalUserProfileManager.init(context)
-        PetalProgressStore.init(context)
         PetalFolderSync.init(context)
     }
     LaunchedEffect(syncError) { syncError?.let { snackbar.showSnackbar(it); PetalFolderSync.clearError() } }
@@ -197,7 +194,6 @@ fun PetalAccountScreen(
             if (showRewards) showRewards = false
         }
     }
-    if (showRewards) com.petal.browser.account.progress.PetalRewardsSheet(onDismiss = { showRewards = false })
 
     com.petal.browser.predictive.PetalPredictiveShell(
         wrap = wrapPredictive,
@@ -390,7 +386,7 @@ fun PetalAccountScreen(
                                 if (!configured) {
                                     PetalGroupNavigationRow(
                                         title = "Sync through your own storage",
-                                        subtitle = "Pick a folder you own. Petal keeps one encrypted file in it.",
+                                        subtitle = "Pick a folder you own. Freetal keeps one encrypted file in it.",
                                         position = petalGroupPositionFor(0, 1),
                                         leadingIcon = { Icon(Icons.Rounded.Sync, null) },
                                         onClick = { pickedFolder = null; showSetup = true }
@@ -459,7 +455,7 @@ fun PetalAccountScreen(
                                                     leadingIcon = { Icon(Icons.Rounded.Https, null) }
                                                 )
                                                 PetalGroupControlRow(
-                                                    title = "Sync automatically", subtitle = "In the background and when you leave Petal",
+                                                    title = "Sync automatically", subtitle = "In the background and when you leave Freetal",
                                                     checked = autoOn,
                                                     onCheckedChange = {
                                                         autoOn = it
@@ -573,13 +569,13 @@ fun PetalAccountScreen(
                                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     PetalGroupNavigationRow(
                                         title = "App lock",
-                                        subtitle = if (appLockOn) "On · ${if (appLockType == "PASSWORD") "Passcode" else "Fingerprint"}" else "Off · protect Petal when it opens",
+                                        subtitle = if (appLockOn) "On · ${if (appLockType == "PASSWORD") "Passcode" else "Fingerprint"}" else "Off · protect Freetal when it opens",
                                         position = petalGroupPositionFor(0, 3),
                                         leadingIcon = { Icon(Icons.Rounded.Lock, null) },
                                         onClick = { if (!PetalAccountRepository.openAppLock(context)) say("Couldn't open App Lock") }
                                     )
                                     PetalGroupControlRow(
-                                        title = "Clear data on exit", subtitle = "Purge cache and history when Petal closes",
+                                        title = "Clear data on exit", subtitle = "Purge cache and history when Freetal closes",
                                         checked = clearOnExit,
                                         onCheckedChange = {
                                             clearOnExit = it
@@ -796,7 +792,7 @@ fun PetalAccountScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        "To switch to a new passphrase, fill in the current one too: Petal re-encrypts the synced file, then your " +
+                        "To switch to a new passphrase, fill in the current one too: Freetal re-encrypts the synced file, then your " +
                             "other devices need the new passphrase. To just enter the passphrase your other devices already use, " +
                             "leave the current one empty.",
                         style = PetalText.caption
@@ -867,7 +863,7 @@ fun PetalAccountScreen(
         PetalMaterialAlertDialog(
             onDismissRequest = { showDisconnect = false },
             title = { Text("Turn off sync?", fontWeight = FontWeight.Bold) },
-            text = { Text("Petal forgets the folder and passphrase on this device. Your bookmarks and history here stay, and the file in your folder is left as it is.") },
+            text = { Text("Freetal forgets the folder and passphrase on this device. Your bookmarks and history here stay, and the file in your folder is left as it is.") },
             confirmButton = {
                 Button(onClick = { showDisconnect = false; PetalFolderSync.disconnect(context); syncExpanded = false }, shape = petalConnectedShape(1, 2)) { Text("Turn off") }
             },

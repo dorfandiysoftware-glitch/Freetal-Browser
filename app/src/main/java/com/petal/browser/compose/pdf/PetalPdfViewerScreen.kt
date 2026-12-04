@@ -2763,7 +2763,7 @@ private fun printPdfDocument(context: Context, uri: Uri, title: String) {
             }
         }
 
-        printManager.print("Petal PDF - $title", adapter, PrintAttributes.Builder().build())
+        printManager.print("Freetal PDF - $title", adapter, PrintAttributes.Builder().build())
     } catch (e: Exception) {
         e.printStackTrace()
         PetalToast.show(context, "Unable to print: " + (e.localizedMessage ?: "Unknown error"))

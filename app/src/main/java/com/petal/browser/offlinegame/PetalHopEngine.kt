@@ -5,7 +5,7 @@ import kotlin.math.min
 import kotlin.random.Random
 
 /**
- * Pure simulation for "Petal Hop", the offline runner shown when a page cannot load.
+ * Pure simulation for "Freetal Hop", the offline runner shown when a page cannot load.
  *
  * Everything runs in a fixed logical world that is [WORLD_H] units tall; the renderer scales the
  * world to the available pixels, so gameplay is identical on phones, tablets and landscape. The

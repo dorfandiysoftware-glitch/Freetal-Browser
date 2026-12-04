@@ -33,7 +33,7 @@ enum class IdentityPreset(
 ) {
     DEFAULT(
         "Default (Android Mobile)",
-        "Official Petal / Firefox Mobile UA",
+        "Official Freetal / Firefox Mobile UA",
         Icons.Rounded.PhoneAndroid,
         null
     ),

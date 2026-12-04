@@ -157,7 +157,7 @@ fun PrivacySettingsScreen(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PrivacySettingsScreenContent(
-    privacyProfile: String = "STANDARD",
+    privacyProfile: String = "HARDENED",
     adBlockEnabled: Boolean,
     blockThirdPartyCookies: Boolean,
     totalCookieProtection: Boolean = true,
@@ -371,10 +371,23 @@ fun PrivacySettingsScreenContent(
         )
     }
 
+    if (showPasswordsScreen) {
+        com.petal.browser.ui.containment.PetalAlertDialog(
+            onDismissRequest = { showPasswordsScreen = false },
+            title = androidx.compose.ui.res.stringResource(com.petal.browser.R.string.freetal_pw_title),
+            confirmText = "OK",
+            onConfirm = { showPasswordsScreen = false },
+            dismissText = null,
+            icon = Icons.Rounded.VpnKey,
+        ) {
+            com.petal.browser.passwords.PasswordManagerChooser(sp)
+        }
+    }
+
     CompositionLocalProvider(LocalPetalGlassWallpaper provides wallpaper) {
         val passwordsActivity = context as? ComponentActivity
         val hasAdBlockSub = showAdBlockSettings
-        val hasPasswordsSub = showPasswordsScreen && passwordsActivity != null
+        val hasPasswordsSub = false
         // AdBlock Settings and Password Manager are real sub-pages: this page stays composed
         // (and blurred / dimmed by the sub-page's own back gesture) behind them.
         com.petal.browser.predictive.PetalSubPageHost(
@@ -624,7 +637,7 @@ fun PrivacySettingsScreenContent(
                             variant = privacyRowVariants[0],
                             position = PetalGroupPosition.MIDDLE,
                             title = "Clear Data on Exit",
-                            subtitle = "Automatically purge cache, cookies, and browsing sessions when closing Petal",
+                            subtitle = "Automatically purge cache, cookies, and browsing sessions when closing Freetal",
                             icon = Icons.Rounded.DeleteSweep,
                             checked = clearOnExit,
                             onCheckedChange = onClearOnExitChange
@@ -633,7 +646,7 @@ fun PrivacySettingsScreenContent(
                         PetalGroupNavigationRow(
                             variant = privacyRowVariants[1],
                             title = "App Lock",
-                            subtitle = "Fingerprint or passcode protection for Petal",
+                            subtitle = "Fingerprint or passcode protection for Freetal",
                             position = PetalGroupPosition.MIDDLE,
                             onClick = onNavigateToAppLock,
                             leadingIcon = { Icon(Icons.Rounded.Lock, contentDescription = null) }
@@ -651,8 +664,8 @@ fun PrivacySettingsScreenContent(
 
                         PetalGroupNavigationRow(
                             variant = privacyRowVariants[0],
-                            title = "Password Manager & Autofill Vault",
-                            subtitle = "Encrypted local credentials, passkeys, and breach alert monitoring",
+                            title = "Password manager",
+                            subtitle = "Bitwarden or KeePassDX through Android autofill",
                             position = PetalGroupPosition.BOTTOM,
                             onClick = { showPasswordsScreen = true },
                             leadingIcon = { Icon(Icons.Rounded.VpnKey, contentDescription = null) }
@@ -1107,6 +1120,16 @@ fun PrivacySettingsScreenContent(
                                 }
                             }
                         }
+                    }
+
+                    // Network routing: Direct / SOCKS5 / Tor
+                    PetalSettingsSection(
+                        title = "Network & Proxy",
+                        icon = Icons.Rounded.Security,
+                        cardId = "privacy_proxy",
+                        targetHighlightId = targetHighlightItemId
+                    ) {
+                        PetalProxySettingsBody()
                     }
 
                     // 6. Reset Privacy to Recommended Action

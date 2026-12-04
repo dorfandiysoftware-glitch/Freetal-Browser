@@ -2604,7 +2604,7 @@ private fun PetalTabCard(
                 contentAlignment = Alignment.Center
             ) {
                 val preview = cachedPreview?.takeUnless { it.isRecycled }
-                val isHomeTile = tab.url == "Petal Home" || com.petal.browser.unit.PetalBrowserUtils.isHomePage(tab.url)
+                val isHomeTile = tab.url == "Freetal Home" || com.petal.browser.unit.PetalBrowserUtils.isHomePage(tab.url)
                 val liveLayerReady = isHomeTile &&
                     tab.id == homeLiveLayerTabId &&
                     homeLiveLayer != null &&
@@ -2673,7 +2673,7 @@ private fun PetalHomePreviewCard(
 ) {
     // Every home form counts (about:home, petal://home, petal_home.html, bundled assets), not just
     // about:blank, otherwise a home tab was drawn as a "Website" card with a bogus domain.
-    val isHome = tab.url == "Petal Home" || com.petal.browser.unit.PetalBrowserUtils.isHomePage(tab.url)
+    val isHome = tab.url == "Freetal Home" || com.petal.browser.unit.PetalBrowserUtils.isHomePage(tab.url)
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -2812,7 +2812,7 @@ private fun PetalHomePreviewCard(
                 }
 
                 Text(
-                    text = if (tab.isIncognito) "Incognito Tab" else "Petal Home",
+                    text = if (tab.isIncognito) "Incognito Tab" else "Freetal Home",
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.Medium),
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     maxLines = 1,
@@ -2883,7 +2883,7 @@ private fun PetalTabListItem(
         content = {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
-                            text = if (tab.title.isBlank() || tab.title.equals("about:blank", true) || tab.title.equals("Petal Start", true)) "Petal Home" else tab.title,
+                            text = if (tab.title.isBlank() || tab.title.equals("about:blank", true) || tab.title.equals("Freetal Start", true)) "Freetal Home" else tab.title,
                             style = PetalText.listItemTitle,
                             color = textColor,
                             maxLines = 1,
@@ -2895,7 +2895,7 @@ private fun PetalTabListItem(
                         }
                     }
                     Text(
-                        text = if (tab.url.isBlank() || tab.url.equals("about:blank", true)) "Petal Home" else tab.url,
+                        text = if (tab.url.isBlank() || tab.url.equals("about:blank", true)) "Freetal Home" else tab.url,
                         style = PetalText.listItemMeta,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,

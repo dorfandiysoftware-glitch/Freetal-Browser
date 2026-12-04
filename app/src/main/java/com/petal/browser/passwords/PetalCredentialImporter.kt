@@ -377,12 +377,12 @@ object PetalCredentialImporter {
                 try {
                     val imported = PetalCredentialVault.importEncryptedOrThrow(cleanContent)
                     DetectedImport(
-                        formatName = "Encrypted Petal Vault",
+                        formatName = "Encrypted Freetal Vault",
                         directImportCount = imported
                     )
                 } catch (e: Exception) {
                     DetectedImport(
-                        formatName = "Encrypted Petal Vault",
+                        formatName = "Encrypted Freetal Vault",
                         errorMessage = e.message ?: "Failed to decrypt backup"
                     )
                 }
@@ -394,7 +394,7 @@ object PetalCredentialImporter {
                 } else {
                     try {
                         val imported = PetalCredentialVault.importFromJson(cleanContent)
-                        DetectedImport(formatName = "Petal Vault JSON", directImportCount = imported)
+                        DetectedImport(formatName = "Freetal Vault JSON", directImportCount = imported)
                     } catch (e: Exception) {
                         DetectedImport(formatName = "JSON", errorMessage = e.message ?: "Invalid JSON backup")
                     }

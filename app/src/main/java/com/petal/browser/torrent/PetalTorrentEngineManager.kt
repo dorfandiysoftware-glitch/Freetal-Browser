@@ -23,7 +23,7 @@ object PetalTorrentEngineManager {
 
     enum class TorrentEngineMode(val key: String, val title: String, val description: String) {
         ENGINE_1DM("1DM", "1DM Torrent Engine", "Integrates with 1DM/1DM+ for full BitTorrent P2P and DHT swarm downloads"),
-        ENGINE_EMBEDDED("EMBEDDED", "Torrent hand-off", "Saves .torrent files and web seeds as normal downloads; magnet links open in another torrent app (Petal has no built-in torrent client)")
+        ENGINE_EMBEDDED("EMBEDDED", "Torrent hand-off", "Saves .torrent files and web seeds as normal downloads; magnet links open in another torrent app (Freetal has no built-in torrent client)")
     }
 
     @JvmStatic

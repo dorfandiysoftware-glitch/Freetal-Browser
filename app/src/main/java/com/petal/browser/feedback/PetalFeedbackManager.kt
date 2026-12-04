@@ -11,11 +11,9 @@ import android.net.Uri
 import android.os.Build
 import android.util.Log
 import androidx.compose.runtime.mutableStateOf
-import com.google.android.play.core.review.ReviewManagerFactory
 import com.petal.browser.BuildConfig
 import com.petal.browser.R
 import com.petal.browser.unit.PetalBrowserUtils
-import com.petal.browser.update.PetalPlayUpdateManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.BufferedReader
@@ -48,12 +46,12 @@ object PetalFeedbackManager {
     const val MAX_LIFETIME_PROMPTS = 3
     const val GITHUB_STARS_CACHE_TTL_MS = 6L * 60 * 60 * 1000L
 
-    const val GITHUB_REPO_SLUG = "shreyagarwal72/petal"
-    const val GITHUB_REPO_URL = "https://github.com/shreyagarwal72/petal"
-    const val GITHUB_RELEASES_URL = "https://github.com/shreyagarwal72/petal/releases"
-    const val GITHUB_ISSUES_URL = "https://github.com/shreyagarwal72/petal/issues"
-    const val GITHUB_REPO_API = "https://api.github.com/repos/shreyagarwal72/petal"
-    const val SUPPORT_EMAIL = "hereyourchampion@gmail.com"
+    const val GITHUB_REPO_SLUG = "dorfandiysoftware-glitch/Freetal-Browser"
+    const val GITHUB_REPO_URL = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser"
+    const val GITHUB_RELEASES_URL = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/releases"
+    const val GITHUB_ISSUES_URL = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser/issues"
+    const val GITHUB_REPO_API = "https://api.github.com/repos/dorfandiysoftware-glitch/Freetal-Browser"
+    const val SUPPORT_EMAIL = ""
 
     private val STARGAZERS_REGEX = Regex(""""stargazers_count"\s*:\s*(\d+)""")
 
@@ -194,7 +192,7 @@ object PetalFeedbackManager {
                     connectTimeout = 4000
                     readTimeout = 4000
                     setRequestProperty("Accept", "application/vnd.github+json")
-                    setRequestProperty("User-Agent", "Petal-Browser")
+                    setRequestProperty("User-Agent", "Freetal-Browser")
                 }
                 if (conn.responseCode in 200..299) {
                     val body = BufferedReader(InputStreamReader(conn.inputStream)).use { it.readText() }
@@ -214,53 +212,6 @@ object PetalFeedbackManager {
             return fetched
         }
         return cachedGitHubStars(sp)
-    }
-
-    @JvmStatic
-    fun requestPlayReview(
-        activity: Activity?,
-        fallbackContext: Context,
-        onCompleted: (openedStoreFallback: Boolean) -> Unit = {}
-    ) {
-        if (activity == null || activity.isFinishing || activity.isDestroyed) {
-            openPlayStoreListing(fallbackContext)
-            onCompleted(true)
-            return
-        }
-        try {
-            val manager = ReviewManagerFactory.create(fallbackContext.applicationContext)
-            manager.requestReviewFlow().addOnCompleteListener { requestTask ->
-                if (requestTask.isSuccessful && !activity.isFinishing && !activity.isDestroyed) {
-                    val reviewInfo = requestTask.result
-                    manager.launchReviewFlow(activity, reviewInfo)
-                        .addOnCompleteListener { launchTask ->
-                            if (launchTask.isSuccessful) {
-                                onCompleted(false)
-                            } else {
-                                openPlayStoreListing(fallbackContext)
-                                onCompleted(true)
-                            }
-                        }
-                } else {
-                    openPlayStoreListing(fallbackContext)
-                    onCompleted(true)
-                }
-            }
-        } catch (t: Throwable) {
-            Log.d(TAG, "In-app review unavailable, falling back to Play listing: ${t.message}")
-            openPlayStoreListing(fallbackContext)
-            onCompleted(true)
-        }
-    }
-
-    @JvmStatic
-    fun openPlayStoreListing(context: Context) {
-        try {
-            if (com.petal.browser.util.PetalStoreLinks.openPlayStore(context)) return
-            PetalPlayUpdateManager.getInstance(context).openPlayStore(context)
-        } catch (_: Throwable) {
-            openUrl(context, "https://play.google.com/store/apps/details?id=${context.packageName}")
-        }
     }
 
     @JvmStatic
@@ -335,9 +286,9 @@ object PetalFeedbackManager {
         @Suppress("DEPRECATION")
         val verCode = pInfo?.versionCode ?: 490
         val subject = if (stars in 1..5) {
-            "Petal Browser Feedback (${stars}★) [v$verName]"
+            "Freetal Browser Feedback (${stars}★) [v$verName]"
         } else {
-            "Petal Browser Feedback [v$verName]"
+            "Freetal Browser Feedback [v$verName]"
         }
         val body = buildDiagnosticFeedbackBody(
             verName = verName,

@@ -152,7 +152,7 @@ fun PetalLayoutSettingsSection(
         modifier = modifier
     ) {
         Text(
-            text = "Switch, slider and shape styles from ImageToolbox - changes apply instantly across Petal.",
+            text = "Switch, slider and shape styles from ImageToolbox - changes apply instantly across Freetal.",
             style = PetalText.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 6.dp)
@@ -247,7 +247,7 @@ fun PetalLayoutSettingsSection(
         modifier = modifier
     ) {
         Text(
-            text = "Shape of Petal's cards, rows, chips and icon containers. Follows Shapes Type unless you pick your own.",
+            text = "Shape of Freetal's cards, rows, chips and icon containers. Follows Shapes Type unless you pick your own.",
             style = PetalText.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 6.dp)

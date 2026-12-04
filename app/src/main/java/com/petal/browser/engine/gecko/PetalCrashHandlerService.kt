@@ -93,7 +93,7 @@ class PetalCrashHandlerService : Service() {
                 nm.createNotificationChannel(channel)
             }
             val notification = NotificationCompat.Builder(this, channelId)
-                .setContentTitle("Petal Browser")
+                .setContentTitle("Freetal Browser")
                 .setContentText("Saving diagnostic report...")
                 .setSmallIcon(R.drawable.ic_splash_petal)
                 .build()

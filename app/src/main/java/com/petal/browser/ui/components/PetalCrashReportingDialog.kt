@@ -395,7 +395,7 @@ fun PetalCrashRecoveryHost(
                             onClick = {
                                 try {
                                     val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                    cm.setPrimaryClip(ClipData.newPlainText("Petal Crash Log", crashReport))
+                                    cm.setPrimaryClip(ClipData.newPlainText("Freetal Crash Log", crashReport))
                                     PetalToast.show(context, "Copied crash log to clipboard")
                                 } catch (e: Exception) {
                                     e.printStackTrace()

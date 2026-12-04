@@ -45,14 +45,6 @@ open class HistoryBookmarkRepository(context: Context?) {
             PetalPlacesProvider.addBookmark(ctx, record)
             if (record.isReadingList) PetalReadingList.set(ctx, record.url, true)
             com.petal.browser.ui.components.BookmarkChanges.notifyChanged()
-            if (countProgress) try {
-                com.petal.browser.account.progress.PetalProgressStore.bump(
-                    ctx,
-                    com.petal.browser.account.progress.PetalCounter.BOOKMARKS,
-                    1L,
-                    3L
-                )
-            } catch (_: Throwable) {}
         }
     }
 

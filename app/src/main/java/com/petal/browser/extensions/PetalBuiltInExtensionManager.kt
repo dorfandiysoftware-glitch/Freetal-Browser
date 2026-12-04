@@ -33,6 +33,8 @@ object PetalBuiltInExtensionManager {
     private const val SCRIPTLET_DEFUSER_ID = "petal-scriptlet-defuser@petalbrowser.app"
     private const val NETWORK_BLOCKER_ID = "petal-network-blocker@petalbrowser.app"
     private const val NATIVE_APP = "petalApp"
+    private const val PROXY_ROUTER_ID = "freetal-proxy-router@freetal.app"
+    private const val PROXY_NATIVE_APP = "freetalProxy"
 
     private var appContext: Context? = null
     private val installedExtensions = ConcurrentHashMap<String, WebExtension>()
@@ -183,6 +185,18 @@ object PetalBuiltInExtensionManager {
             if (blockerPort === port) {
                 blockerPort = null
             }
+        }
+    }
+
+    // Answers the proxy-router extension's GET_PROXY_ENDPOINT poll with {host, port}, or {} for direct.
+    private val proxyMessageDelegate = object : WebExtension.MessageDelegate {
+        override fun onMessage(nativeApp: String, message: Any, sender: WebExtension.MessageSender): GeckoResult<Any>? {
+            if (nativeApp != PROXY_NATIVE_APP) return null
+            val ctx = appContext ?: return null
+            val ep = runCatching { com.petal.browser.privacy.PetalProxyConfig.endpoint(ctx) }.getOrNull()
+            val resp = JSONObject()
+            if (ep != null) { resp.put("host", ep.first); resp.put("port", ep.second) }
+            return GeckoResult.fromValue(resp)
         }
     }
 
@@ -426,14 +440,14 @@ object PetalBuiltInExtensionManager {
         BuiltInSpec(
             assetPath   = "web_extensions/petal_scriptlet_defuser/",
             extensionId = "petal-scriptlet-defuser@petalbrowser.app",
-            label       = "Petal Anti-Adblock Defuser",
+            label       = "Freetal Anti-Adblock Defuser",
             description = "Brave-style scriptlets: neutralizes adblock detection, paywall blockers, and ephemeral iframe storage isolation.",
             prefKey     = "petal_builtin_scriptlet_defuser"
         ),
         BuiltInSpec(
             assetPath   = "web_extensions/media_grabber/",
             extensionId = "petal-media-grabber@petalbrowser.app",
-            label       = "Petal Resource Sniffer",
+            label       = "Freetal Resource Sniffer",
             description = "Native engine-level sniffer capturing videos, audios, high-res images, and documents.",
             prefKey     = "petal_builtin_media_grabber"
         ),
@@ -447,23 +461,16 @@ object PetalBuiltInExtensionManager {
         BuiltInSpec(
             assetPath   = "web_extensions/petal_bionic_reading/",
             extensionId = "petal-bionic-reading@petalbrowser.app",
-            label       = "Petal Bionic Reader",
+            label       = "Freetal Bionic Reader",
             description = "Guides eyes through reading with artificial fixation points.",
             prefKey     = "petal_builtin_bionic_reading"
         ),
         BuiltInSpec(
             assetPath   = "web_extensions/petal_boosts/",
             extensionId = "petal-boosts@petalbrowser.app",
-            label       = "Petal Arc Boosts",
+            label       = "Freetal Arc Boosts",
             description = "Custom webpage themer, font replacer, and interactive element zapper.",
             prefKey     = "petal_builtin_boosts"
-        ),
-        BuiltInSpec(
-            assetPath   = "web_extensions/petal_brave_news/",
-            extensionId = "petal-brave-news@petalbrowser.app",
-            label       = "Petal Feeds & News",
-            description = "Brave-style privacy RSS news aggregator with custom sources and rich thumbnails.",
-            prefKey     = "petal_builtin_brave_news"
         ),
         BuiltInSpec(
             assetPath   = "web_extensions/petal_torrays/",
@@ -471,12 +478,28 @@ object PetalBuiltInExtensionManager {
             label       = "Torrays",
             description = "Open-source, ad-free torrent and media search index with instant magnet links.",
             prefKey     = "petal_builtin_torrays",
+            defaultOn   = false
+        ),
+        BuiltInSpec(
+            assetPath   = "web_extensions/freetal_universal_copy/",
+            extensionId = "freetal-universal-copy@freetal.app",
+            label       = "Freetal Universal Copy",
+            description = "Forces text selection and copying on pages that block it. Off by default: it can break sites that rely on their own mouse/keyboard handlers.",
+            prefKey     = "freetal_builtin_universal_copy",
+            defaultOn   = false
+        ),
+        BuiltInSpec(
+            assetPath   = "web_extensions/freetal_proxy_router/",
+            extensionId = PROXY_ROUTER_ID,
+            label       = "Freetal Proxy Router",
+            description = "Routes traffic through the SOCKS5 proxy or Tor chosen in Privacy settings. Does nothing while the proxy mode is Direct.",
+            prefKey     = "freetal_builtin_proxy_router",
             defaultOn   = true
         ),
         BuiltInSpec(
             assetPath   = "web_extensions/petal_network_blocker/",
             extensionId = NETWORK_BLOCKER_ID,
-            label       = "Petal Network Shield & Blocker",
+            label       = "Freetal Network Shield & Blocker",
             description = "High-performance network subresource blocker and early cosmetic filter for ads and trackers.",
             prefKey     = "sp_ad_block",
             defaultOn   = true
@@ -624,6 +647,13 @@ object PetalBuiltInExtensionManager {
                         } catch (t: Throwable) {
                             Log.w(TAG, "Failed to retroactively attach scriptlet defuser delegate to active session", t)
                         }
+                    }
+                }
+                if (spec.extensionId == PROXY_ROUTER_ID) {
+                    try {
+                        ext.setMessageDelegate(proxyMessageDelegate, PROXY_NATIVE_APP)
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "Failed to set message delegate for proxy router", t)
                     }
                 }
                 if (spec.extensionId == NETWORK_BLOCKER_ID) {

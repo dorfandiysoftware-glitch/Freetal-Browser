@@ -426,7 +426,7 @@ class PetalCustomTabActivity : ComponentActivity() {
             filePathCallback,
             fileChooserParams
         ) {
-            android.util.Log.e("PetalCustomTabActivity", "Petal pickers failed to open")
+            android.util.Log.e("PetalCustomTabActivity", "Freetal pickers failed to open")
         }
     }
 }
@@ -576,7 +576,7 @@ private fun CustomTabTopBar(
 
                     Spacer(Modifier.width(4.dp))
 
-                    // Right: Compact "Open in Petal Browser" Action
+                    // Right: Compact "Open in Freetal Browser" Action
                     FilledTonalIconButton(
                         onClick = onOpenInPetal,
                         shape = ExpressiveButtonShape,

@@ -178,7 +178,7 @@ fun PetalLinkImportSheet(
                 Column(Modifier.weight(1f)) {
                     Text("Sort into folders by type", style = PetalText.rowTitle)
                     Text(
-                        if (smartFolders) "Saves to Downloads/Petal/<type>" else "Saves to Downloads",
+                        if (smartFolders) "Saves to Downloads/Freetal/<type>" else "Saves to Downloads",
                         style = PetalText.rowSubtitle, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }

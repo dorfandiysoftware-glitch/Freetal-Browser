@@ -42,7 +42,7 @@ object PetalUpdateManager {
     // Every download id ever started by the updater, so rows keep their UPDATE tag after a restart.
     private const val PREF_KEY_UPDATE_IDS = "sp_update_download_ids"
 
-    private const val UPDATE_REFERRER = "https://github.com/shreyagarwal72/petal"
+    private const val UPDATE_REFERRER = "https://github.com/dorfandiysoftware-glitch/Freetal-Browser"
 
     sealed class UpdateDownloadState {
         object Idle : UpdateDownloadState()
@@ -165,7 +165,7 @@ object PetalUpdateManager {
                     .apply()
                 if (path.isNotBlank() && apkFile.exists() && apkFile.length() > 0L) {
                     _downloadState.value = UpdateDownloadState.Completed(version, apkFile)
-                    com.petal.browser.live.PetalLiveActionBus.postSimple(com.petal.browser.live.LiveEventKind.UPDATE_DOWNLOADED, "update_ready", "Update ready", "Petal $version is ready to install")
+                    com.petal.browser.live.PetalLiveActionBus.postSimple(com.petal.browser.live.LiveEventKind.UPDATE_DOWNLOADED, "update_ready", "Update ready", "Freetal $version is ready to install")
                     PetalUpdateInstallerReceiver.installDownloadedApk(appContext, apkFile)
                 } else {
                     _downloadState.value = UpdateDownloadState.Failed("The downloaded update file could not be found", version)

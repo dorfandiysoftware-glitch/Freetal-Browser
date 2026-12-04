@@ -721,9 +721,6 @@ internal fun SearchPage(
     selectedEngine: Int,
     onSelectEngine: (Int) -> Unit
 ) {
-    var aiOn by remember { mutableStateOf(!sp.getString("sp_gemini_api_key", "").isNullOrBlank()) }
-    var aiKey by remember { mutableStateOf(sp.getString("sp_gemini_api_key", "") ?: "") }
-    var reveal by remember { mutableStateOf(false) }
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         SetupPageHeader(
@@ -772,51 +769,6 @@ internal fun SearchPage(
                 }
             }
         }
-
-        SetupSectionLabel(stringResource(R.string.ui_ai_assistant))
-        PetalGroup(rowCount = 1) { _, position ->
-            PetalSettingsToggleRow(
-                title = stringResource(R.string.petal_setup_ai_optional),
-                subtitle = stringResource(R.string.petal_setup_ai_reason),
-                icon = Icons.Rounded.AutoAwesome,
-                checked = aiOn,
-                onCheckedChange = {
-                    aiOn = it
-                    if (!it) {
-                        aiKey = ""
-                        sp.edit().remove("sp_gemini_api_key").apply()
-                    }
-                },
-                position = position
-            )
-        }
-        AnimatedVisibility(visible = aiOn, enter = androidx.compose.animation.fadeIn(PetalSpring.calm()) + androidx.compose.animation.expandIn(PetalSpring.calm()), exit = androidx.compose.animation.fadeOut(PetalSpring.calm()) + androidx.compose.animation.shrinkOut(PetalSpring.calm())) {
-            TextField(
-                value = aiKey,
-                onValueChange = {
-                    aiKey = it.trim()
-                    sp.edit().putString("sp_gemini_api_key", aiKey).apply()
-                },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text(stringResource(R.string.petal_setup_ai_key)) },
-                shape = RoundedCornerShape(16.dp),
-                singleLine = true,
-                visualTransformation = if (reveal) VisualTransformation.None else PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                trailingIcon = {
-                    IconButton(onClick = { reveal = !reveal }) {
-                        Icon(if (reveal) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility, null)
-                    }
-                },
-                colors = TextFieldDefaults.colors(
-                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                    focusedIndicatorColor = MaterialTheme.colorScheme.primary,
-                    unfocusedIndicatorColor = Color.Transparent,
-                    disabledIndicatorColor = Color.Transparent
-                )
-            )
-        }
     }
 }
 
@@ -844,6 +796,15 @@ internal fun ReadyPage(activity: ComponentActivity, summary: SetupSummary) {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     val isDefault = remember(refresh) { PetalBrowserPermissionDialog.isDefaultBrowser(activity) }
+    var roleStarted by remember { mutableStateOf(0L) }
+    val roleLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        // Android silently refuses the role dialog after it was dismissed twice: it returns at once, so
+        // fall back to the system default-apps page instead of leaving the button looking dead.
+        if (r.resultCode != android.app.Activity.RESULT_OK && android.os.SystemClock.elapsedRealtime() - roleStarted < 600) {
+            PetalBrowserPermissionDialog.openDefaultAppsSettings(activity)
+        }
+        refresh++
+    }
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         SetupPageHeader(
@@ -871,27 +832,18 @@ internal fun ReadyPage(activity: ComponentActivity, summary: SetupSummary) {
                 title = stringResource(if (isDefault) R.string.petal_setup_ready_default_done else R.string.petal_setup_ready_default_title),
                 subtitle = stringResource(R.string.petal_setup_ready_default_reason),
                 position = position,
-                onClick = { if (!isDefault) PetalBrowserPermissionDialog.requestSetDefaultBrowser(activity) },
+                onClick = {
+                    if (!isDefault) {
+                        val intent = PetalBrowserPermissionDialog.createDefaultBrowserRoleIntent(activity)
+                        if (intent != null) {
+                            roleStarted = android.os.SystemClock.elapsedRealtime()
+                            runCatching { roleLauncher.launch(intent) }.onFailure { PetalBrowserPermissionDialog.openDefaultAppsSettings(activity) }
+                        } else PetalBrowserPermissionDialog.openDefaultAppsSettings(activity)
+                    }
+                },
                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer
             )
-        }
-
-        if (summary.xpAvailable) {
-            Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.tertiaryContainer, modifier = Modifier.fillMaxWidth()) {
-                Row(
-                    Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Icon(Icons.Rounded.EmojiEvents, null, tint = MaterialTheme.colorScheme.onTertiaryContainer)
-                    Text(
-                        stringResource(R.string.petal_setup_ready_xp, PetalSetupGate.WELCOME_XP.toInt()),
-                        style = PetalText.cardTitle,
-                        color = MaterialTheme.colorScheme.onTertiaryContainer
-                    )
-                }
-            }
         }
     }
 }
@@ -907,5 +859,19 @@ private fun SummaryChip(icon: androidx.compose.ui.graphics.vector.ImageVector, t
             Icon(icon, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
             Text(text, style = PetalText.chip, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
+    }
+}
+
+
+@Composable
+internal fun PasswordsPage(sp: SharedPreferences) {
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        SetupPageHeader(
+            icon = Icons.Rounded.VpnKey,
+            badgeShape = PetalMaterialShapes.Clover4Leaf.toShape(),
+            title = stringResource(R.string.freetal_pw_title),
+            body = stringResource(R.string.freetal_pw_body)
+        )
+        com.petal.browser.passwords.PasswordManagerChooser(sp)
     }
 }

@@ -894,6 +894,7 @@ object PetalEngineBridge {
                     session: GeckoSession,
                     request: GeckoSession.PromptDelegate.AutocompleteRequest<org.mozilla.geckoview.Autocomplete.LoginSaveOption>
                 ): GeckoResult<GeckoSession.PromptDelegate.PromptResponse>? {
+                    if (!com.petal.browser.passwords.PetalPasswordManagers.BUILTIN_VAULT) return GeckoResult.fromValue(request.dismiss())
                     val geckoResult = GeckoResult<GeckoSession.PromptDelegate.PromptResponse>()
                     val act = activityProvider()
                     val option = request.options.firstOrNull()
@@ -999,6 +1000,7 @@ object PetalEngineBridge {
                     session: GeckoSession,
                     request: GeckoSession.PromptDelegate.AutocompleteRequest<org.mozilla.geckoview.Autocomplete.LoginSelectOption>
                 ): GeckoResult<GeckoSession.PromptDelegate.PromptResponse>? {
+                    if (!com.petal.browser.passwords.PetalPasswordManagers.BUILTIN_VAULT) return GeckoResult.fromValue(request.dismiss())
                     val geckoResult = GeckoResult<GeckoSession.PromptDelegate.PromptResponse>()
                     val act = activityProvider()
                     val options = request.options

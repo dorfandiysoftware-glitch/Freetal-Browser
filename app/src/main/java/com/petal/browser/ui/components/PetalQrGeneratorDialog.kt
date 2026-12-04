@@ -237,7 +237,7 @@ fun PetalQrGeneratorDialog(
                     FilledTonalButton(
                         onClick = {
                             if (qrBitmap != null) {
-                                shareQrImage(context, qrBitmap, title.ifEmpty { "Petal QR" })
+                                shareQrImage(context, qrBitmap, title.ifEmpty { "Freetal QR" })
                             } else {
                                 PetalToast.show(context, "QR code not ready")
                             }

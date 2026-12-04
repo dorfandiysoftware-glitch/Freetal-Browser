@@ -431,7 +431,7 @@ fun PetalReaderScreen(
                                             horizontalArrangement = Arrangement.SpaceBetween
                                         ) {
                                             Text(
-                                                text = "Follow Petal app font",
+                                                text = "Follow Freetal app font",
                                                 style = PetalText.rowSubtitle,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )

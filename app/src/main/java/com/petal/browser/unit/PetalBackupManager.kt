@@ -835,7 +835,7 @@ object PetalBackupManager {
         restoreSettings: Boolean
     ): String {
         var bookmarksAdded = 0; var readingAdded = 0; var historyAdded = 0
-        var startAdded = 0; var sitesAdded = 0; var prefsFiles = 0; var filesRestored = 0
+        var startAdded = 0; var sitesAdded = 0; var prefsFiles = 0; var filesRestored = 0; var extensionsQueued = 0
         var tabsRestored = false
         val problems = ArrayList<String>()
 
@@ -952,6 +952,21 @@ object PetalBackupManager {
         if (restoreSettings) {
             // Files first, so settings that point at them (wallpaper, font) resolve immediately.
             backupJson.optJSONObject("files")?.let { filesRestored = restoreBackupFiles(context, it) }
+            backupJson.optJSONArray("extensions")?.let { arr ->
+                try {
+                    com.petal.browser.extensions.PetalExtensionManager.attach(context)
+                    val have = com.petal.browser.extensions.PetalExtensionManager.extensions.value.map { it.id }.toSet()
+                    for (i in 0 until arr.length()) {
+                        val o = arr.optJSONObject(i) ?: continue
+                        val url = o.optString("url")
+                        if (url.isBlank() || o.optString("id") in have) continue
+                        android.os.Handler(android.os.Looper.getMainLooper()).post {
+                            runCatching { com.petal.browser.extensions.PetalExtensionManager.install(url, true) }
+                        }
+                        extensionsQueued++
+                    }
+                } catch (e: Exception) { Log.e("Petal", "restore extensions", e); problems.add("extensions") }
+            }
             try {
                 backupJson.optJSONObject("settings")?.let {
                     val defaultSp = PreferenceManager.getDefaultSharedPreferences(context)
@@ -978,10 +993,13 @@ object PetalBackupManager {
         if (restoreStartSites) parts.add("$startAdded shortcuts")
         if (restoreTabSessions && tabsRestored) parts.add("tabs")
         if (restoreSavedSites) parts.add("$sitesAdded site rules")
-        if (restoreSettings) parts.add("settings" + if (filesRestored > 0) " + $filesRestored files" else "")
+        if (restoreSettings) parts.add(
+            "settings" + (if (filesRestored > 0) " + $filesRestored files" else "") +
+                (if (extensionsQueued > 0) " + $extensionsQueued extensions (installing)" else "")
+        )
         val head = "Restored: " + parts.joinToString(", ")
         val tail = if (problems.isEmpty()) "" else " (could not restore: ${problems.joinToString()})"
-        val hint = if (restoreSettings && prefsFiles > 0) ". Restart Petal to apply all settings." else "."
+        val hint = if (restoreSettings && prefsFiles > 0) ". Restart Freetal to apply all settings." else "."
         return head + tail + hint
     }
 

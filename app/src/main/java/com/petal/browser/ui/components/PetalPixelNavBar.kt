@@ -102,7 +102,7 @@ internal fun PetalPixelNavPill(
     onBookmarksClick: () -> Unit = {},
     onDownloadsClick: () -> Unit = {},
     includeSearch: Boolean = false,
-    includeAi: Boolean = true,
+    includeAi: Boolean = false,
     swipeTabsEnabled: Boolean = true,
     midSlot: NavMidSlot = NavMidSlot.NEW_TAB,
     enabled: Boolean = true,

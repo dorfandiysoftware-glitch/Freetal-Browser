@@ -88,7 +88,7 @@ fun AppearanceWidgetsPage(
 
     AppearanceSubPageScaffold(
         title = "Home Screen Widgets",
-        subtitle = "Customize each Petal widget",
+        subtitle = "Customize each Freetal widget",
         pageSeed = "appearance_widgets",
         onBack = onBack,
         modifier = modifier
@@ -100,14 +100,14 @@ fun AppearanceWidgetsPage(
             targetHighlightId = targetHighlightItemId
         ) {
             Text(
-                "Customize colors, cookie shapes, shortcuts, corners and outline for each Petal widget.",
+                "Customize colors, cookie shapes, shortcuts, corners and outline for each Freetal widget.",
                 style = PetalText.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             val widgetRows = listOf(
-                Triple(com.petal.browser.widget.glance.PetalWidgetKind.PETAL1, "Petal #1", "Search pill with cookie badge, buttons and shortcut tiles"),
-                Triple(com.petal.browser.widget.glance.PetalWidgetKind.PETAL2, "Petal #2", "Search field with a cookie action island"),
-                Triple(com.petal.browser.widget.glance.PetalWidgetKind.PETAL3, "Petal #3", "Large cookie badge with an open search prompt")
+                Triple(com.petal.browser.widget.glance.PetalWidgetKind.PETAL1, "Freetal #1", "Search pill with cookie badge, buttons and shortcut tiles"),
+                Triple(com.petal.browser.widget.glance.PetalWidgetKind.PETAL2, "Freetal #2", "Search field with a cookie action island"),
+                Triple(com.petal.browser.widget.glance.PetalWidgetKind.PETAL3, "Freetal #3", "Large cookie badge with an open search prompt")
             )
             widgetRows.forEachIndexed { index, (kind, title, subtitle) ->
                 com.petal.browser.ui.containment.PetalGroupNavigationRow(

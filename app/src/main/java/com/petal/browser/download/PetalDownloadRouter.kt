@@ -98,7 +98,7 @@ object PetalDownloadRouter {
                 return
             }
             // The chosen manager failed: tell the user and carry on in-app instead of dropping the download.
-            PetalFetchDownloadBridge.notifyMessage(context, "Download manager unavailable, downloading in Petal")
+            PetalFetchDownloadBridge.notifyMessage(context, "Download manager unavailable, downloading in Freetal")
         }
 
         // 2. Storage permission check for Android 9 and older

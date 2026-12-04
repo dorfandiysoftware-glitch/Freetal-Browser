@@ -201,6 +201,48 @@ fun SearchHomeSettingsScreenContent(
                     }
                 }
 
+                // Freetal: hide pieces of the start screen
+                run {
+                    val homeCtx = androidx.compose.ui.platform.LocalContext.current
+                    val homeSp = remember { androidx.preference.PreferenceManager.getDefaultSharedPreferences(homeCtx) }
+                    var showGreeting by remember { mutableStateOf(homeSp.getBoolean("freetal_home_show_greeting", true)) }
+                    var showPalette by remember { mutableStateOf(homeSp.getBoolean("freetal_home_show_palette", true)) }
+                    PetalSettingsSection(
+                        title = "Start screen",
+                        iconRes = com.petal.browser.R.drawable.home_filled,
+                        cardId = "freetal_home_visibility",
+                        highlightIds = emptyList(),
+                        targetHighlightId = targetHighlightItemId
+                    ) {
+                        com.petal.browser.ui.containment.PetalGroup(rowCount = 2) { index, position ->
+                            when (index) {
+                                0 -> com.petal.browser.ui.containment.PetalSettingsToggleRow(
+                                    title = "Greeting card",
+                                    subtitle = "The personalised welcome text above the search bar",
+                                    icon = Icons.Rounded.TravelExplore,
+                                    checked = showGreeting,
+                                    position = position,
+                                    onCheckedChange = {
+                                        showGreeting = it
+                                        homeSp.edit().putBoolean("freetal_home_show_greeting", it).apply()
+                                    }
+                                )
+                                1 -> com.petal.browser.ui.containment.PetalSettingsToggleRow(
+                                    title = "Wallpaper button",
+                                    subtitle = "The palette button in the start screen header",
+                                    icon = androidx.compose.material.icons.Icons.Rounded.Palette,
+                                    checked = showPalette,
+                                    position = position,
+                                    onCheckedChange = {
+                                        showPalette = it
+                                        homeSp.edit().putBoolean("freetal_home_show_palette", it).apply()
+                                    }
+                                )
+                            }
+                        }
+                    }
+                }
+
                 // Homepage Configuration Card
                 PetalSettingsSection(
                     title = stringResource(R.string.ui_custom_homepage),

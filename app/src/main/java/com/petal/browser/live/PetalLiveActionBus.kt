@@ -207,7 +207,7 @@ object PetalLiveActionBus {
         albumArt: Bitmap?
     ) {
         val cleanTitle = if (!title.isNullOrBlank()) title else "Web Media"
-        val cleanArtist = if (!artist.isNullOrBlank()) artist else "Petal Browser"
+        val cleanArtist = if (!artist.isNullOrBlank()) artist else "Freetal Browser"
 
         val mediaAction = LiveActionItem.Media(
             title = cleanTitle,

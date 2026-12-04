@@ -107,7 +107,7 @@ fun PetalAppLockScreen(
         if (activity != null) {
             com.petal.browser.security.BiometricLockManager.authenticate(
                 activity,
-                "Petal App Lock",
+                "Freetal App Lock",
                 "Authenticate with fingerprint to unlock",
                 Runnable {
                     errorMessage = null

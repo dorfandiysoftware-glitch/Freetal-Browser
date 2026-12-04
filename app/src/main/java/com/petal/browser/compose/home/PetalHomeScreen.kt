@@ -575,6 +575,19 @@ fun PetalHomeScreen(
     var removedUrls by remember { mutableStateOf(loadRemovedShortcutUrls(context)) }
     var editingItem by remember { mutableStateOf<Pair<PetalShortcut, Boolean>?>(null) }
     var isAddingNewShortcut by remember { mutableStateOf(false) }
+    val freetalHomeSp = remember(context) { PreferenceManager.getDefaultSharedPreferences(context) }
+    var homeShowGreeting by remember { mutableStateOf(freetalHomeSp.getBoolean("freetal_home_show_greeting", true)) }
+    var homeShowPalette by remember { mutableStateOf(freetalHomeSp.getBoolean("freetal_home_show_palette", true)) }
+    androidx.compose.runtime.DisposableEffect(freetalHomeSp) {
+        val l = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            when (key) {
+                "freetal_home_show_greeting" -> homeShowGreeting = freetalHomeSp.getBoolean(key, true)
+                "freetal_home_show_palette" -> homeShowPalette = freetalHomeSp.getBoolean(key, true)
+            }
+        }
+        freetalHomeSp.registerOnSharedPreferenceChangeListener(l)
+        onDispose { freetalHomeSp.unregisterOnSharedPreferenceChangeListener(l) }
+    }
 
     // Fix (Bug 3): fetchTopVisitedShortcuts() opens SQLite on the composition (main) thread,
     // blocking the first Compose frame by 100–500ms and leaving contentFrame visually black.
@@ -715,19 +728,21 @@ fun PetalHomeScreen(
                     com.petal.browser.ui.components.ExpressiveHeader(
                         modifier = headerModifier,
                         backdrop = headerBackdrop,
-                        title = "Petal",
+                        title = "Freetal",
                         subtitle = "Personal Window to the Web",
                         hasWallpaper = !activeWallpaperUri.isNullOrBlank(),
                         actions = {
                                 // Wallpaper Customizer Action Button (expressive cookie)
-                                com.petal.browser.ui.components.HeaderActionIcon(
-                                    icon = Icons.Rounded.Palette,
-                                    contentDescription = stringResource(R.string.ui_customize_wallpaper),
-                                    onClick = { showWallpaperSheet = true },
-                                    emphasized = true,
-                                )
+                                if (homeShowPalette) {
+                                    com.petal.browser.ui.components.HeaderActionIcon(
+                                        icon = Icons.Rounded.Palette,
+                                        contentDescription = stringResource(R.string.ui_customize_wallpaper),
+                                        onClick = { showWallpaperSheet = true },
+                                        emphasized = true,
+                                    )
 
-                                Spacer(Modifier.width(4.dp))
+                                    Spacer(Modifier.width(4.dp))
+                                }
 
                                 // Expressive Profile Switcher Pill Button (Issue #23)
                                 val currentProfile = com.petal.browser.profile.PetalProfileManager.activeProfile
@@ -807,9 +822,11 @@ fun PetalHomeScreen(
                                 Spacer(Modifier.height(20.dp))
 
                                 // Greeting Tagline (replaces removed quick shortcuts row)
-                                PetalGreetingTagline(profile = profile)
+                                if (homeShowGreeting) {
+                                    PetalGreetingTagline(profile = profile)
 
-                                Spacer(Modifier.height(18.dp))
+                                    Spacer(Modifier.height(18.dp))
+                                }
 
                                 // Hero Search Bar (moved down into former quick-actions slot)
                                 PetalSearchBar(onSearch = onSearch)
@@ -822,13 +839,6 @@ fun PetalHomeScreen(
                                     onOpenShortcut = { shortcut -> onOpenShortcutUrl(shortcut.url) },
                                     onEditShortcutItem = { item -> editingItem = item },
                                     onAddShortcutClick = { isAddingNewShortcut = true }
-                                )
-
-                                // Brave News: Privacy RSS Top Stories
-                                Spacer(Modifier.height(24.dp))
-                                com.petal.browser.home.news.PetalNewsSection(
-                                    onArticleClick = { url -> onOpenShortcutUrl(url) },
-                                    modifier = Modifier.fillMaxWidth()
                                 )
 
                                 // Tab Collections Section (Firefox-style persistent groups)
@@ -1343,20 +1353,6 @@ private fun PetalSearchBar(onSearch: (String) -> Unit) {
                 )
                 Spacer(Modifier.width(2.dp))
 
-                IconButton(
-                    onClick = {
-                        if (activity != null) {
-                            com.petal.browser.ui.components.PetalAiSearchBridge.showAiSearchResult(activity, "")
-                        }
-                    },
-                    modifier = Modifier.size(36.dp)
-                ) {
-                    Icon(
-                        Icons.Rounded.AutoAwesome,
-                        contentDescription = stringResource(R.string.ui_petal_ai),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
 
                 IconButton(
                     onClick = {
@@ -1438,7 +1434,7 @@ private object PetalSessionGreeting {
 @Composable
 private fun PetalGreetingTagline(profile: com.petal.browser.account.PetalUserProfile) {
     val context = LocalContext.current
-    val username = profile.displayName.ifBlank { "Petal Explorer" }
+    val username = profile.displayName.ifBlank { "Freetal Explorer" }
 
     var updateWelcomeMessage by remember { mutableStateOf<String?>(null) }
 
@@ -1449,7 +1445,7 @@ private fun PetalGreetingTagline(profile: com.petal.browser.account.PetalUserPro
             val lastSeenVersion = sp.getString("sp_last_seen_welcome_version", "")
             if (!currentVersion.isNullOrBlank() && currentVersion != lastSeenVersion) {
                 sp.edit().putString("sp_last_seen_welcome_version", currentVersion).apply()
-                updateWelcomeMessage = "Welcome to Petal v$currentVersion! 🎉 Enjoy the latest updates."
+                updateWelcomeMessage = "Welcome to Freetal v$currentVersion! 🎉 Enjoy the latest updates."
             }
         } catch (e: Throwable) {
             e.printStackTrace()

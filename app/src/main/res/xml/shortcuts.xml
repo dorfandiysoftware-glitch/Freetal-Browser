@@ -8,7 +8,7 @@
         android:shortcutLongLabel="@string/shortcut_search">
         <intent
             android:action="com.petal.browser.action.OPEN_SEARCH"
-            android:targetPackage="com.petal.browser"
+            android:targetPackage="com.dorfandiy.freetal"
             android:targetClass="com.petal.browser.activity.PetalQuickSearchActivity" />
     </shortcut>
 
@@ -20,7 +20,7 @@
         android:shortcutLongLabel="@string/shortcut_new_tab">
         <intent
             android:action="com.petal.browser.action.OPEN_NEW_TAB"
-            android:targetPackage="com.petal.browser"
+            android:targetPackage="com.dorfandiy.freetal"
             android:targetClass="com.petal.browser.activity.MainActivity" />
     </shortcut>
 
@@ -32,7 +32,7 @@
         android:shortcutLongLabel="@string/shortcut_new_private_tab">
         <intent
             android:action="com.petal.browser.action.OPEN_INCOGNITO"
-            android:targetPackage="com.petal.browser"
+            android:targetPackage="com.dorfandiy.freetal"
             android:targetClass="com.petal.browser.activity.MainActivity" />
     </shortcut>
 </shortcuts>

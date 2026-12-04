@@ -269,7 +269,7 @@ jobs:
         uses: actions/upload-artifact@v4
         continue-on-error: true
         with:
-          name: petal-browser-release
+          name: freetal-release
           path: signed_apks/*.apk
           retention-days: 1
 
@@ -278,7 +278,7 @@ jobs:
         uses: actions/upload-artifact@v4
         continue-on-error: true
         with:
-          name: petal-browser-release-bundle
+          name: freetal-release-bundle
           path: signed_aabs/*.aab
           retention-days: 7
 
@@ -293,15 +293,15 @@ jobs:
           for f in signed_apks/*.apk; do
             if [ -f "$f" ]; then
               if [[ "$f" == *"arm64-v8a"* ]]; then
-                cp "$f" dist/petal-browser-arm64-v8a-release.apk
+                cp "$f" dist/freetal-arm64-v8a-release.apk
               elif [[ "$f" == *"armeabi-v7a"* ]]; then
-                cp "$f" dist/petal-browser-armeabi-v7a-release.apk
+                cp "$f" dist/freetal-armeabi-v7a-release.apk
               elif [[ "$f" == *"x86_64"* ]]; then
-                cp "$f" dist/petal-browser-x86_64-release.apk
+                cp "$f" dist/freetal-x86_64-release.apk
               elif [[ "$f" == *"x86"* ]]; then
-                cp "$f" dist/petal-browser-x86-release.apk
+                cp "$f" dist/freetal-x86-release.apk
               elif [[ "$f" == *"universal"* ]]; then
-                cp "$f" dist/petal-browser-universal-release.apk
+                cp "$f" dist/freetal-universal-release.apk
               else
                 cp "$f" dist/$(basename "$f")
               fi
@@ -309,10 +309,10 @@ jobs:
           done
 
           # If fastBuild produced a single APK without ABI suffix, also map it to arm64-v8a release
-          if [ ! -f dist/petal-browser-arm64-v8a-release.apk ]; then
+          if [ ! -f dist/freetal-arm64-v8a-release.apk ]; then
             for f in signed_apks/*.apk; do
               if [ -f "$f" ]; then
-                cp "$f" dist/petal-browser-arm64-v8a-release.apk
+                cp "$f" dist/freetal-arm64-v8a-release.apk
                 break
               fi
             done
@@ -320,7 +320,7 @@ jobs:
 
           for f in signed_aabs/*.aab; do
             if [ -f "$f" ]; then
-              cp "$f" dist/petal-browser-release.aab
+              cp "$f" dist/freetal-release.aab
             fi
           done
           ls -la dist/
@@ -348,7 +348,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG_NAME: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || env.APP_VERSION }}
-          RELEASE_TITLE: ${{ startsWith(github.ref, 'refs/tags/v') && format('Petal Browser {0} Release', github.ref_name) || format('Petal Browser {0} Release', env.APP_VERSION) }}
+          RELEASE_TITLE: ${{ startsWith(github.ref, 'refs/tags/v') && format('Freetal {0} Release', github.ref_name) || format('Freetal {0} Release', env.APP_VERSION) }}
         run: |
           echo "Ensuring release exists for $TAG_NAME..."
           PRE_FLAG=""

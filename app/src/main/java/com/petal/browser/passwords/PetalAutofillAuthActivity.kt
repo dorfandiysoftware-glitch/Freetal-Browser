@@ -56,14 +56,14 @@ class PetalAutofillAuthActivity : FragmentActivity() {
 
         val promptInfoBuilder = BiometricPrompt.PromptInfo.Builder()
             .setTitle("Verify it's you")
-            .setSubtitle("Petal needs your fingerprint or PIN to fill this password")
+            .setSubtitle("Freetal needs your fingerprint or PIN to fill this password")
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             val authenticators = BiometricManager.Authenticators.BIOMETRIC_WEAK or
                     BiometricManager.Authenticators.DEVICE_CREDENTIAL
             val canAuth = BiometricManager.from(this).canAuthenticate(authenticators)
             if (canAuth != BiometricManager.BIOMETRIC_SUCCESS && !isDeviceSecure) {
-                Toast.makeText(this, "Add a screen lock to use Petal Autofill securely", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "Add a screen lock to use Freetal Autofill securely", Toast.LENGTH_LONG).show()
                 cancel()
                 return
             }
@@ -73,7 +73,7 @@ class PetalAutofillAuthActivity : FragmentActivity() {
             if (!isDeviceSecure) {
                 val canBio = BiometricManager.from(this).canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK)
                 if (canBio != BiometricManager.BIOMETRIC_SUCCESS) {
-                    Toast.makeText(this, "Add a screen lock to use Petal Autofill securely", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "Add a screen lock to use Freetal Autofill securely", Toast.LENGTH_LONG).show()
                     cancel()
                     return
                 }

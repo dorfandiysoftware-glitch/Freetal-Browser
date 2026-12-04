@@ -69,7 +69,7 @@ object PetalRuleFormat {
 
     fun export(rules: Iterable<PetalRule>): String = buildString {
         appendLine(HEADER)
-        appendLine("# Petal Browser format; not ABP/uBlock compatible")
+        appendLine("# Freetal Browser format; not ABP/uBlock compatible")
         PetalRuleValidator.normalizeAll(rules).sortedBy(PetalRule::id).forEach { rule ->
             appendLine(encode(rule))
         }

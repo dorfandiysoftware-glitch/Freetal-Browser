@@ -23,7 +23,7 @@ object BrowserNavigationDelegate {
         val tabSurface = currentController as? com.petal.browser.browser.PetalTabSurface
 
         val isHome = activity.isPetalHomeSurfaceShowing || activity.isCurrentTabHomeOrBlank || PetalBrowserUtils.isHomePage(currentTab?.content?.url ?: tabSurface?.url ?: currentController?.url)
-        val title = if (isHome) "Petal Home" else (currentTab?.content?.title ?: tabSurface?.title ?: currentController?.title ?: "")
+        val title = if (isHome) "Freetal Home" else (currentTab?.content?.title ?: tabSurface?.title ?: currentController?.title ?: "")
         val url = if (isHome) "petal://home" else (currentTab?.content?.url ?: tabSurface?.url ?: currentController?.url ?: "")
 
         var isBookmarked = false
@@ -179,10 +179,6 @@ object BrowserNavigationDelegate {
 
                 override fun onOpenSettings() {
                     activity.openSettingsScreen()
-                }
-
-                override fun onOpenPetalAi() {
-                    PetalAiSearchBridge.showAiSearchResult(activity, "")
                 }
 
                 override fun onOpenExtensions() {

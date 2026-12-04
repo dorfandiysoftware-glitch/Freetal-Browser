@@ -268,7 +268,7 @@ object PetalStoreCatalog {
         StoreAddon(
             id = "keepassxc-browser",
             name = "KeePassXC-Browser",
-            description = "Official browser extension connecting Petal to local KeePassXC databases securely.",
+            description = "Official browser extension connecting Freetal to local KeePassXC databases securely.",
             amoSlug = "keepassxc-browser",
             category = AddonCategory.PRIVACY,
             rating = 4.3f,
@@ -544,7 +544,7 @@ object PetalStoreCatalog {
         createVerifiedScript(
             id = "petal-auto-skip-ads",
             name = "YouTube Clean Auto-Skip",
-            author = "Petal Verified",
+            author = "Freetal Verified",
             version = "1.2.0",
             description = "Automatically clicks 'Skip Ad' buttons as soon as they become available on video players.",
             matchPattern = "*://*.youtube.com/*",
@@ -561,7 +561,7 @@ object PetalStoreCatalog {
         createVerifiedScript(
             id = "petal-force-dark-mode",
             name = "Universal Dark Invert Engine",
-            author = "Petal Verified",
+            author = "Freetal Verified",
             version = "1.0.4",
             description = "Smart CSS injection to render clean dark mode styles on websites lacking native dark themes.",
             matchPattern = "*://*/*",
@@ -580,7 +580,7 @@ object PetalStoreCatalog {
         createVerifiedScript(
             id = "petal-dont-track-me-google",
             name = "Don't Track Me Google",
-            author = "Petal Verified",
+            author = "Freetal Verified",
             version = "2.1.0",
             description = "Removes ugly and privacy-invasive Google Search result tracking redirects (/url?q=...).",
             matchPattern = "*://*.google.*/*",
@@ -608,7 +608,7 @@ object PetalStoreCatalog {
         createVerifiedScript(
             id = "petal-clean-redirects",
             name = "Clean Outgoing Redirects",
-            author = "Petal Verified",
+            author = "Freetal Verified",
             version = "1.1.2",
             description = "Bypasses intermediary redirect landing pages (Facebook, Steam, Twitter, Reddit) and visits destination URLs directly.",
             matchPattern = "*://*/*",
@@ -635,7 +635,7 @@ object PetalStoreCatalog {
         createVerifiedScript(
             id = "petal-anti-anti-adblock",
             name = "Defeat Anti-AdBlock Overlays",
-            author = "Petal Verified",
+            author = "Freetal Verified",
             version = "2.0.1",
             description = "Suppresses anti-adblock detection modal dialogues, restoring page scroll and visibility.",
             matchPattern = "*://*/*",
@@ -654,7 +654,7 @@ object PetalStoreCatalog {
         createVerifiedScript(
             id = "petal-auto-bypass-shorteners",
             name = "Auto-Bypass Shorteners & Timers",
-            author = "Petal Verified",
+            author = "Freetal Verified",
             version = "1.5.0",
             description = "Automatically accelerates wait timers and reveals direct download links on link shorteners.",
             matchPattern = "*://*/*",
@@ -680,7 +680,7 @@ object PetalStoreCatalog {
         createVerifiedScript(
             id = "petal-github-mobile-wrap",
             name = "GitHub Mobile Code Wrap",
-            author = "Petal Verified",
+            author = "Freetal Verified",
             version = "1.0.2",
             description = "Wraps horizontal overflowing code blocks on mobile GitHub so you don't need to endlessly scroll sideways.",
             matchPattern = "*://*.github.com/*",

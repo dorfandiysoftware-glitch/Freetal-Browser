@@ -22,7 +22,7 @@ object PetalRestartManager {
         val appContext = context.applicationContext
 
         try {
-            Log.i(TAG, "Initiating Petal process restart...")
+            Log.i(TAG, "Initiating Freetal process restart...")
 
             // Find launch intent for application
             val pm = appContext.packageManager

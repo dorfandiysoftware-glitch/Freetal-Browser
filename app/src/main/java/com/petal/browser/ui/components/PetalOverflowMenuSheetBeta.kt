@@ -223,9 +223,9 @@ fun PetalOverflowMenuSheetBeta(
                 pageUrl.startsWith("petal://") ||
                 pageUrl.contains("petal_home.html") ||
                 pageUrl.startsWith("file:///android_asset/") ||
-                pageTitle.equals("Petal", ignoreCase = true) ||
-                pageTitle.equals("Petal Home", ignoreCase = true) ||
-                pageTitle.equals("Petal Start", ignoreCase = true) ||
+                pageTitle.equals("Petal", ignoreCase = true) || pageTitle.equals("Freetal", ignoreCase = true) ||
+                pageTitle.equals("Freetal Home", ignoreCase = true) ||
+                pageTitle.equals("Freetal Start", ignoreCase = true) ||
                 com.petal.browser.unit.PetalBrowserUtils.isHomePage(pageUrl)
         }
         // On short screens (landscape phones) only the navigation group stays pinned; the footer scrolls.

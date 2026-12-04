@@ -55,11 +55,10 @@ import com.petal.browser.ui.theme.*
 
 enum class SettingsCategory(val title: String, val subtitle: String, val iconRes: Int) {
     OVERVIEW("Settings", "Browse all settings categories", com.petal.browser.R.drawable.settings_filled),
-    API_INTEGRATIONS("API & Integrations Hub", "AndroidX WebKit, Google Credential Manager & Palette APIs", com.petal.browser.R.drawable.ic_ai_stars),
     APPEARANCE("Appearance & Theme", "Fonts, theme modes, color palettes, AMOLED & Material You", com.petal.browser.R.drawable.brightness_medium_filled),
-    APP_ICON("App Icon & Intro", "Pick your Petal icon, launch style & ripple effect", com.petal.browser.R.drawable.ic_petal_filled),
+    APP_ICON("App Icon & Intro", "Pick your Freetal icon, launch style & ripple effect", com.petal.browser.R.drawable.ic_petal_filled),
     PRIVACY("Privacy & Security", "AdBlock, HTTPS-only, Private DNS & cookies", com.petal.browser.R.drawable.layers_filled),
-    APP_LOCK("App Lock", "Fingerprint or passcode protection for Petal", com.petal.browser.R.drawable.lock_filled),
+    APP_LOCK("App Lock", "Fingerprint or passcode protection for Freetal", com.petal.browser.R.drawable.lock_filled),
     SEARCH_HOMEPAGE("Search Engine & Home", "Default search engine and custom homepage", com.petal.browser.R.drawable.home_filled),
     DISPLAY_ZOOM("Accessibility", "Haptics, text font scaling, page zoom & experimental", com.petal.browser.R.drawable.mobile_vibrate_filled),
     ADDRESS_BAR("Address Bar", "Position, size, gestures and toolbar actions", com.petal.browser.R.drawable.ic_search),
@@ -93,7 +92,6 @@ fun SettingsCategory.iconAccent(): com.petal.browser.ui.theme.PetalIconAccent = 
     SettingsCategory.EXTENSIONS,
     SettingsCategory.DATA_STORAGE -> com.petal.browser.ui.theme.PetalIconAccent.SECONDARY
 
-    SettingsCategory.API_INTEGRATIONS,
     SettingsCategory.APPEARANCE,
     SettingsCategory.APP_ICON,
     SettingsCategory.PRIVACY,
@@ -314,8 +312,13 @@ fun PetalSettingsScreen(
 
     // Nested categories delegate back handling to Layer 2's PetalSubPageHost; the outer surface
     // stays disabled while a nested sub-page is open so the inner surface wins cleanly.
+    // Closing a category uses a plain back handler + the hub's own push animation. The predictive surface
+    // left the pages half-scaled over a black underlay after the swipe, so it only handles leaving Settings.
+    androidx.activity.compose.BackHandler(enabled = !hasSearchOverlay && parentCategory == null && pageCategory != null) {
+        closeCategory()
+    }
     PetalPredictiveBackSurface(
-        enabled = !hasSearchOverlay && parentCategory == null,
+        enabled = !hasSearchOverlay && parentCategory == null && pageCategory == null,
         // Popping a category keeps Settings on screen, so only park the pose when leaving Settings,
         // and only let the root animate its live page behind when Settings itself is dismissed.
         holdDismissedPose = pageCategory == null,
@@ -437,9 +440,6 @@ private fun RenderCategoryContent(
     CompositionLocalProvider(com.petal.browser.ui.theme.LocalPetalIconAccent provides category.iconAccent()) {
         when (category) {
         SettingsCategory.OVERVIEW -> {}
-        SettingsCategory.API_INTEGRATIONS -> {
-            ApiIntegrationsSettingsScreen(onNavigateBack = onNavigateBack, targetHighlightItemId = targetHighlightItemId)
-        }
         SettingsCategory.APPEARANCE -> {
             AppearanceSettingsScreen(onNavigateBack = onNavigateBack, targetHighlightItemId = targetHighlightItemId, onNavigateToAppIcon = onNavigateToAppIcon)
         }

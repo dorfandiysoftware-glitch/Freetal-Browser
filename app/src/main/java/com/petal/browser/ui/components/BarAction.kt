@@ -95,9 +95,9 @@ enum class BarAction(
     ),
     AI(
         id = "AI",
-        label = "Petal AI",
+        label = "Freetal AI",
         icon = Icons.Rounded.AutoAwesome,
-        isAvailable = true,
+        isAvailable = false, // Freetal: AI assistant removed
         supportsBadge = false,
         supportsLongPress = false
     ),

@@ -1,4 +1,4 @@
-Petal is a modern, privacy-focused Android web browser powered by Mozilla's GeckoView engine and crafted with Jetpack Compose and Material 3 Expressive.
+Freetal is a modern, privacy-focused Android web browser powered by Mozilla's GeckoView engine and crafted with Jetpack Compose and Material 3 Expressive.
 
 <b>Key Features:</b>
 

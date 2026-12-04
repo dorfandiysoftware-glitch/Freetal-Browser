@@ -119,7 +119,7 @@ class PetalAutofillService : AutofillService() {
          * Web domains are cleaned of protocols and www, NEVER treated as package names.
          */
         fun cleanDisplayLabel(context: Context, rawTarget: String): String {
-            if (rawTarget.isBlank()) return "Petal"
+            if (rawTarget.isBlank()) return "Freetal"
             if (rawTarget.startsWith("app://")) {
                 val pkg = rawTarget.removePrefix("app://").trim()
                 try {
@@ -128,7 +128,7 @@ class PetalAutofillService : AutofillService() {
                     val label = pm.getApplicationLabel(appInfo).toString()
                     if (label.isNotBlank()) return label
                 } catch (_: Exception) {}
-                if (pkg == context.packageName) return "Petal Browser"
+                if (pkg == context.packageName) return "Freetal Browser"
                 val readable = pkg.substringAfterLast('.').replaceFirstChar { it.uppercaseChar() }
                 if (readable.isNotBlank()) return readable
                 return pkg
@@ -174,7 +174,7 @@ class PetalAutofillService : AutofillService() {
             isUpdate: Boolean = false
         ): CustomDescription {
             val displayDomain = if (context != null) cleanDisplayLabel(context, domain) else domain
-            val titleText = if (isUpdate) "Update password?" else "Save to Petal Vault?"
+            val titleText = if (isUpdate) "Update password?" else "Save to Freetal Vault?"
             val views = try {
                 RemoteViews(packageName, R.layout.petal_autofill_save_dialog).apply {
                     setTextViewText(R.id.petal_save_title, titleText)

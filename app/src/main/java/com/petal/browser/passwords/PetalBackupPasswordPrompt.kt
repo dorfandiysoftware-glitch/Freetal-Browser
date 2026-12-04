@@ -246,7 +246,7 @@ private fun BackupPasswordContent(
                         style = PetalText.dialogTitle
                     )
                     Text(
-                        text = "Password-protected Petal backup",
+                        text = "Password-protected Freetal backup",
                         style = PetalText.dialogBody,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

@@ -391,7 +391,7 @@ class PetalPwaActivity : AppCompatActivity() {
         val options = arrayOf(
             "Refresh",
             "Share App Link",
-            "Open in Petal Browser",
+            "Open in Freetal Browser",
             "Close App"
         )
 

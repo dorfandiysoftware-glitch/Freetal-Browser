@@ -219,14 +219,13 @@ private fun buildSections(
         MenuSection(
             "Image actions",
             listOf(
-                MenuAction("view_image", "View in Petal Viewer", Icons.Rounded.PhotoLibrary, MenuTone.OPEN) { handler.onViewInPetalViewer() },
+                MenuAction("view_image", "View in Freetal Viewer", Icons.Rounded.PhotoLibrary, MenuTone.OPEN) { handler.onViewInPetalViewer() },
                 MenuAction("open_image_tab", "Open image in new tab", Icons.Rounded.Tab, MenuTone.OPEN) { handler.onOpenImageInNewTab() },
                 MenuAction("open_image_background", "Open image in background tab", Icons.Rounded.OpenInBrowser, MenuTone.OPEN) { handler.onOpenImageInBackgroundTab() },
                 MenuAction("copy_image", "Copy image", Icons.Rounded.Image, MenuTone.COPY) { handler.onCopyImage() },
                 MenuAction("copy_image_address", "Copy image address", Icons.Rounded.Link, MenuTone.COPY) { handler.onCopyImageAddress() },
                 MenuAction("save_image", "Save image", Icons.Rounded.SaveAlt, MenuTone.SAVE) { handler.onDownloadImage() },
                 MenuAction("share_image", "Share image", Icons.Rounded.Share, MenuTone.SAVE) { handler.onShareImage() },
-                MenuAction("ai_analyze", "Analyze with Petal AI", Icons.Rounded.AutoAwesome, MenuTone.SEARCH) { handler.onAnalyzeWithPetalAi() },
                 MenuAction("scan_qr", "Scan QR / Barcode", Icons.Rounded.QrCodeScanner, MenuTone.SEARCH) { handler.onScanImage() },
             ),
         ),
@@ -235,12 +234,10 @@ private fun buildSections(
         val text = selectedText.orEmpty()
         listOf(
             MenuSection(
-                "Search & AI",
+                "Search",
                 listOf(
-                    MenuAction("research_ai", "Ask Petal AI", Icons.Rounded.AutoAwesome, MenuTone.SEARCH) { handler.onResearchWithPetalAi(text) },
                     MenuAction("search_text", "Search the web", Icons.Rounded.Search, MenuTone.SEARCH) { handler.onSearchWebText(text) },
                     MenuAction("search_background", "Search in background tab", Icons.Rounded.OpenInBrowser, MenuTone.SEARCH) { handler.onSearchWebTextInBackground(text) },
-                    MenuAction("translate_text", "Translate text", Icons.Rounded.Translate, MenuTone.SEARCH) { handler.onTranslateText(text) },
                 ),
             ),
             MenuSection(
@@ -344,7 +341,7 @@ private fun buildSections(
         MenuSection(
             "Open",
             listOf(
-                MenuAction("view_image", "View in Petal Viewer", Icons.Rounded.PhotoLibrary, MenuTone.OPEN) { handler.onViewInPetalViewer() },
+                MenuAction("view_image", "View in Freetal Viewer", Icons.Rounded.PhotoLibrary, MenuTone.OPEN) { handler.onViewInPetalViewer() },
                 MenuAction("open_image_tab", "Open image in new tab", Icons.Rounded.Tab, MenuTone.OPEN) { handler.onOpenImageInNewTab() },
                 MenuAction("open_image_background", "Open image in background tab", Icons.Rounded.OpenInBrowser, MenuTone.OPEN) { handler.onOpenImageInBackgroundTab() },
                 MenuAction("open_image_incognito", "Open image in private tab", Icons.Rounded.VisibilityOff, MenuTone.OPEN) { handler.onOpenInIncognitoTab() },
@@ -366,9 +363,8 @@ private fun buildSections(
             ),
         ),
         MenuSection(
-            "Search & AI",
+            "Search",
             listOf(
-                MenuAction("ai_analyze", "Analyze with Petal AI", Icons.Rounded.AutoAwesome, MenuTone.SEARCH) { handler.onAnalyzeWithPetalAi() },
                 MenuAction("scan_qr", "Scan QR / Barcode", Icons.Rounded.QrCodeScanner, MenuTone.SEARCH) { handler.onScanImage() },
             ),
         ),
@@ -416,7 +412,6 @@ private fun buildSections(
                 MenuAction("print_page", "Save as PDF / Print", Icons.Rounded.Print, MenuTone.SAVE) { handler.onPrintPagePdf() },
                 MenuAction("reader_mode", "Toggle Reader Mode", Icons.Rounded.MenuBook, MenuTone.OPEN) { handler.onToggleReaderMode() },
                 MenuAction("find_in_page", "Find in page", Icons.Rounded.FindInPage, MenuTone.SEARCH) { handler.onFindInPage() },
-                MenuAction("ai_summary", "AI Page Summary", Icons.Rounded.AutoAwesome, MenuTone.SEARCH) { handler.onAiSummarizePage() },
                 MenuAction("view_source", "View page source", Icons.Rounded.Code, MenuTone.OPEN) { handler.onViewPageSource() },
                 MenuAction("inspect_page", "Inspect element / DevTools", Icons.Rounded.Terminal, MenuTone.OPEN) { handler.onInspectPage() },
             ),

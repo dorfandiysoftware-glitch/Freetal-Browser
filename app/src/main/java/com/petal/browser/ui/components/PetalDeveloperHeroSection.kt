@@ -109,7 +109,7 @@ fun PetalDeveloperHeroSection(
         ) {
             // App Title & Tagline
             Text(
-                text = "Petal v$versionName",
+                text = "Freetal v$versionName",
                 style = PetalText.pageTitle,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -188,7 +188,7 @@ fun PetalDeveloperHeroSection(
                                 1 -> {
                                     val mailUri = Uri.parse("mailto:hereyourchampion@gmail.com")
                                     val emailIntent = Intent(Intent.ACTION_SENDTO, mailUri).apply {
-                                        putExtra(Intent.EXTRA_SUBJECT, "Hello from Petal Browser")
+                                        putExtra(Intent.EXTRA_SUBJECT, "Hello from Freetal Browser")
                                     }
                                     try {
                                         context.startActivity(Intent.createChooser(emailIntent, "Send Email"))
@@ -275,7 +275,7 @@ fun PetalDeveloperHeroSection(
                 exit = shrinkVertically(animationSpec = PetalSpring.calm()) + fadeOut(animationSpec = PetalSpring.calm())
             ) {
                 val projects = listOf(
-                    HeroLink(Icons.Rounded.Public, "Petal Browser", "Official website", PetalBadgeVariant.PRIMARY, com.petal.browser.util.PetalWebLinks.WEBSITE),
+                    HeroLink(Icons.Rounded.Public, "Freetal Browser", "Official website", PetalBadgeVariant.PRIMARY, com.petal.browser.util.PetalWebLinks.WEBSITE),
                     HeroLink(Icons.Rounded.NetworkCheck, "Switcher5G", "Quick 5G / LTE switching", PetalBadgeVariant.SECONDARY, "https://github.com/shreyagarwal72/switcher5G"),
                     HeroLink(Icons.Rounded.AutoStories, "Nextup Resources", "Study resources", PetalBadgeVariant.TERTIARY, "https://nextup-resource.vercel.app/"),
                 )
@@ -294,7 +294,7 @@ fun PetalDeveloperHeroSection(
             // Links (website + GitHub) as a connected list group
             val links = listOf(
                 HeroLink(Icons.Rounded.Language, "my-petal-browser.vercel.app", "Website", PetalBadgeVariant.PRIMARY, com.petal.browser.util.PetalWebLinks.WEBSITE),
-                HeroLink(Icons.Rounded.Code, "shreyagarwal72/petal", "GitHub", PetalBadgeVariant.SECONDARY, "https://github.com/shreyagarwal72/petal"),
+                HeroLink(Icons.Rounded.Code, "dorfandiysoftware-glitch/Freetal-Browser", "GitHub", PetalBadgeVariant.SECONDARY, "https://github.com/dorfandiysoftware-glitch/Freetal-Browser"),
             )
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 links.forEachIndexed { i, link ->

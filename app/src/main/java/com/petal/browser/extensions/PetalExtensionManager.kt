@@ -286,7 +286,7 @@ object PetalExtensionManager {
         CatalogEntry(
             id = "keepassxc-browser",
             name = "KeePassXC-Browser",
-            description = "Official browser extension connecting Petal to local KeePassXC databases securely.",
+            description = "Official browser extension connecting Freetal to local KeePassXC databases securely.",
             amoSlug = "keepassxc-browser",
             amoListingUrl = "https://addons.mozilla.org/en-US/android/addon/keepassxc-browser/"
         ),
@@ -513,7 +513,12 @@ object PetalExtensionManager {
     @Volatile private var attached = false
     @Volatile private var appContext: Context? = null
 
-    private val trustedOneTapExtensionIds = setOf("adguardadblocker@adguard.com")
+    private val trustedOneTapExtensionIds = setOf(
+        "adguardadblocker@adguard.com",
+        "uBlock0@raymondhill.net",
+        "jid1-MnnxcxisBPnSXQ@jetpack"
+    )
+    private val trustedCatalogIds = setOf("adguard-adblocker", "ublock-origin", "privacy-badger17")
 
     // Tracks pending installs explicitly started with 1-tap autoConfirm = true.
     private val autoConfirmInstallUris = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
@@ -1272,7 +1277,7 @@ object PetalExtensionManager {
             }
             if (input == null) {
                 _busy.value = false
-                val message = "Petal couldn't access that file."
+                val message = "Freetal couldn't access that file."
                 _lastError.value = message
                 onResult(false, message)
                 return
@@ -1319,6 +1324,35 @@ object PetalExtensionManager {
         }
     }
 
+    /**
+     * Freetal: installs uBlock Origin and Privacy Badger from addons.mozilla.org on first run (Gecko checks
+     * Mozilla's signature). Each one is attempted until it succeeds once; if the user later removes it,
+     * it is not reinstalled. A failed attempt (e.g. offline) is retried on the next launch.
+     */
+    @JvmStatic
+    fun ensureDefaultExtensions(context: Context) {
+        val app = context.applicationContext
+        appContext = app
+        attach(app)
+        val sp = androidx.preference.PreferenceManager.getDefaultSharedPreferences(app)
+        // Never run while the first-run setup is on screen; PetalSetupGate.complete() calls this again.
+        if (!sp.getBoolean(com.petal.browser.setup.PetalSetupGate.KEY_DONE, false)) return
+        for (id in listOf("ublock-origin", "privacy-badger17")) {
+            val key = "freetal_default_ext_$id"
+            if (sp.getBoolean(key, false)) continue
+            val entry = catalog.firstOrNull { it.id == id } ?: continue
+            install(entry.downloadUrl, true) { success, _ ->
+                if (!success) return@install
+                sp.edit().putBoolean(key, true).apply()
+                if (id == "ublock-origin") {
+                    // uBlock Origin takes over content blocking; the built-in blocker would only duplicate it.
+                    sp.edit().putBoolean("sp_ad_block", false).apply()
+                    PetalBuiltInExtensionManager.setEnabled(app, "sp_ad_block", false)
+                }
+            }
+        }
+    }
+
     // Installs a `.xpi` from any https URL (an AMO listing's download link, or a direct file).
     @JvmOverloads
     fun install(
@@ -1346,7 +1380,7 @@ object PetalExtensionManager {
         val ctx = appContext ?: return
         attach(ctx)
         val trustedCatalogAutoConfirm = autoConfirm && catalog.any {
-            it.id == "adguard-adblocker" && it.downloadUrl.equals(installUri, ignoreCase = true)
+            it.id in trustedCatalogIds && it.downloadUrl.equals(installUri, ignoreCase = true)
         }
         if (trustedCatalogAutoConfirm) autoConfirmInstallUris.add(installUri)
         _busy.value = true
@@ -1394,7 +1428,7 @@ object PetalExtensionManager {
                 WebExtension.InstallException.ErrorCodes.ERROR_CORRUPT_FILE ->
                     "That extension package is corrupt or not a valid .xpi file."
                 WebExtension.InstallException.ErrorCodes.ERROR_FILE_ACCESS ->
-                    "Petal couldn't access that file."
+                    "Freetal couldn't access that file."
                 WebExtension.InstallException.ErrorCodes.ERROR_SIGNEDSTATE_REQUIRED ->
                     "That extension isn't signed by Mozilla, so it can't be installed."
                 WebExtension.InstallException.ErrorCodes.ERROR_UNEXPECTED_ADDON_TYPE,
@@ -1403,7 +1437,7 @@ object PetalExtensionManager {
                 WebExtension.InstallException.ErrorCodes.ERROR_BLOCKLISTED ->
                     "This extension has been blocklisted by Mozilla for safety reasons."
                 WebExtension.InstallException.ErrorCodes.ERROR_INCOMPATIBLE ->
-                    "This extension isn't compatible with Petal's engine version."
+                    "This extension isn't compatible with Freetal's engine version."
                 WebExtension.InstallException.ErrorCodes.ERROR_USER_CANCELED ->
                     "Installation was canceled."
                 else -> "Couldn't install that extension (error ${e.code})."
@@ -1416,7 +1450,7 @@ object PetalExtensionManager {
             names.contains("Blocklist", true) -> "This extension has been blocklisted by Mozilla for safety reasons."
             names.contains("NetworkFailure", true) -> "Couldn't download the extension - check your connection and try again."
             names.contains("Corrupt", true) -> "That extension package is corrupt or not a valid .xpi file."
-            names.contains("Incompatible", true) -> "This extension isn't compatible with Petal's engine version."
+            names.contains("Incompatible", true) -> "This extension isn't compatible with Freetal's engine version."
             names.contains("Unsupported", true) || names.contains("UnexpectedAddonType", true) ->
                 "This package is not a supported WebExtension for GeckoView. Firefox desktop-only add-on types cannot run in an Android browser."
             names.contains("SignedState", true) -> "That extension isn't signed by Mozilla, so it can't be installed."

@@ -434,7 +434,7 @@ fun UpdaterSettingsScreenContent(
                                                             color = MaterialTheme.colorScheme.onSecondaryContainer
                                                         )
                                                         Text(
-                                                            text = "Petal v${state.version} downloaded",
+                                                            text = "Freetal v${state.version} downloaded",
                                                             style = PetalText.cardBody,
                                                             color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f)
                                                         )

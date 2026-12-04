@@ -26,7 +26,6 @@ import com.petal.browser.engine.gecko.PetalStorageManager
 import com.petal.browser.logger.PetalAppLogger
 import com.petal.browser.objects.CustomRedirect
 import com.petal.browser.objects.CustomRedirectsHelper
-import com.petal.browser.ui.components.PetalAiSearchBridge
 import org.json.JSONArray
 import org.mozilla.geckoview.StorageController
 import java.io.File
@@ -629,37 +628,14 @@ object PetalBrowserUtils {
     fun intentURL(context: Context?, uri: Uri?) {
         if (context == null || uri == null) return
         val uriStr = uri.toString()
-        if (uriStr.startsWith("petal://settings") || uriStr.startsWith("petal://credits") || uriStr.startsWith("petal://ai")) {
+        if (uriStr.startsWith("petal://settings") || uriStr.startsWith("petal://credits")) {
             if (context is Activity) {
                 val activity = context
-                if (uriStr.startsWith("petal://ai")) {
-                    if (activity is MainActivity) {
-                        val query = uri.getQueryParameter("q") ?: uri.getQueryParameter("query") ?: ""
-                        PetalAiSearchBridge.showAiSearchResult(activity, query)
-                    } else {
-                        val intent = Intent(activity, MainActivity::class.java).apply {
-                            action = Intent.ACTION_VIEW
-                            data = uri
-                        }
-                        activity.startActivity(intent)
-                    }
-                    return
-                }
                 if (uriStr.startsWith("petal://settings")) {
                     if (activity is MainActivity) {
-                        if (uriStr.contains("category=api_integrations") || uriStr.contains("category=ai_research")) {
-                            activity.openApiIntegrationsHub()
-                        } else {
-                            activity.openSettingsScreen()
-                        }
+                        activity.openSettingsScreen()
                     } else {
                         val intent = Intent(activity, SettingsActivity::class.java)
-                        if (uriStr.contains("category=api_integrations") || uriStr.contains("category=ai_research")) {
-                            intent.putExtra(
-                                SettingsActivity.EXTRA_SETTINGS_CATEGORY,
-                                SettingsCategory.API_INTEGRATIONS.name
-                            )
-                        }
                         activity.startActivity(intent)
                     }
                     return

@@ -53,6 +53,12 @@ object PetalSetupGate {
             .putBoolean(KEY_WELCOME_SHOWN, true)
             .apply()
         visible = false
+        // Install the bundled content blockers only after the setup UI is gone, and not on its frame.
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+            runCatching {
+                com.petal.browser.extensions.PetalExtensionManager.ensureDefaultExtensions(context.applicationContext)
+            }
+        }, 5_000L)
     }
 
     /**

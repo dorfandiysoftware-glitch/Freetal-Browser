@@ -14,9 +14,6 @@ import com.petal.browser.compose.incognito.PetalIncognitoSessionManager
 import com.petal.browser.compose.settings.SettingsCategory
 import com.petal.browser.compose.tabs.PetalTabItem
 import com.petal.browser.compose.tabs.PetalWorkspaceManager
-import com.petal.browser.compose.ai.PetalAiConversationManager
-import com.petal.browser.compose.ai.AiBackendFactory
-import com.petal.browser.compose.ai.PetalAiResearchEngine
 import com.petal.browser.database.HistoryBookmarkRepository
 import com.petal.browser.database.Record
 import com.petal.browser.engine.gecko.PetalEngineStore
@@ -195,8 +192,6 @@ class PetalBrowserViewModel @Inject constructor(
 
     private val _aiSelectedQuote = MutableStateFlow("")
     val aiSelectedQuote: StateFlow<String> = _aiSelectedQuote.asStateFlow()
-
-    val aiConversationManager = PetalAiConversationManager()
 
     private val _isExtensionsOpen = MutableStateFlow(false)
     val isExtensionsOpen: StateFlow<Boolean> = _isExtensionsOpen.asStateFlow()
@@ -432,7 +427,7 @@ class PetalBrowserViewModel @Inject constructor(
             url
         }
         val formattedUrl = if (targetUrl.isBlank()) "about:home" else PetalBrowserUtils.queryWrapper(context, targetUrl.trim())
-        val tabTitle = if (PetalBrowserUtils.isHomePage(formattedUrl)) "Petal Home" else ""
+        val tabTitle = if (PetalBrowserUtils.isHomePage(formattedUrl)) "Freetal Home" else ""
         if (selectTab) {
             PetalEngineStore.createTabSession(
                 context = context,
@@ -614,7 +609,6 @@ class PetalBrowserViewModel @Inject constructor(
         tabsUseCases.removeTab(tabId)
         PetalTabMetadataStore.remove(context, tabId)
         com.petal.browser.engine.gecko.PetalTranslationsManager.remove(tabId)
-        aiConversationManager.dropConversation(tabId)
         if (isPrivate) {
             PetalIncognitoSessionManager.syncIncognitoState(context)
         }
@@ -697,7 +691,6 @@ class PetalBrowserViewModel @Inject constructor(
                 }
             }
             com.petal.browser.engine.gecko.PetalTranslationsManager.remove(id)
-            aiConversationManager.dropConversation(id)
         }
         PetalTabMetadataStore.removeAll(context, tabIds)
         browserStore.dispatch(TabListAction.RemoveTabsAction(tabIds.toList()))
@@ -755,7 +748,7 @@ class PetalBrowserViewModel @Inject constructor(
         }
         dropPlaceholderHomeTab()
         PetalRecentlyClosedManager.removeClosedTab(tab.id)
-        val url = if (tab.url.isBlank() || tab.url == "Petal Home" || tab.url.equals("about:blank", ignoreCase = true)) {
+        val url = if (tab.url.isBlank() || tab.url == "Freetal Home" || tab.url.equals("about:blank", ignoreCase = true)) {
             "about:home"
         } else {
             tab.url
@@ -795,7 +788,7 @@ class PetalBrowserViewModel @Inject constructor(
         }
         dropPlaceholderHomeTab()
         PetalRecentlyClosedManager.removeClosedTab(rec.id)
-        val effectiveUrl = if (rec.url.isBlank() || rec.url == "Petal Home" || rec.url.equals("about:blank", ignoreCase = true)) {
+        val effectiveUrl = if (rec.url.isBlank() || rec.url == "Freetal Home" || rec.url.equals("about:blank", ignoreCase = true)) {
             "about:home"
         } else {
             rec.url
@@ -866,7 +859,7 @@ class PetalBrowserViewModel @Inject constructor(
     }
 
     fun duplicateTab(tab: PetalTabItem) {
-        val url = if (tab.url.isBlank() || tab.url == "Petal Home") "about:home" else tab.url
+        val url = if (tab.url.isBlank() || tab.url == "Freetal Home") "about:home" else tab.url
         val sourceTab = browserStore.state.tabs.firstOrNull { it.id == tab.id }
         val meta = PetalTabMetadataStore.get(context, tab.id)
         val clonedState = sourceTab?.engineState?.engineSessionState?.let { existingState ->
@@ -1248,20 +1241,9 @@ class PetalBrowserViewModel @Inject constructor(
         _isDownloadsOpen.value = open
     }
 
-    fun openAiSheet(query: String = "", selectedQuote: String = "") {
-        dismissAllOverlays()
-        _aiSheetQuery.value = query
-        _aiSelectedQuote.value = selectedQuote
-        _isAiSheetOpen.value = true
-
-        val tabId = activeTab.value?.id
-        if (tabId != null && query.isNotBlank()) {
-            val messages = aiConversationManager.getMessages(tabId)
-            if (messages.isEmpty()) {
-                sendAiMessage(tabId, query)
-            }
-        }
-    }
+    // Freetal: the AI assistant was removed; kept as a no-op so remaining callers compile.
+    @Suppress("UNUSED_PARAMETER")
+    fun openAiSheet(query: String = "", selectedQuote: String = "") {}
 
     fun clearSelectedQuote() {
         _aiSelectedQuote.value = ""
@@ -1269,130 +1251,6 @@ class PetalBrowserViewModel @Inject constructor(
 
     fun setAiSheetOpen(open: Boolean) {
         _isAiSheetOpen.value = open
-    }
-
-    fun sendAiMessage(
-        tabId: String,
-        query: String,
-        systemPrompt: String? = null,
-        imagePart: com.petal.browser.compose.ai.AiMessagePart.Image? = null,
-        thinkHarder: Boolean = false,
-        isPrivate: Boolean = false,
-        pageTitle: String = "",
-        pageUrl: String = ""
-    ) {
-        val provider = PetalAiResearchEngine.getSelectedProvider(context)
-        val hasImage = imagePart != null || aiConversationManager.getMessages(tabId).any { it.imagePart != null }
-        val resolvedModel = PetalAiResearchEngine.resolveModelForRequest(
-            context = context,
-            provider = provider,
-            thinkHarder = thinkHarder,
-            requireVision = hasImage
-        )
-        val model = resolvedModel ?: if (thinkHarder) {
-            PetalAiResearchEngine.getStrongerModel(provider)
-        } else {
-            PetalAiResearchEngine.getSelectedModel(context, provider)
-        }
-
-        val backend = buildAiBackend(provider, hasImage, resolvedModel, thinkHarder)
-
-        aiConversationManager.sendMessage(
-            tabId = tabId,
-            userText = query,
-            backend = backend,
-            model = model,
-            scope = viewModelScope,
-            systemPrompt = systemPrompt,
-            imagePart = imagePart,
-            onComplete = { inTok, outTok ->
-                com.petal.browser.compose.ai.PetalAiUsageTracker.recordUsage(
-                    context = context,
-                    providerId = provider.id,
-                    inputChars = inTok * 4,
-                    outputChars = outTok * 4,
-                    exactInputTokens = inTok,
-                    exactOutputTokens = outTok
-                )
-            }
-        )
-    }
-
-    fun stopAiStreaming(tabId: String) {
-        aiConversationManager.stopStreaming(tabId)
-    }
-
-    fun regenerateLastAiMessage(
-        tabId: String,
-        systemPrompt: String? = null,
-        thinkHarder: Boolean = false
-    ) {
-        val provider = PetalAiResearchEngine.getSelectedProvider(context)
-        val hasImage = aiConversationManager.getMessages(tabId).any { it.imagePart != null }
-        val resolvedModel = PetalAiResearchEngine.resolveModelForRequest(
-            context = context,
-            provider = provider,
-            thinkHarder = thinkHarder,
-            requireVision = hasImage
-        )
-        val model = resolvedModel ?: if (thinkHarder) {
-            PetalAiResearchEngine.getStrongerModel(provider)
-        } else {
-            PetalAiResearchEngine.getSelectedModel(context, provider)
-        }
-        val backend = buildAiBackend(provider, hasImage, resolvedModel, thinkHarder)
-        aiConversationManager.regenerateLastMessage(
-            tabId = tabId,
-            backend = backend,
-            model = model,
-            scope = viewModelScope,
-            systemPrompt = systemPrompt,
-            onComplete = { inTok, outTok ->
-                com.petal.browser.compose.ai.PetalAiUsageTracker.recordUsage(
-                    context = context,
-                    providerId = provider.id,
-                    inputChars = inTok * 4,
-                    outputChars = outTok * 4,
-                    exactInputTokens = inTok,
-                    exactOutputTokens = outTok
-                )
-            }
-        )
-    }
-
-    private fun buildAiBackend(
-        provider: com.petal.browser.compose.ai.AiProvider,
-        hasImage: Boolean,
-        resolvedModel: String?,
-        thinkHarder: Boolean
-    ): com.petal.browser.compose.ai.AiBackend {
-        return if (com.petal.browser.compose.ai.PetalAiProviderFallback.isFallbackEnabled(context)) {
-            object : com.petal.browser.compose.ai.AiBackend {
-                override fun stream(messages: List<com.petal.browser.compose.ai.AiChatMessage>, model: String): kotlinx.coroutines.flow.Flow<String> {
-                    return com.petal.browser.compose.ai.PetalAiProviderFallback.streamWithFallback(
-                        context,
-                        messages,
-                        provider,
-                        model,
-                        thinkHarder
-                    ).map { it.first }
-                }
-            }
-        } else if (hasImage && resolvedModel == null) {
-            object : com.petal.browser.compose.ai.AiBackend {
-                override fun stream(messages: List<com.petal.browser.compose.ai.AiChatMessage>, model: String): kotlinx.coroutines.flow.Flow<String> {
-                    return kotlinx.coroutines.flow.flow {
-                        throw com.petal.browser.compose.ai.AiBackendException.VisionUnsupportedException()
-                    }
-                }
-            }
-        } else {
-            AiBackendFactory.getBackend(context, provider)
-        }
-    }
-
-    fun clearAiConversation(tabId: String) {
-        aiConversationManager.clearConversation(tabId)
     }
 
     fun openExtensions() {
